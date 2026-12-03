@@ -26,6 +26,14 @@ pnpm start
 
 The downloaded source archive excludes dependencies and generated builds. Run `pnpm install` after extracting it.
 
+## Planning suggestions
+
+Planning fields and table cells offer optional, editable choices from a small built-in list. Open a field or choose **Show Suggestions** to see four options, type to filter that local list, or choose **Show More** for the next four. Each selected answer appears as a separate removable tag. Type a custom answer and press **Add** or Enter to save it; **Edit Full Answer** lets you revise existing text and sentence starters.
+
+Filtering does not use Chrome, web search, AI, an API key, or a remote suggestion service. Relevant later fields can suggest answers you already entered earlier in the same plan. Nothing is selected automatically. Presets are starting points, not evidence or confirmed findings. Citations, findings, costs, numerical targets, and section syntheses still need your input and review.
+
+Existing plans keep their original string-based save format. Opening a plan does not rewrite its answers; edits continue to save in the current browser. A branch deployment has separate browser storage from the production URL, so use a fictional example for preview testing.
+
 ## Try the student workflow
 
 1. Choose **Explore example** to create a personal editable copy of the complete fictional Campus in Motion project, or **Create New Program** to begin from blank fields.

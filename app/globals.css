@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 :root {
   --ink: #24384c;
   --muted: #71808d;
@@ -1951,4 +1952,137 @@ a {
   color: var(--blue);
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+/* Local option picker. Suggestions stay inside the app and never use web search. */
+.preset-field {
+  min-width: 0;
+  font-size: 1rem;
+}
+.preset-tags,
+.preset-options,
+.preset-entry,
+.preset-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preset-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+}
+.preset-tags li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  border: 1px solid #96b7dc;
+  background: #e6effc;
+  color: #173e69;
+  border-radius: 8px;
+  padding: 5px 8px 5px 12px;
+}
+.preset-tags li > span {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  min-width: 0;
+}
+.preset-tags li > button {
+  flex-shrink: 0;
+  font-size: 22px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 5px;
+}
+.preset-tags li > button:hover {
+  background: #c9dcf5;
+}
+.preset-entry {
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+.preset-entry input {
+  min-width: 0;
+  flex: 1;
+  width: 0;
+  font-size: 1rem;
+  min-height: 44px;
+  border-color: #8b9fb4;
+}
+.preset-entry input::placeholder {
+  color: #596b7c;
+  opacity: 1;
+}
+.preset-entry .preset-add {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background: #245487;
+  color: white;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.preset-tools {
+  margin-top: 8px;
+  justify-content: space-between;
+}
+.preset-tools button,
+.preset-more {
+  color: #245487;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.875rem;
+  min-height: 44px;
+  padding: 6px 2px;
+  text-align: left;
+}
+.preset-field .preset-help,
+.preset-field .preset-result {
+  font-size: 0.875rem;
+  color: #4d6071;
+  line-height: 1.6;
+  margin: 4px 0 10px;
+}
+.preset-suggestions {
+  background: #f2f6fc;
+  border: 1px solid #bdcde0;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.preset-options button {
+  background: #fff;
+  border: 1px solid #6f8fb3;
+  border-radius: 6px;
+  padding: 9px 12px;
+  min-height: 44px;
+  color: #1e456e;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.preset-options button:hover {
+  background: #deebfc;
+  border-color: #245487;
+}
+.preset-field .preset-result {
+  margin: 10px 0 0;
+}
+.preset-field > textarea {
+  font-size: 1rem;
+  margin-top: 8px;
+}
+.editable-table td:has(.preset-field) {
+  min-width: 280px;
+}
+@media (max-width: 600px) {
+  .preset-options {
+    flex-direction: column;
+  }
+  .preset-options button {
+    width: 100%;
+  }
+  .preset-tools {
+    justify-content: flex-start;
+  }
 }

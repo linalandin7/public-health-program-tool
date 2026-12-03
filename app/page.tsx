@@ -36,6 +36,8 @@ import {
   consistency,
 } from "@/lib/model";
 import { exampleProject } from "@/lib/example";
+import { getPreset } from "@/lib/presets";
+import { PresetField } from "@/app/components/PresetField";
 const icons = [
   Target,
   Compass,
@@ -772,6 +774,15 @@ export default function Home() {
                                 <option key={o}>{o}</option>
                               ))}
                             </select>
+                          ) : getPreset(index, k, p) ? (
+                            <PresetField
+                              key={`${p.id}-${index}-${k}`}
+                              id={`field-${k}`}
+                              label={k}
+                              value={section.fields[k] || ""}
+                              onChange={(value) => field(k, value)}
+                              preset={getPreset(index, k, p)!}
+                            />
                           ) : (
                             <textarea
                               id={`field-${k}`}
@@ -791,6 +802,8 @@ export default function Home() {
                   {cfg.columns && (
                     <EditableTable
                       columns={cfg.columns}
+                      stageIndex={index}
+                      project={p}
                       rows={section.rows}
                       onChange={rows}
                       label={
@@ -1211,8 +1224,12 @@ function EditableTable({
   rows,
   onChange,
   label,
+  stageIndex,
+  project,
 }: {
   columns: string[];
+  stageIndex?: number;
+  project?: Project;
   rows: Row[];
   onChange: (r: Row[]) => void;
   label: string;
@@ -1263,19 +1280,35 @@ function EditableTable({
                 <tr key={i}>
                   {columns.map((c) => (
                     <td key={c}>
-                      <textarea
-                        aria-label={`${label} ${i + 1}: ${c}`}
-                        rows={4}
-                        value={r[c] || ""}
-                        onChange={(e) =>
-                          onChange(
-                            rows.map((a, j) =>
-                              j === i ? { ...a, [c]: e.target.value } : a,
-                            ),
-                          )
-                        }
-                        placeholder={c}
-                      />
+                      {stageIndex !== undefined &&
+                      getPreset(stageIndex, c, project) ? (
+                        <PresetField
+                          label={`${label} ${i + 1}: ${c}`}
+                          value={r[c] || ""}
+                          preset={getPreset(stageIndex, c, project)!}
+                          onChange={(value) =>
+                            onChange(
+                              rows.map((a, j) =>
+                                j === i ? { ...a, [c]: value } : a,
+                              ),
+                            )
+                          }
+                        />
+                      ) : (
+                        <textarea
+                          aria-label={`${label} ${i + 1}: ${c}`}
+                          rows={4}
+                          value={r[c] || ""}
+                          onChange={(e) =>
+                            onChange(
+                              rows.map((a, j) =>
+                                j === i ? { ...a, [c]: e.target.value } : a,
+                              ),
+                            )
+                          }
+                          placeholder={c}
+                        />
+                      )}
                     </td>
                   ))}
                   <td>
