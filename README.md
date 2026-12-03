@@ -38,6 +38,16 @@ Existing plans keep their original string-based save format. Opening a plan does
 
 ## Try the student workflow
 
+### Find articles for your evidence review
+
+In **Review the Evidence**, the **Find Articles In PubMed** section builds an editable search from your program topic. Common preset topics include related search terms. Start broad, optionally add a population or additional keywords, and choose **All Articles** or **Systematic Reviews**. The systematic-review option uses PubMed's documented `systematic[sb]` filter; see [PubMed Search Help](https://pubmed.ncbi.nlm.nih.gov/help/#article-type-filters).
+
+The exact query is displayed before you select **Search PubMed (New Tab)**. Typing and changing filters make no network requests; following the link sends only that query to PubMed. The helper does not retrieve, appraise, or import articles automatically. Read the article, use PubMed's Cite button for citation details, and add the source and your notes to the existing evidence table. Full text may require library access.
+
+Search preferences are saved as additional string fields in the evidence stage. Older plans open with sensible defaults without changing their existing sources or completion status. Search settings also appear in exported plans.
+
+### Complete a program
+
 1. Choose **Explore example** to create a personal editable copy of the complete fictional Campus in Motion project, or **Create New Program** to begin from blank fields.
 2. Move between the nine stages with the navigation. On mobile, swipe the stage navigation horizontally.
 3. Enter your own needs-assessment information and manually add sources you have reviewed. Tables scroll horizontally on narrow screens.
