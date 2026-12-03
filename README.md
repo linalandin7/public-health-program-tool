@@ -1,0 +1,123 @@
+# Public Health Program Lab
+
+A functional educational prototype that guides students from a public health problem to a connected program plan. This iteration runs locally without an account, API key, or database.
+
+## Run locally
+
+Use Node.js 22.13 or later and pnpm 11. Tested with Node.js 24.22.1 and pnpm 11.25.0. The lockfile records the installed dependency versions.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open http://127.0.0.1:3000. Keep the terminal open while using the app; Ctrl+C stops it.
+
+On this Mac, you can also double-click `Start Program Lab.command` in this folder. It uses an installed Node runtime or Codex’s bundled runtime, and starts the app. If macOS does not launch the file, run it from Terminal with `bash "Start Program Lab.command"`.
+
+For a production check:
+
+```sh
+pnpm test
+pnpm typecheck
+pnpm build
+pnpm start
+```
+
+The downloaded source archive excludes dependencies and generated builds. Run `pnpm install` after extracting it.
+
+## Try the student workflow
+
+1. Choose **Explore example** to create a personal editable copy of the complete fictional Campus in Motion project, or **Create New Program** to begin from blank fields.
+2. Move between the nine stages with the navigation. On mobile, swipe the stage navigation horizontally.
+3. Enter your own needs-assessment information and manually add sources you have reviewed. Tables scroll horizontally on narrow screens.
+4. Explore all five theories and map determinants to constructs and activities.
+5. Use the learning copilot to draft a suggestion, inspect and edit it in the review dialog, then choose **Add reviewed draft**. Logic model drafting proposes all eight fields; an empty stakeholder map gets editable stakeholder suggestions. These actions replace only the indicated section content after review.
+6. Complete the required entries and section output, then mark the stage complete. Editing a completed stage reopens it as a draft. **Continue as draft** permits incomplete work without claiming completion.
+7. Use **Check connections** to flag missing links and activity wording differences. Revisit later sections after changing earlier decisions.
+8. Export or copy the full plan as Markdown. In the copy, retain evidence limitations, assumptions, and demonstration labels.
+
+## What works
+
+- Dashboard, project creation, renaming, saved program cards, deletion confirmation, and a planning guide.
+- All nine stages, editable inputs and outputs, required-field checks, backward navigation, and progress.
+- Research-source, stakeholder, implementation, and evaluation tables with editable rows.
+- Five theory summaries with constructs, applications, examples, fit considerations, and an educational reference link.
+- Editable visual logic model with inputs, activities, outputs, three outcome horizons, assumptions, and external factors.
+- Deterministic demonstration drafting, reflection prompts, and basic cross-stage checks.
+- Complete fictional physical-inactivity example using Social Cognitive Theory. Its source entry is a fictional teaching note, explicitly not a published study or evidence of effectiveness.
+- Automatic browser saving, storage failure messages, and structured Markdown download/copy.
+- Responsive desktop and mobile layouts; keyboard focus handling for dialogs.
+
+## AI and evidence boundaries
+
+**There is no live AI integration in this iteration.** The demonstration assistant is deterministic and runs entirely in the browser. It assembles supplied entries and fixed educational prompts; it does not search, reason as a language model, verify source authenticity, or appraise study quality. All suggestions are labeled, editable, and require student review before insertion.
+
+Evidence categories are student selections, not verified ratings. A completed stage means required fields were filled and the student marked it complete; it does not certify scientific correctness. The fictional example arrives with sample completion states. Basic consistency checks detect a few missing links and wording differences; they do not validate a plan’s causal logic. SMART targets in the example are illustrative and require justification.
+
+No citations, community statistics, effectiveness claims, or precise budget estimates are generated. The example intentionally uses no fabricated published citation. The static theory reference is background reading and is never inserted as intervention evidence.
+
+`.env.example` documents the no-key configuration. No API route or client-side key is included. A future live AI option must use a server-side route with server-only environment secrets and validated structured outputs, while preserving the demonstration fallback.
+
+## Data and privacy
+
+Programs are stored as a versioned array under `phpl.projects.v1` in localStorage for the current origin/browser profile. Each project contains identity, name, update time, example flag, current stage, and nine stage records. Each stage contains field values, table rows, editable output, and a review state. No information is sent to an AI service or saved to a cloud database.
+
+Storage is browser-specific, limited, and not a backup. Clearing browser data, using another browser profile or URL/port, or private browsing can make saved work unavailable. The app catches failed saves and preserves unreadable data rather than silently replacing it. Export before resetting saved data. Markdown is readable elsewhere, but import/restore is deferred. Changing an earlier stage does not automatically invalidate later completion states; the student must revisit affected sections.
+
+## Architecture
+
+- `app/page.tsx`: client workspace, dashboard, forms, tables, and review dialogs.
+- `app/globals.css`: responsive design and Tailwind entry point; no external fonts or image services.
+- `lib/model.ts`: typed project data, stage definitions, theory cards, validation, deterministic drafting, consistency checks, and Markdown serialization.
+- `lib/example.ts`: fully fictional teaching project.
+- `tests/model.test.ts`: checks for data integrity, complete example content, evidence boundaries, draft behavior, validation, and export.
+
+## Educational reference
+
+National Cancer Institute, [Theory at a Glance: A Guide for Health Promotion Practice, Second Edition](https://cancercontrol.cancer.gov/sites/default/files/2020-06/theory.pdf) (2005). Used to cross-check foundational theory terminology. In-app examples and fit prompts are illustrative teaching guidance, not intervention-effectiveness findings. Faculty review of the full educational content is still needed.
+
+## Validation completed
+
+- Production build and TypeScript compilation passed.
+- Eight automated domain tests passed.
+- Browser checks passed for project creation, required-field validation, contextual draft review/insertion, completion and progress, persistence after reload, fictional example navigation, logic model display, mobile layout at 390px, Markdown download, and editing/accepting generated stakeholder-table rows.
+- Full screen-reader testing, student usability sessions, and instructor review remain to be done.
+
+## Next three improvements
+
+1. Run a small student usability pilot and faculty review: assess workflow comprehension, theory mapping, logic model alignment, and recognition of fictional/unsupported material.
+2. Add JSON backup/import with schema migration and stronger dependencies between stages, so changing an upstream decision flags specific downstream sections for review.
+3. Add optional server-side live AI with strict evidence provenance, structured response validation, no invented citations, and evaluations for educational quality. Keep deterministic fallback available.
+
+Automatic literature retrieval, cloud accounts/storage, collaboration, and payments remain outside Version 1.
+
+## Sharing an interactive preview
+
+The localhost address is visible only on the computer running the app. A shared interactive preview needs a hosted copy.
+
+This workspace currently disables internet publication through Sites. The registered Site has no published version and no live URL. No public release was made. Its identity is retained in `.openai/hosting.json` so a later retry reuses it if the workspace permits public publishing.
+
+The project also supports a static, upload-ready build:
+
+```sh
+pnpm build:static
+```
+
+The resulting `out` folder contains the complete working browser app. You can upload that folder to [Netlify Drop](https://app.netlify.com/drop) or [Cloudflare Pages Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/), following the host’s account and access settings. GitHub is not required for either manual upload. See [Netlify’s deployment instructions](https://docs.netlify.com/deploy/create-deploys/). A static website ZIP is included alongside the source archive in the task outputs.
+
+For a managed Next.js deployment, [Vercel supports Next.js](https://vercel.com/docs/frameworks/full-stack/nextjs). No hosting account has been created or external host deployment performed in this session.
+
+Each hosted visitor gets their own browser-local projects. Your current localhost projects are not transferred to the new website or shared automatically. Ask testers to select Explore example for the populated fictional plan. Changing to a static hosting URL does not enable live AI.
+
+A static export cannot use `next start`. For the normal local production server, rerun `pnpm build` (without `EXPORT_STATIC`) and then `pnpm start`. Use `pnpm dev` or the launcher for ordinary local work.
+
+### Quick Vercel path (no GitHub)
+
+Sign in at https://vercel.com/drop. Unzip the provided website ZIP and drop its resulting website folder onto Vercel Drop, then follow the deployment prompt and share the resulting URL. See https://vercel.com/docs/drop. Signing in avoids the expiry of anonymous deployments. This uploads the compiled browser app, not any localStorage projects.
+
+## Published Vercel preview
+
+https://public-health-program-lab.vercel.app/
+
+Published successfully through Vercel Drop under Lina’s Team after the user completed identity verification. The public dashboard was opened and verified in the browser. The deployment contains the compiled static app; local project records are not shared. Future source changes require a fresh static build and upload.
