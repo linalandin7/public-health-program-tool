@@ -39,6 +39,9 @@ import { exampleProject } from "@/lib/example";
 import { getPreset } from "@/lib/presets";
 import { PresetField } from "@/app/components/PresetField";
 import { EvidenceFinder } from "@/app/components/EvidenceFinder";
+import { BackupAndRestore } from "@/app/components/BackupAndRestore";
+import { restorePrograms, writePrograms } from "@/lib/program-backup";
+import { downloadPlan } from "@/lib/plan-download";
 const icons = [
   Target,
   Compass,
@@ -70,7 +73,7 @@ export default function Home() {
     null,
   );
   const [errors, setErrors] = useState<string[]>([]);
-  const [saveStatus, setSaveStatus] = useState("Saved in this browser");
+  const [saveStatus, setSaveStatus] = useState("Opening saved work…");
   const [assistantTab, setAssistantTab] = useState<"draft" | "connections">(
     "draft",
   );
@@ -91,16 +94,42 @@ export default function Home() {
   useEffect(() => {
     if (!ready || blocked) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-      setSaveStatus("Saved in this browser");
-      setStorageError("");
+      const result = writePrograms(localStorage, STORAGE_KEY, projects);
+      setSaveStatus("Saved On This Device");
+      setStorageError(result.recoveryWarning);
     } catch {
-      setSaveStatus("Not saved");
+      setSaveStatus("Not Saved On This Device");
       setStorageError(
         "Browser storage is unavailable or full. Your current edits remain open; export your plan before closing.",
       );
     }
   }, [projects, ready, blocked]);
+  useEffect(() => {
+    const otherTabChanged = (event: StorageEvent) => {
+      if (
+        event.storageArea === localStorage &&
+        event.key === STORAGE_KEY &&
+        event.newValue !== JSON.stringify(projects)
+      ) {
+        setBlocked(true);
+        setStorageError(
+          "Another tab changed this workspace. Saving is paused. Download this tab’s backup before reopening saved work, or restore a backup as new copies.",
+        );
+      }
+    };
+    const warnBeforeClosing = (event: BeforeUnloadEvent) => {
+      if (blocked || saveStatus.startsWith("Not Saved")) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    };
+    window.addEventListener("storage", otherTabChanged);
+    window.addEventListener("beforeunload", warnBeforeClosing);
+    return () => {
+      window.removeEventListener("storage", otherTabChanged);
+      window.removeEventListener("beforeunload", warnBeforeClosing);
+    };
+  }, [projects, blocked, saveStatus]);
   const p = projects.find((x) => x.id === active);
   const index = p?.stage || 0;
   const cfg = stages[index];
@@ -188,17 +217,10 @@ export default function Home() {
     setView("programs");
   }
   function download(project: Project) {
-    const url = URL.createObjectURL(
-      new Blob([exportMarkdown(project)], {
-        type: "text/markdown;charset=utf-8",
-      }),
+    downloadPlan(project);
+    setNotice(
+      "Readable plan downloaded. Keep a restore backup too if you want to continue editing later.",
     );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${project.name.replace(/[^a-z0-9]+/gi, "-") || "program"}-plan.md`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNotice("Plan exported as Markdown.");
   }
   function complete() {
     if (!p || !section) return;
@@ -335,26 +357,24 @@ export default function Home() {
         {storageError && (
           <div className="storage-alert" role="alert">
             {storageError}
-            {blocked && (
-              <button
-                className="btn secondary"
-                onClick={() => {
-                  if (
-                    window.confirm(
-                      "Remove unreadable saved projects from this browser? This cannot be undone.",
-                    )
-                  ) {
-                    setProjects([]);
-                    setBlocked(false);
-                    setStorageError("");
-                  }
-                }}
-              >
-                Reset browser storage
-              </button>
-            )}
           </div>
         )}
+        <BackupAndRestore
+          programs={projects}
+          activeProgram={p}
+          status={
+            blocked
+              ? "Saving Paused — Existing Browser Data Preserved"
+              : saveStatus
+          }
+          blocked={blocked}
+          onRestore={(restored) => {
+            restorePrograms(localStorage, STORAGE_KEY, restored);
+            setProjects(restored);
+            setBlocked(false);
+            setStorageError("");
+          }}
+        />
         {notice && (
           <div className="toast" role="status">
             {notice}
@@ -637,7 +657,7 @@ export default function Home() {
                     }
                   />
                   <span
-                    className={`save-status ${storageError ? "unsaved" : ""}`}
+                    className={`save-status ${saveStatus.startsWith("Not Saved") ? "unsaved" : ""}`}
                   >
                     <span />
                     {saveStatus}
@@ -646,7 +666,7 @@ export default function Home() {
                 <div className="export-actions">
                   <button className="btn secondary" onClick={() => download(p)}>
                     <Download size={16} />
-                    Export plan
+                    Download Plan
                   </button>
                   <button
                     className="icon-button"
@@ -657,7 +677,7 @@ export default function Home() {
                         setNotice("Plan copied as Markdown.");
                       } catch {
                         setNotice(
-                          "Copy unavailable. Use Export plan to download your work.",
+                          "Copy unavailable. Use Download Plan to keep a readable copy of your work.",
                         );
                       }
                     }}
