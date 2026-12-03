@@ -70,7 +70,7 @@ export function PresetField({
           aria-describedby={`${generatedId}-help`}
           value={query}
           autoComplete="off"
-          placeholder="Type to find an option or add your own…"
+          placeholder="Describe what you have in mind…"
           onFocus={() => setOpen(true)}
           onChange={(event) => {
             setQuery(event.target.value);
@@ -141,8 +141,10 @@ export function PresetField({
           </div>
           <p className="preset-result" role="status">
             {matches.length
-              ? `${Math.min(limit, matches.length)} of ${matches.length} suggestions`
-              : "No matching suggestions. You can add your own answer."}
+              ? query.trim()
+                ? `Possible matches · ${Math.min(limit, matches.length)} of ${matches.length}. Choose what fits, or add your own words.`
+                : `${Math.min(limit, matches.length)} of ${matches.length} suggestions. You can type a phrase, not just an option name.`
+              : "No close match in the built-in list. Add your own words or try another phrase."}
           </p>
           {matches.length > limit && (
             <button

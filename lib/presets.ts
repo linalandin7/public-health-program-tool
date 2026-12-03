@@ -1,4 +1,5 @@
 import { Project, theories } from "./model";
+import { rankSuggestions } from "./suggestion-search";
 
 export type Preset = { options: string[]; multiple?: boolean; help?: string };
 const choices = (...options: string[]): Preset => ({ options });
@@ -366,15 +367,7 @@ export function matchingOptions(
   value: string,
   query: string,
 ): string[] {
-  const selected = new Set(
-    answerItems(value).map((item) => item.toLocaleLowerCase()),
-  );
-  const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  return [...new Set(options)].filter(
-    (option) =>
-      !selected.has(option.toLocaleLowerCase()) &&
-      words.every((word) => option.toLocaleLowerCase().includes(word)),
-  );
+  return rankSuggestions(options, answerItems(value), query);
 }
 
 export function addAnswer(
