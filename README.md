@@ -28,7 +28,9 @@ The downloaded source archive excludes dependencies and generated builds. Run `p
 
 ## Planning suggestions
 
-Planning fields and table cells offer optional, editable choices from a small built-in list. Open a field or choose **Show Suggestions** to see four options, type to filter that local list, or choose **Show More** for the next four. Each selected answer appears as a separate removable tag. Type a custom answer and press **Add** or Enter to save it; **Edit Full Answer** lets you revise existing text and sentence starters.
+Planning fields and table cells offer optional, editable choices from a small built-in list. Open a field or choose **Show Suggestions** to see four options, describe your idea to find possible matches, or choose **Show More** for the next four. Each selected answer appears as a separate removable tag. Type a custom answer and press **Add** or Enter to save it; **Edit Full Answer** lets you revise existing text and sentence starters.
+
+Everyday language is matched against an authored vocabulary of related words and phrases. For example, “I want to help people exercise more” can suggest **Physical Inactivity**, “too expensive” can suggest **Cost**, and “how many people show up” can suggest **Attendance** in the corresponding fields. Direct label prefixes and simple typing errors also work. Matches are ranked within the current field's options, with no automatic selections. This limited vocabulary does not understand every sentence or every exclusion. If there is no close match, keep your own wording or try another phrase. Free-text evidence findings and citations remain manual.
 
 Filtering does not use Chrome, web search, AI, an API key, or a remote suggestion service. Relevant later fields can suggest answers you already entered earlier in the same plan. Nothing is selected automatically. Presets are starting points, not evidence or confirmed findings. Citations, findings, costs, numerical targets, and section syntheses still need your input and review.
 
