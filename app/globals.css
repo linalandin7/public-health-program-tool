@@ -3366,3 +3366,9 @@ a {
 .plan-program-heading { align-items: flex-start; margin-bottom: 42px; }
 .plan-program-heading p { font-size: 1rem; line-height: 1.7; }
 .plan-program-heading .create-program-button { margin-top: 24px; min-height: 48px; font-size: 1rem; padding: 12px 20px; }
+
+/* Entry-page actions follow the established PIE colors. */
+.implementation-button { background: #ad4c16; border-color: #ad4c16; }
+.implementation-button:hover { background: #903d10; border-color: #903d10; }
+.evaluation-button { background: #7645a3; border-color: #7645a3; }
+.evaluation-button:hover { background: #603586; border-color: #603586; }

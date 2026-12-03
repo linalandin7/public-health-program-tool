@@ -388,22 +388,23 @@ export default function Home() {
               />
             ) : view === "implementation" || view === "evaluation" ? (
               <>
-                <div className="page-heading">
+                <div className="page-heading plan-program-heading">
                   <div>
-                    <span className="eyebrow">PLANNING, IMPLEMENTATION, AND EVALUATION</span>
                     <h1 tabIndex={-1}>{view === "implementation" ? "Implement a Program" : "Evaluate a Program"}</h1>
                     <p>{view === "implementation"
-                      ? "Turn your plan into action. Use your program’s delivery plan to organize activities, responsibilities, resources, and timelines."
-                      : "Understand your program’s progress. Use your evaluation plan and review stage to connect measures to the outcomes you want to achieve."}</p>
+                      ? "Put your health promotion plan into action."
+                      : "Review your program’s delivery and results."}</p>
+                    <button
+                      type="button"
+                      className={`btn primary create-program-button ${view === "implementation" ? "implementation-button" : "evaluation-button"}`}
+                      onClick={() => setCreating(true)}
+                      disabled={blocked}
+                    >
+                      <Plus size={18} aria-hidden="true" />
+                      {view === "implementation" ? "Add a Program" : "Add an Implemented Program"}
+                    </button>
                   </div>
                 </div>
-                <section className="panel phase-landing">
-                  <h2>Continue With Your Program</h2>
-                  <p>{view === "implementation"
-                    ? "Open a saved program and select Stage 8: Implementation Planning. Your existing nine-stage plan stays together in one place."
-                    : "Open a saved program and select Stage 9: Evaluation Planning. You can also review your complete plan there."}</p>
-                  <button type="button" className="btn primary" onClick={() => navigate("programs")}>Open My Programs</button>
-                </section>
               </>
             ) : view === "test" ? (
               <TestItLanding onPractice={() => navigate("practice")} />
