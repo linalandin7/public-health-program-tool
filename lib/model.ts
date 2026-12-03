@@ -1,3 +1,4 @@
+import { reviewPlanConnections } from "./program-connections";
 export type Row = Record<string, string>;
 export type Stage = {
   fields: Record<string, string>;
@@ -363,26 +364,7 @@ export function parseProjects(raw: string): Project[] {
   return x;
 }
 export function consistency(p: Project): string[] {
-  const issues: string[] = [];
-  if (!p.stages[2].rows.length)
-    issues.push("No sources entered: intervention support cannot be assessed.");
-  const selected = p.stages[3].fields["Selected theory"];
-  if (!selected)
-    issues.push("Choose a theory and map determinants to its constructs.");
-  if (!p.stages[5].fields["Support from supplied sources"])
-    issues.push(
-      "Connect intervention strategies to specific supplied findings and limitations.",
-    );
-  if (
-    p.stages[5].fields["Proposed activities"] &&
-    p.stages[6].fields.Activities !== p.stages[5].fields["Proposed activities"]
-  )
-    issues.push(
-      "Compare logic model activities with the intervention; their wording differs.",
-    );
-  if (!p.stages[8].fields["Connection to logic model"])
-    issues.push("Explain which logic model outcomes your evaluation measures.");
-  return issues;
+  return reviewPlanConnections(p).map((check) => check.message);
 }
 export function draft(
   p: Project,

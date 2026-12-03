@@ -42,6 +42,8 @@ import { EvidenceFinder } from "@/app/components/EvidenceFinder";
 import { BackupAndRestore } from "@/app/components/BackupAndRestore";
 import { restorePrograms, writePrograms } from "@/lib/program-backup";
 import { downloadPlan } from "@/lib/plan-download";
+import { ProgramConnections } from "@/app/components/ProgramConnections";
+import { markDependentStagesForReview } from "@/lib/program-connections";
 import { TheoryPractice } from "@/app/components/TheoryPractice";
 const icons = [
   Target,
@@ -181,7 +183,10 @@ export default function Home() {
     setProjects((prev) =>
       prev.map((x) =>
         x.id === active
-          ? { ...fn(structuredClone(x)), updated: new Date().toISOString() }
+          ? {
+              ...markDependentStagesForReview(x, fn(structuredClone(x))),
+              updated: new Date().toISOString(),
+            }
           : x,
       ),
     );
@@ -747,6 +752,7 @@ export default function Home() {
                   </span>
                 </div>
               )}
+              <ProgramConnections project={p} onGo={go} />
               <div className="workspace-grid">
                 <section className="stage-panel panel">
                   <div className="stage-heading">

@@ -161,3 +161,7 @@ The evidence packet separates a real 2024 PLOS ONE systematic review (doi:10.137
 Case progress uses `phpl.planning-case.commuter-movement.v1`, separately from program plans and the previous construct exercise's storage. Earlier saves are not migrated or overwritten. Unsupported saved cases are preserved and autosaving is disabled for that session; explicit reset first keeps a previous copy. Browser-storage limitations still apply. No new download, login, email service, or AI integration is introduced.
 
 This revision is a separate preview. Await explicit user review and approval before adding two further populations or beginning Deployment 3 (stronger program connections).
+
+## Deployment 3: Connected Program Planning
+
+Your Program Connections displays population → determinants → theory → activities → outcomes → evaluation with links to the relevant stages. Actionable checks identify missing links, delivery responsibilities, incomplete measurement plans and activity wording differences without claiming semantic or evidence verification. Editing a planning decision marks affected dependent stages for review and preserves all contents; navigation and evidence-search preferences do not invalidate completion.
