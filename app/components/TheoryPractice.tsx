@@ -1,43 +1,146 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Project } from "@/lib/model";
 import {
-  newPracticeState,
-  parsePractice,
-  practiceComplete,
-  practiceConstructs,
-  practiceRounds,
-  practiceTwist,
-  PRACTICE_KEY,
-  reviewedRoundCount,
-  type PracticeState,
-  type RoundAnswer,
-} from "@/lib/theory-practice";
+  adaptationChoices,
+  caseBrief,
+  caseComplete,
+  caseConnections,
+  caseEvidence,
+  caseStages,
+  caseToProgram,
+  CASE_STORAGE_KEY,
+  estimatedCost,
+  firstChoice,
+  getCaseAnswer,
+  newCaseState,
+  parseCaseState,
+  reviewedCaseStages,
+  selectedChoices,
+  theoryMechanism,
+  updateCaseChoice,
+  type CaseState,
+} from "@/lib/planning-case";
+
+function CaseFile() {
+  return (
+    <div className="case-file-content">
+      <p className="case-fictional">
+        The college, people, circumstances, and resource estimates below are
+        invented for this learning exercise.
+      </p>
+      <h3>Target Population</h3>
+      <p>{caseBrief.population}</p>
+      <h3>Health Need</h3>
+      <p>{caseBrief.need}</p>
+      <h3>Social Determinants And Conditions</h3>
+      <ul>
+        {caseBrief.socialConditions.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <h3>Behavioral And Social Determinants</h3>
+      <ul>
+        {caseBrief.determinants.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <h3>Set Barriers</h3>
+      <ul>
+        {caseBrief.barriers.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <h3>Assets And Available People</h3>
+      <ul>
+        {caseBrief.assets.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+      <h3>Resources And Timeline</h3>
+      <p>
+        <strong>$2,400</strong> initial pilot budget. {caseBrief.timeline} All
+        figures are fictional planning constraints.
+      </p>
+      <h3>Listen To The Students</h3>
+      {caseBrief.voices.map((voice) => (
+        <blockquote key={voice.person}>
+          <strong>{voice.person}:</strong> “{voice.quote}”
+        </blockquote>
+      ))}
+    </div>
+  );
+}
+
+function EvidencePacket() {
+  return (
+    <section className="case-evidence" aria-labelledby="case-evidence-heading">
+      <h3 id="case-evidence-heading">Your Evidence Packet</h3>
+      <article>
+        <span className="case-tag">Published Review · 2024</span>
+        <h4>{caseEvidence.title}</h4>
+        <p>
+          {caseEvidence.authors} · {caseEvidence.journal} · {caseEvidence.year}
+        </p>
+        <p>{caseEvidence.finding}</p>
+        <p>
+          <strong>Limits:</strong> {caseEvidence.limitation}
+        </p>
+        <a href={caseEvidence.url} target="_blank" rel="noopener noreferrer">
+          Read The Published Review (New Tab)
+        </a>
+      </article>
+      <article>
+        <span className="case-tag">
+          Fictional Local Context · Not A Publication
+        </span>
+        <h4>Commuter Listening Notes</h4>
+        <p>
+          Students in this case describe schedule and cost constraints, limited
+          social connection, and accessibility concerns. These invented comments
+          supply context, not representative prevalence estimates or causal
+          evidence.
+        </p>
+      </article>
+      <article>
+        <span className="case-tag">
+          Fictional Resource Notes · Not A Publication
+        </span>
+        <h4>Delivery Capacity</h4>
+        <p>
+          An indoor commons and limited coordinator/peer-leader time are
+          available. Additional space, staff, transport help, and partner
+          commitments require confirmation. Feasibility and acceptance are not
+          yet established.
+        </p>
+      </article>
+    </section>
+  );
+}
 
 export function TheoryPractice({
   onStartProgram,
   canCreateProgram,
 }: {
-  onStartProgram: () => void;
+  onStartProgram: (project: Project) => void;
   canCreateProgram: boolean;
 }) {
-  const [state, setState] = useState<PracticeState>(newPracticeState);
+  const [state, setState] = useState<CaseState>(newCaseState);
   const [ready, setReady] = useState(false);
   const [canSave, setCanSave] = useState(true);
-  const [saveStatus, setSaveStatus] = useState("Opening practice…");
+  const [saveStatus, setSaveStatus] = useState("Opening case…");
   const [error, setError] = useState("");
-  const [glossary, setGlossary] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(PRACTICE_KEY);
-      if (raw) setState(parsePractice(raw));
+      const raw = localStorage.getItem(CASE_STORAGE_KEY);
+      if (raw) setState(parseCaseState(raw));
     } catch {
       setCanSave(false);
-      setSaveStatus("Practice Save Unavailable");
+      setSaveStatus("Case Save Unavailable");
       setError(
-        "Saved practice could not be opened. It has been kept. You can still try the scenario here, but this session will not be saved.",
+        "Saved case work could not be opened. It has been kept. You can work through this case here, but this session will not be saved.",
       );
     }
     setReady(true);
@@ -45,258 +148,362 @@ export function TheoryPractice({
   useEffect(() => {
     if (!ready || !canSave) return;
     try {
-      localStorage.setItem(PRACTICE_KEY, JSON.stringify(state));
-      setSaveStatus("Practice Saved On This Device");
+      localStorage.setItem(CASE_STORAGE_KEY, JSON.stringify(state));
+      setSaveStatus("Case Saved On This Device");
       setError((current) =>
-        current.startsWith("This browser could not save practice progress")
-          ? ""
-          : current,
+        current.startsWith("This browser could not save") ? "" : current,
       );
     } catch {
-      setSaveStatus("Practice Not Saved On This Device");
+      setSaveStatus("Case Not Saved On This Device");
       setError(
-        "This browser could not save practice progress. You can continue while this page remains open.",
+        "This browser could not save case progress. You can continue while this page remains open.",
       );
     }
   }, [state, ready, canSave]);
   useEffect(() => {
     if (ready) heading.current?.focus();
   }, [state.step, ready]);
-
   const go = (step: number) => {
     setState((current) => ({ ...current, step }));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  const resetPractice = () => {
-    const next = newPracticeState();
+  const stage = caseStages[state.step - 1];
+  const answer = stage
+    ? getCaseAnswer(state, stage.id)
+    : { choices: [], reasoning: "", reviewed: false };
+  const notes = caseConnections(state);
+  const planCost =
+    state.step >= 10
+      ? estimatedCost(state)
+      : (firstChoice(state, "intervention")?.cost ?? null);
+  const budget = state.step >= 10 ? caseBrief.revisedBudget : caseBrief.budget;
+  const reviewed = reviewedCaseStages(state);
+  const firstUnreviewed =
+    caseStages.findIndex((item) => !getCaseAnswer(state, item.id).reviewed) + 1;
+  const highestAnswered = Math.max(
+    0,
+    ...caseStages.map((item, index) =>
+      getCaseAnswer(state, item.id).choices.length ? index + 1 : 0,
+    ),
+  );
+  const choose = (id: string) =>
+    setState((current) => updateCaseChoice(current, stage.id, id));
+  const reset = () => {
+    if (
+      !window.confirm(
+        "Start this fictional case over? Your case decisions and reflections will reset. Your program plans will stay.",
+      )
+    )
+      return;
     try {
-      const original = localStorage.getItem(PRACTICE_KEY);
-      if (original) localStorage.setItem(`${PRACTICE_KEY}:previous`, original);
-      localStorage.setItem(PRACTICE_KEY, JSON.stringify(next));
+      const original = localStorage.getItem(CASE_STORAGE_KEY);
+      if (original)
+        localStorage.setItem(`${CASE_STORAGE_KEY}:previous`, original);
+      const next = newCaseState();
+      localStorage.setItem(CASE_STORAGE_KEY, JSON.stringify(next));
       setState(next);
       setCanSave(true);
       setError("");
     } catch {
       setError(
-        "Practice could not be restarted. Your current saved practice has been kept.",
+        "The case could not be restarted. Your existing saved work has been kept.",
       );
     }
   };
-  const round = practiceRounds[state.step - 1];
-  const answer: RoundAnswer = round
-    ? state.answers[round.id] || {
-        construct: "",
-        action: "",
-        reviewed: false,
-        reflection: "",
-      }
-    : { construct: "", action: "", reviewed: false, reflection: "" };
-  const updateAnswer = (patch: Partial<RoundAnswer>) =>
-    setState((current) => ({
-      ...current,
-      answers: { ...current.answers, [round.id]: { ...answer, ...patch } },
-    }));
-  const chosenConstruct = practiceConstructs.find(
-    (construct) => construct.id === answer.construct,
-  );
-  const suggestedConstruct = round
-    ? practiceConstructs.find((construct) => construct.id === round.construct)!
-    : null;
-  const chosenAction = round?.actions.find(
-    (action) => action.id === answer.action,
-  );
-  const twistChoice = practiceTwist.actions.find(
-    (action) => action.id === state.twistAction,
-  );
-  const reviewed = reviewedRoundCount(state);
-  if (!ready) return <p>Opening theory practice…</p>;
+  if (!ready) return <p>Opening your practice case…</p>;
 
   return (
-    <section className="theory-practice" aria-labelledby="practice-heading">
-      <div className="practice-title">
+    <section className="planning-case" aria-labelledby="case-heading">
+      <header className="case-title">
         <div>
-          <span className="eyebrow">LEARN BY DOING · SCENARIO 1</span>
-          <h1 id="practice-heading" ref={heading} tabIndex={-1}>
-            Theory In Practice
+          <span className="eyebrow">PROGRAM PLANNING PRACTICE · CASE 1</span>
+          <h1 id="case-heading" ref={heading} tabIndex={-1}>
+            {caseBrief.title}
           </h1>
-          <p>Health Belief Model · A fictional campus flu clinic</p>
+          <p>{caseBrief.subtitle}</p>
         </div>
-        <span className="practice-save" role="status">
+        <span className="case-save" role="status">
           {saveStatus}
         </span>
-      </div>
-      <div className="practice-progress">
-        <label htmlFor="practice-progress">
-          {reviewed} of 6 construct rounds reviewed ·{" "}
-          {state.twistReviewed
+      </header>
+      <div className="case-progress">
+        <label htmlFor="case-progress">
+          {reviewed} of 9 planning stages reviewed ·{" "}
+          {state.adaptationReviewed
             ? "Adaptation reviewed"
-            : "Adaptation to explore"}
+            : "Adaptation still to explore"}
         </label>
         <progress
-          id="practice-progress"
-          max={7}
-          value={reviewed + Number(state.twistReviewed)}
+          id="case-progress"
+          max={10}
+          value={reviewed + Number(state.adaptationReviewed)}
         />
       </div>
-      <p className="practice-scope">
-        Fictional teaching scenario. The construct set follows your course
-        review, with edited teaching language. This exercise does not assess
-        anyone’s actual medical risk or establish that a program works.
+      <p className="case-fictional">
+        One fictional community, one health priority, and your program
+        decisions. The local case facts are invented; the published source is
+        identified separately. No AI is grading your writing.
       </p>
       {error && (
-        <p className="practice-error" role="alert">
+        <p className="case-error" role="alert">
           {error}
         </p>
       )}
-
-      {state.step === 0 && (
-        <div className="practice-intro">
-          <span className="practice-label">YOUR ROLE: PROGRAM DESIGNER</span>
-          <h2>Listen First. Choose With Purpose.</h2>
-          <p>
-            Elmbridge College’s fictional student health team wants its flu
-            vaccination clinic to be understandable and accessible. Students
-            have different beliefs, priorities, and practical constraints.
-          </p>
-          <p>
-            You’ll hear from six students. For each, identify the most relevant
-            construct, choose a response, and compare your reasoning with the
-            teaching feedback. Then adapt the plan when circumstances change.
-          </p>
-          <ul>
-            <li>
-              Six short rounds, one for each Health Belief Model construct.
-            </li>
-            <li>
-              Feedback explains both the reasoning and the limitations of each
-              response.
-            </li>
-            <li>
-              You can revise choices. Completing the activity is not a
-              certification of mastery.
-            </li>
-          </ul>
-          <button type="button" className="btn primary" onClick={() => go(1)}>
-            Start The Scenario
-          </button>
-        </div>
+      {state.step === 0 ? (
+        <>
+          <section className="case-intro">
+            <h2>You Have A Community. Now Build A Plan.</h2>
+            <p>
+              You are helping a fictional college design a feasible physical
+              activity pilot for commuter students. Work through the same nine
+              stages as the planning guide: frame the problem, choose
+              priorities, interpret evidence, apply theory, involve
+              stakeholders, design activities, connect outcomes, plan delivery,
+              and evaluate.
+            </p>
+            <p>
+              There is more than one defensible approach. Your choices will
+              build a proposal and reveal tradeoffs. A late budget change will
+              ask you to adapt the plan.
+            </p>
+            <label htmlFor="case-name">Name Your Pilot</label>
+            <input
+              id="case-name"
+              maxLength={100}
+              value={state.name}
+              onChange={(event) =>
+                setState((current) => ({
+                  ...current,
+                  name: event.target.value,
+                }))
+              }
+            />
+            <button type="button" className="btn primary" onClick={() => go(1)}>
+              Start Planning This Case
+            </button>
+          </section>
+          <details className="case-file" open>
+            <summary>Your Case File</summary>
+            <CaseFile />
+          </details>
+        </>
+      ) : (
+        <>
+          <nav className="case-stage-nav" aria-label="Case planning stages">
+            {caseStages.map((item, index) => (
+              <button
+                type="button"
+                key={item.id}
+                disabled={index + 1 > Math.max(state.step, highestAnswered + 1)}
+                aria-current={state.step === index + 1 ? "step" : undefined}
+                onClick={() => go(index + 1)}
+              >
+                <span>{index + 1}</span>
+                {item.title}
+                {getCaseAnswer(state, item.id).reviewed && (
+                  <span className="case-reviewed">Reviewed</span>
+                )}
+              </button>
+            ))}
+          </nav>
+          <details className="case-file">
+            <summary>
+              Open The Case File — Population, Conditions, Barriers &amp;
+              Resources
+            </summary>
+            <CaseFile />
+          </details>
+          <div
+            className={`case-budget ${planCost !== null && planCost > budget ? "case-budget-over" : ""}`}
+            role="status"
+          >
+            <strong>
+              {state.step >= 10
+                ? "Revised Available Budget"
+                : "Available Pilot Budget"}
+              : ${budget.toLocaleString("en-US")}
+            </strong>
+            <span>
+              {planCost === null
+                ? "Choose an intervention to see its estimate."
+                : `Your current planning estimate: $${planCost.toLocaleString("en-US")}`}
+            </span>
+          </div>
+        </>
       )}
 
-      {round && state.step >= 1 && state.step <= 6 && (
+      {stage && state.step >= 1 && state.step <= 9 && (
         <>
-          <article className="practice-case">
-            <span className="practice-label">
-              ROUND {state.step} OF 6 · LISTEN TO {round.person.toUpperCase()}
-            </span>
-            <h2>{round.person}’s Perspective</h2>
-            <p>{round.context}</p>
-            <blockquote>“{round.quote}”</blockquote>
-          </article>
-          <fieldset className="practice-question">
-            <legend>1. Which Construct Best Explains This Comment?</legend>
-            <p>
-              Select the strongest interpretation for this particular comment.
-            </p>
-            <div className="practice-choice-grid">
-              {[
-                ...practiceConstructs.slice((state.step + 1) % 6),
-                ...practiceConstructs.slice(0, (state.step + 1) % 6),
-              ].map((construct) => (
-                <label
-                  key={construct.id}
-                  className={answer.construct === construct.id ? "chosen" : ""}
-                >
-                  <input
-                    type="radio"
-                    name={`construct-${round.id}`}
-                    checked={answer.construct === construct.id}
-                    onChange={() =>
-                      updateAnswer({ construct: construct.id, reviewed: false })
+          <section className="case-stage">
+            <span className="eyebrow">PLANNING STAGE {state.step} OF 9</span>
+            <h2>{stage.title}</h2>
+            <p>{stage.context}</p>
+            {stage.id === "needs" && (
+              <div className="case-context">
+                <h3>What The Supplied Context Points To</h3>
+                <p>
+                  Work schedules, caring responsibilities, transport,
+                  affordability, and disability access are social and material
+                  conditions. Confidence, support, and awareness may also
+                  matter. Prioritize without treating all barriers as an
+                  individual motivation problem.
+                </p>
+              </div>
+            )}
+            {stage.id === "evidence" && <EvidencePacket />}
+            {stage.id === "intervention" && (
+              <p className="case-context">
+                <strong>Your priorities:</strong>{" "}
+                {selectedChoices(state, "needs")
+                  .map((choice) => choice.label)
+                  .join("; ") || "Not yet selected"}
+                <br />
+                <strong>Theory:</strong>{" "}
+                {firstChoice(state, "theory")?.label || "Not yet selected"}
+              </p>
+            )}
+            {stage.id === "logic" && (
+              <p className="case-context">
+                <strong>Your selected activities:</strong>{" "}
+                {firstChoice(state, "intervention")?.label ||
+                  "Not yet selected"}
+                <br />
+                {theoryMechanism(state)}
+              </p>
+            )}
+            <fieldset className="case-question">
+              <legend>{stage.question}</legend>
+              {stage.max > 1 && (
+                <p>
+                  Choose up to {stage.max}. {answer.choices.length} selected.
+                </p>
+              )}
+              <div className="case-options">
+                {stage.choices.map((choice) => (
+                  <label
+                    key={choice.id}
+                    className={
+                      answer.choices.includes(choice.id) ? "chosen" : ""
                     }
-                  />
-                  {construct.name}
+                  >
+                    <input
+                      type={stage.max === 1 ? "radio" : "checkbox"}
+                      name={`case-${stage.id}`}
+                      checked={answer.choices.includes(choice.id)}
+                      disabled={
+                        stage.max > 1 &&
+                        answer.choices.length >= stage.max &&
+                        !answer.choices.includes(choice.id)
+                      }
+                      onChange={() => choose(choice.id)}
+                    />
+                    <span>
+                      <strong>{choice.label}</strong>
+                      <span>{choice.detail}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            {stage.id === "theory" && answer.choices.length > 0 && (
+              <div className="case-context">
+                <h3>Relevant Constructs In This Case</h3>
+                <p>{theoryMechanism(state)}</p>
+                <p>
+                  These are constructs relevant to this case, rather than the
+                  entire theory.
+                </p>
+              </div>
+            )}
+            <label htmlFor={`case-reason-${stage.id}`}>
+              Why This Choice? What Would You Need To Check? (Optional)
+            </label>
+            <textarea
+              id={`case-reason-${stage.id}`}
+              rows={3}
+              value={answer.reasoning}
+              onChange={(event) =>
+                setState((current) => ({
+                  ...current,
+                  answers: {
+                    ...current.answers,
+                    [stage.id]: {
+                      ...getCaseAnswer(current, stage.id),
+                      reasoning: event.target.value,
+                    },
+                  },
+                }))
+              }
+              placeholder="Explain your reasoning, identify a tradeoff, or describe an alternative."
+            />
+            {stage.id === "evaluation" && (
+              <>
+                <label htmlFor="case-objective">
+                  Your Evaluation Objective (Optional)
                 </label>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset className="practice-question">
-            <legend>2. What Would You Try First?</legend>
-            <p>
-              Choose an activity, then consider what it addresses and what it
-              leaves unresolved.
-            </p>
-            <div className="practice-activity-options">
-              {round.actions.map((action) => (
-                <label
-                  key={action.id}
-                  className={answer.action === action.id ? "chosen" : ""}
-                >
-                  <input
-                    type="radio"
-                    name={`activity-${round.id}`}
-                    checked={answer.action === action.id}
-                    onChange={() =>
-                      updateAnswer({ action: action.id, reviewed: false })
-                    }
-                  />
-                  {action.label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <button
-            type="button"
-            className="btn primary"
-            disabled={!answer.construct || !answer.action}
-            onClick={() => updateAnswer({ reviewed: true })}
-          >
-            {answer.reviewed ? "Review Again" : "Review My Choices"}
-          </button>
-          {answer.reviewed && suggestedConstruct && chosenAction && (
-            <div
-              className="practice-feedback"
-              role="region"
-              aria-label="Feedback on your choices"
+                <textarea
+                  id="case-objective"
+                  rows={3}
+                  value={state.objective}
+                  onChange={(event) =>
+                    setState((current) => ({
+                      ...current,
+                      objective: event.target.value,
+                    }))
+                  }
+                  placeholder="By the end of the pilot, assess [specific measure] using [method]. Explain the basis for any numerical target."
+                />
+              </>
+            )}
+            <button
+              type="button"
+              className="btn primary"
+              disabled={!answer.choices.length}
+              onClick={() =>
+                setState((current) => ({
+                  ...current,
+                  answers: {
+                    ...current.answers,
+                    [stage.id]: {
+                      ...getCaseAnswer(current, stage.id),
+                      reviewed: true,
+                    },
+                  },
+                }))
+              }
             >
-              <h3>
-                {chosenConstruct?.id === suggestedConstruct.id
-                  ? "You Identified The Main Construct"
-                  : "Compare Your Interpretation"}
-              </h3>
+              Review This Decision
+            </button>
+          </section>
+          {answer.reviewed && (
+            <section
+              className="case-feedback"
+              aria-labelledby="case-feedback-heading"
+            >
+              <h3 id="case-feedback-heading">What Your Choices Mean</h3>
+              {selectedChoices(state, stage.id).map((choice) => (
+                <article key={choice.id}>
+                  <h4>{choice.label}</h4>
+                  <p>{choice.feedback}</p>
+                </article>
+              ))}
+              {notes.length > 0 && (
+                <>
+                  <h4>Connections To Check In Your Plan</h4>
+                  <ul>
+                    {notes.map((note) => (
+                      <li key={note}>{note}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
               <p>
-                <strong>Your choice: {chosenConstruct?.name}.</strong>{" "}
-                {chosenConstruct?.meaning}
+                You can revise your choices. Changing an earlier decision keeps
+                your later choices, but marks them for review.
               </p>
-              <p>
-                <strong>
-                  Best match in this comment: {suggestedConstruct.name}.
-                </strong>{" "}
-                {round.explanation}
-              </p>
-              <p className="practice-distinction">{round.distinction}</p>
-              <h3>Your Activity: {chosenAction.fit}</h3>
-              <p>{chosenAction.explanation}</p>
-              <h4>Consider The Tradeoff</h4>
-              <p>{chosenAction.tradeoff}</p>
-              <p>
-                You can change either choice above and review again. Another
-                activity may be reasonable when the context is different.
-              </p>
-              <label htmlFor={`reflection-${round.id}`}>
-                Your Reasoning Or An Alternative (Optional)
-              </label>
-              <textarea
-                id={`reflection-${round.id}`}
-                value={answer.reflection}
-                onChange={(event) =>
-                  updateAnswer({ reflection: event.target.value })
-                }
-                rows={3}
-                placeholder="What would you ask the student or check before acting?"
-              />
-            </div>
+            </section>
           )}
-          <div className="practice-navigation">
+          <div className="case-actions">
             <button
               type="button"
               className="btn secondary"
@@ -308,203 +515,253 @@ export function TheoryPractice({
               type="button"
               className="btn primary"
               disabled={!answer.reviewed}
-              onClick={() => go(state.step + 1)}
+              onClick={() =>
+                go(
+                  state.step === 9 && reviewed < 9
+                    ? firstUnreviewed
+                    : state.step + 1,
+                )
+              }
             >
-              {state.step === 6 ? "Adapt The Plan" : "Next Student"}
+              {state.step === 9
+                ? reviewed < 9
+                  ? "Review Unfinished Stages"
+                  : "Adapt To A Change"
+                : "Next Planning Stage"}
             </button>
           </div>
         </>
       )}
 
-      {state.step === 7 && (
-        <>
-          <article className="practice-case">
-            <span className="practice-label">NOW CHANGE THE CIRCUMSTANCES</span>
-            <h2>{practiceTwist.title}</h2>
-            <p>{practiceTwist.context}</p>
-          </article>
-          <fieldset className="practice-question">
-            <legend>{practiceTwist.question}</legend>
-            <div className="practice-activity-options">
-              {practiceTwist.actions.map((action) => (
+      {state.step === 10 && (
+        <section className="case-stage">
+          <span className="eyebrow">THE PLAN MEETS REAL LIFE</span>
+          <h2>Your Budget Changes</h2>
+          <p>
+            The fictional college reduces the available pilot budget from $2,400
+            to <strong>$1,600</strong>. Student advisors ask you to protect
+            access support. Your original intervention was{" "}
+            <strong>
+              {firstChoice(state, "intervention")?.label || "not selected"}
+            </strong>
+            .
+          </p>
+          <fieldset className="case-question">
+            <legend>How Will You Adapt Your Plan?</legend>
+            <div className="case-options">
+              {adaptationChoices.map((choice) => (
                 <label
-                  key={action.id}
-                  className={state.twistAction === action.id ? "chosen" : ""}
+                  key={choice.id}
+                  className={state.adaptation === choice.id ? "chosen" : ""}
                 >
                   <input
                     type="radio"
-                    name="practice-twist"
-                    checked={state.twistAction === action.id}
+                    name="case-adaptation"
+                    checked={state.adaptation === choice.id}
                     onChange={() =>
                       setState((current) => ({
                         ...current,
-                        twistAction: action.id,
-                        twistReviewed: false,
+                        adaptation: choice.id,
+                        adaptationReviewed: false,
                       }))
                     }
                   />
-                  {action.label}
+                  <span>
+                    <strong>{choice.label}</strong>
+                    <span>{choice.detail}</span>
+                  </span>
                 </label>
               ))}
             </div>
           </fieldset>
+          <label htmlFor="case-reflection">
+            What Changes, And What Must Be Protected? (Optional)
+          </label>
+          <textarea
+            id="case-reflection"
+            rows={3}
+            value={state.reflection}
+            onChange={(event) =>
+              setState((current) => ({
+                ...current,
+                reflection: event.target.value,
+              }))
+            }
+          />
           <button
             type="button"
             className="btn primary"
-            disabled={!state.twistAction}
+            disabled={!state.adaptation}
             onClick={() =>
-              setState((current) => ({ ...current, twistReviewed: true }))
+              setState((current) => ({ ...current, adaptationReviewed: true }))
             }
           >
             Review My Adaptation
           </button>
-          {state.twistReviewed && twistChoice && (
-            <div
-              className="practice-feedback"
-              role="region"
-              aria-label="Adaptation feedback"
-            >
-              <h3>{twistChoice.fit}</h3>
-              <p>{twistChoice.explanation}</p>
-              <p>{twistChoice.tradeoff}</p>
+          {state.adaptationReviewed && (
+            <div className="case-feedback">
+              <h3>Your Revised Approach</h3>
               <p>
-                <strong>The broader lesson:</strong> reminders, beliefs,
-                confidence, and actual access are different targets. A
-                theory-informed plan still needs community input and feasible
-                service changes.
+                {
+                  adaptationChoices.find(
+                    (choice) => choice.id === state.adaptation,
+                  )?.feedback
+                }
               </p>
+              {notes.length ? (
+                <ul>
+                  {notes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>
+                  The estimate fits the revised budget. Confirm real costs,
+                  access needs, staffing, and evaluation before delivery.
+                </p>
+              )}
             </div>
           )}
-          <div className="practice-navigation">
+          <div className="case-actions">
             <button
               type="button"
               className="btn secondary"
-              onClick={() => go(6)}
+              onClick={() => go(9)}
             >
-              Back To The Students
+              Back To Evaluation
             </button>
             <button
               type="button"
               className="btn primary"
-              disabled={!state.twistReviewed}
-              onClick={() => go(8)}
+              disabled={!state.adaptationReviewed}
+              onClick={() => go(11)}
             >
-              See My Takeaways
+              See My Program Proposal
             </button>
           </div>
-        </>
+        </section>
       )}
 
-      {state.step === 8 && (
-        <div className="practice-summary">
-          <span className="practice-label">REFLECT AND APPLY</span>
-          <h2>
-            {practiceComplete(state)
-              ? "You’ve Worked Through The Scenario"
-              : "Your Practice So Far"}
-          </h2>
-          <p>These are the distinctions to carry into your next program:</p>
-          <div className="practice-summary-grid">
-            {practiceRounds.map((item, i) => {
-              const result = state.answers[item.id];
-              const construct = practiceConstructs.find(
-                (construct) => construct.id === item.construct,
-              )!;
-              return (
-                <article key={item.id}>
-                  <h3>{construct.name}</h3>
-                  <p>{construct.meaning}</p>
-                  <p>
-                    <strong>{item.person}:</strong> {item.distinction}
-                  </p>
-                  <button
-                    type="button"
-                    className="practice-link"
-                    onClick={() => go(i + 1)}
-                  >
-                    {result?.reviewed ? "Revisit This Round" : "Try This Round"}
-                  </button>
-                </article>
-              );
-            })}
-          </div>
-          <label htmlFor="practice-takeaway">
-            What Would You Do Differently In Your Own Program?
-          </label>
-          <textarea
-            id="practice-takeaway"
-            rows={4}
-            value={state.takeaway}
-            onChange={(event) =>
-              setState((current) => ({
-                ...current,
-                takeaway: event.target.value,
-              }))
-            }
-            placeholder="Name a belief to explore, an access issue to address, or a question to ask your community."
-          />
-          <p className="practice-scope">
-            The Health Belief Model offers one lens on beliefs and action. It
-            does not fully explain structural or community-level change. Check
-            theory fit rather than assuming this model is right for every
-            program.
+      {state.step === 11 && (
+        <section className="case-stage case-proposal">
+          <span className="eyebrow">YOUR DECISIONS, CONNECTED</span>
+          <h2>{state.name || "Campus Connections Pilot"}</h2>
+          <p>
+            {caseComplete(state)
+              ? "You have reviewed the nine stages and adapted your plan."
+              : "This is your draft so far. Some decisions still need review."}{" "}
+            This is a fictional practice proposal, not a validated intervention.
           </p>
+          {caseStages.map((item, index) => (
+            <article key={item.id}>
+              <h3>
+                {index + 1}. {item.title}
+              </h3>
+              <p>
+                {selectedChoices(state, item.id)
+                  .map((choice) => choice.label)
+                  .join("; ") || "Not yet decided"}
+              </p>
+              {getCaseAnswer(state, item.id).reasoning && (
+                <p className="case-learner-note">
+                  {getCaseAnswer(state, item.id).reasoning}
+                </p>
+              )}
+              <button
+                type="button"
+                className="case-link"
+                onClick={() => go(index + 1)}
+              >
+                {getCaseAnswer(state, item.id).reviewed
+                  ? "Revisit This Decision"
+                  : "Review This Decision"}
+              </button>
+            </article>
+          ))}
+          <article>
+            <h3>Adaptation And Budget</h3>
+            <p>
+              {adaptationChoices.find(
+                (choice) => choice.id === state.adaptation,
+              )?.label || "Not yet decided"}
+            </p>
+            <p>
+              Current fictional estimate:{" "}
+              {estimatedCost(state) === null
+                ? "Not yet set"
+                : `$${estimatedCost(state)?.toLocaleString("en-US")}`}{" "}
+              against $1,600 available.
+            </p>
+            {state.reflection && <p>{state.reflection}</p>}
+            <button type="button" className="case-link" onClick={() => go(10)}>
+              Revisit The Adaptation
+            </button>
+          </article>
+          <div className="case-feedback">
+            <h3>Debrief: What Still Needs Attention?</h3>
+            <p>
+              A coherent pilot links a community priority to determinants, an
+              explicit theory mechanism, feasible activities, and measures of
+              the proposed change. Several designs can be defensible.
+            </p>
+            {notes.length ? (
+              <ul>
+                {notes.map((note) => (
+                  <li key={note}>{note}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>
+                Your selected elements have no flagged conflicts in this
+                exercise. That is not a quality certification: local fit, costs,
+                community priorities, and evidence still require review.
+              </p>
+            )}
+            <p>
+              Before applying this elsewhere, ask what information is missing
+              and whose perspective has not shaped the plan.
+            </p>
+          </div>
           <button
             type="button"
             className="btn primary"
             disabled={!canCreateProgram}
-            onClick={onStartProgram}
+            onClick={() => onStartProgram(caseToProgram(state))}
           >
-            Start My Own Program With This Theory
+            Open My Fictional Plan In The Program Builder
           </button>
           <p>
-            This creates a new, empty program with Health Belief Model selected.
-            Review whether it fits your real population and problem.
+            This creates a new practice program from your choices. Your existing
+            programs stay as they are, and every stage remains a draft for
+            review.
           </p>
-        </div>
+        </section>
       )}
 
-      <div className="practice-reference">
-        <button
-          type="button"
-          className="practice-link"
-          aria-expanded={glossary}
-          aria-controls="practice-glossary"
-          onClick={() => setGlossary(!glossary)}
-        >
-          {glossary ? "Hide Construct Guide" : "Open Construct Guide"}
-        </button>
-        {glossary && (
-          <dl id="practice-glossary">
-            {practiceConstructs.map((construct) => (
-              <div key={construct.id}>
-                <dt>{construct.name}</dt>
-                <dd>{construct.meaning}</dd>
-              </div>
+      {state.step > 0 && (
+        <details className="case-decisions">
+          <summary>Your Decisions So Far</summary>
+          <ol>
+            {caseStages.map((item) => (
+              <li key={item.id}>
+                <strong>{item.title}:</strong>{" "}
+                {selectedChoices(state, item.id)
+                  .map((choice) => choice.label)
+                  .join("; ") || "Not yet decided"}
+              </li>
             ))}
-          </dl>
-        )}
-      </div>
-      <div className="practice-finish">
+          </ol>
+        </details>
+      )}
+      <footer className="case-footer">
         <p>
-          Your practice progress is saved separately in this browser. Your
-          program plans stay as they are.
+          Case progress is saved separately in this browser when space is
+          available. Your program plans are saved separately from this exercise.
         </p>
-        <button
-          type="button"
-          className="practice-link"
-          onClick={() => {
-            if (
-              window.confirm(
-                "Start this scenario over and reset its choices and reflections? Your program plans will stay.",
-              )
-            )
-              resetPractice();
-          }}
-        >
-          Start Practice Over
+        <button type="button" className="case-link" onClick={reset}>
+          Start This Case Over
         </button>
-      </div>
+      </footer>
     </section>
   );
 }

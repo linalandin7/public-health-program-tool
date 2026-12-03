@@ -1,5 +1,343 @@
 @import "tailwindcss";
 
+.planning-case {
+  max-width: 1050px;
+  margin: 0 auto 40px;
+  font-size: 1rem;
+  color: #243c55;
+}
+.case-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.case-title h1 {
+  font-size: 2.25rem;
+  margin-bottom: 10px;
+}
+.case-title p {
+  font-size: 1.0625rem;
+  color: #4b6178;
+}
+.case-save {
+  background: #e9f4ed;
+  color: #235a40;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+}
+.case-progress label {
+  font-size: 0.9375rem;
+  margin-top: 14px;
+}
+.case-progress progress {
+  height: 8px;
+}
+.case-fictional {
+  font-size: 0.875rem;
+  color: #51657a;
+  line-height: 1.65;
+  margin: 16px 0;
+}
+.case-intro,
+.case-stage {
+  background: #fff;
+  border: 1px solid #aec2db;
+  border-radius: 12px;
+  padding: 26px;
+  margin: 22px 0;
+}
+.case-intro {
+  background: #edf4fe;
+}
+.planning-case h2 {
+  font-size: 1.6rem;
+  line-height: 1.35;
+}
+.planning-case h3 {
+  font-size: 1.2rem;
+}
+.planning-case h4 {
+  font-size: 1.0625rem;
+}
+.planning-case label {
+  font-size: 1rem;
+  margin-top: 18px;
+}
+.planning-case input,
+.planning-case textarea {
+  font-size: 1rem;
+  border-color: #8ba4c0;
+}
+.case-intro > .btn {
+  margin-top: 16px;
+}
+.planning-case .btn {
+  min-height: 46px;
+  font-size: 0.9375rem;
+}
+.case-file,
+.case-decisions {
+  background: #fff;
+  border: 1px solid #b8c9dc;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+.planning-case summary {
+  padding: 16px;
+  font-size: 1rem;
+  color: #1f4d7e;
+  font-weight: 700;
+  cursor: pointer;
+}
+.case-file-content {
+  padding: 0 22px 20px;
+}
+.case-file-content ul,
+.case-feedback ul,
+.case-decisions ol {
+  padding-left: 24px;
+  line-height: 1.8;
+}
+.case-file-content h3 {
+  margin-top: 24px;
+}
+.case-file-content blockquote {
+  border-left: 3px solid #39785d;
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: #edf6f0;
+  line-height: 1.7;
+}
+.case-stage-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 20px 0;
+}
+.case-stage-nav button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 8px;
+  border: 1px solid #b9c9dc;
+  background: #fff;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  min-height: 58px;
+  line-height: 1.5;
+}
+.case-stage-nav button[aria-current="step"] {
+  border-color: #245487;
+  background: #dfeaf9;
+  color: #183f6d;
+  font-weight: 700;
+}
+.case-stage-nav button > span:first-child {
+  border-radius: 50%;
+  background: #eef3fa;
+  min-width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+.case-stage-nav .case-reviewed {
+  font-size: 0.75rem;
+  margin-left: auto;
+  color: #2c654a;
+}
+.case-budget {
+  padding: 16px;
+  background: #eaf5ee;
+  border: 1px solid #a0c2ad;
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.9375rem;
+}
+.case-budget-over {
+  background: #fff2e7;
+  border-color: #cda57f;
+}
+.case-context {
+  padding: 16px;
+  background: #edf4fc;
+  border: 1px solid #bfd0e3;
+  border-radius: 8px;
+  margin: 20px 0;
+  line-height: 1.7;
+}
+.case-context p:last-child {
+  margin-bottom: 0;
+}
+.case-evidence article {
+  border: 1px solid #b8c9dc;
+  border-radius: 8px;
+  margin: 14px 0;
+  padding: 18px;
+}
+.case-evidence a {
+  color: #245487;
+  text-decoration: underline;
+}
+.case-tag {
+  display: inline-block;
+  background: #eaf1fa;
+  color: #254e7c;
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 0.8125rem;
+  margin-bottom: 10px;
+}
+.case-question {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 24px 0;
+}
+.case-question legend {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.case-options {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+}
+.case-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  border: 1px solid #afc2d8;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.case-options label:hover {
+  background: #f4f8fe;
+}
+.case-options label.chosen {
+  background: #e1edfd;
+  border-color: #245487;
+  box-shadow: inset 0 0 0 1px #245487;
+}
+.case-options input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin: 4px 0 0;
+  padding: 0;
+  accent-color: #245487;
+}
+.case-options label > span {
+  min-width: 0;
+}
+.case-options label strong,
+.case-options label > span > span {
+  display: block;
+}
+.case-options label > span > span {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: #4b6077;
+}
+.case-stage textarea {
+  margin-bottom: 20px;
+}
+.case-feedback {
+  border: 1px solid #9fbdac;
+  background: #f0f8f3;
+  border-radius: 10px;
+  padding: 24px;
+  margin: 22px 0;
+  line-height: 1.75;
+}
+.case-feedback article + article {
+  border-top: 1px solid #c1d6c9;
+  margin-top: 16px;
+  padding-top: 16px;
+}
+.case-actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0;
+}
+.case-proposal > article {
+  padding: 20px 0;
+  border-bottom: 1px solid #c3cfdd;
+}
+.case-proposal > article h3 {
+  color: #245487;
+}
+.case-learner-note {
+  padding-left: 14px;
+  border-left: 3px solid #a5b8cf;
+  white-space: pre-wrap;
+}
+.case-link {
+  color: #245487;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  padding: 10px 0;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+.case-decisions ol {
+  padding: 0 22px 20px 42px;
+}
+.case-decisions li {
+  margin-bottom: 12px;
+}
+.case-footer {
+  border-top: 1px solid #c0cddd;
+  padding-top: 18px;
+  margin-top: 28px;
+  color: #506479;
+  font-size: 0.875rem;
+}
+.case-error {
+  background: #fff2e7;
+  border: 1px solid #caa381;
+  border-radius: 8px;
+  padding: 16px;
+}
+@media (max-width: 720px) {
+  .case-title h1 {
+    font-size: 1.9rem;
+  }
+  .case-intro,
+  .case-stage {
+    padding: 20px 16px;
+  }
+  .case-stage-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .case-stage-nav button {
+    flex-wrap: wrap;
+  }
+  .case-feedback {
+    padding: 18px 16px;
+  }
+  .case-options label {
+    padding: 14px 12px;
+  }
+  .case-actions .btn {
+    flex: 1 1 150px;
+  }
+}
+
 .practice-entry {
   margin: 24px 0 32px;
   padding: 24px;
