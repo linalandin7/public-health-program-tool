@@ -179,3 +179,13 @@ Each recorded source has an expandable appraisal covering study design, populati
 ## Uix design home page changes
 
 Removed the top Workspace/My programs/Demonstration mode header. Save/download/restore controls no longer appear on the dashboard or guide; they appear within an individual program only after all nine stages have required entries and are marked complete. Header export controls and the final-review download use the same rule. Background browser autosaving continues while working on drafts.
+
+## New update series — Deployment 1 of 5: Home Page And Navigation
+
+The default view is now a dedicated Home page introducing the tool's role in health promotion program development, implementation and evaluation. Home retains the existing visual welcome card, process overview and all nine stage purpose/prompt explanations. The four listed primary tabs are Home, Planning Guide, Test It and Try a Preset Scenario.
+
+Planning Guide contains the existing My Programs dashboard, saved program cards, create/open/edit workflows and the complete nine-stage editor. Test It is a landing page with Test My Program (Coming Soon) and Practice a Case. Both Practice a Case and the Try a Preset Scenario tab open the same unchanged Campus Connections experience, with its existing separate saved progress. Storage keys, project format, autosaving, export completion rules, source review and case behavior are unchanged. No data migration or new scenario was added.
+
+Validation: all 56 existing tests and production build including TypeScript passed. Local browser checks covered all four tabs, both Home calls to action, all nine stage explanations, opening existing programs, unchanged program names after navigation, both paths into the existing saved case, and creating/editing a test program whose draft survived navigation and reload. At a 390px viewport, all four navigation buttons remained visible without horizontal page overflow. No download or email was triggered.
+
+This is a separate branch/commit, based on the previous home-page UI revision, so it can be reversed independently. Deployment 2–5 scope is not implemented here. Test My Program is intentionally unavailable. User data remains stored per browser/site address; changing preview addresses does not transfer saved work.
