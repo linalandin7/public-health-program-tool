@@ -3150,3 +3150,75 @@ a {
     padding: 16px;
   }
 }
+
+.primary-navigation .nav-item {
+  width: 100%;
+  text-align: left;
+  min-height: 46px;
+  line-height: 1.5;
+}
+.engagement-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin: 28px 0 38px;
+}
+.engagement-options > .panel {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.engagement-options h2 {
+  font-size: 1.45rem;
+  color: #234f7d;
+  margin: 0;
+}
+.engagement-options p {
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 0 0 6px;
+}
+.engagement-options .btn {
+  margin-top: auto;
+  min-height: 46px;
+  font-size: 0.95rem;
+}
+.home-planning-overview {
+  margin: 38px 0;
+}
+.home-planning-overview > h2 {
+  font-size: 1.8rem;
+}
+.home-planning-overview .guide-grid {
+  margin-bottom: 28px;
+}
+.primary-navigation .nav-item svg {
+  flex-shrink: 0;
+}
+@media (max-width: 720px) {
+  .primary-navigation {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .primary-navigation .nav-item {
+    justify-content: flex-start;
+    font-size: 0.875rem;
+    min-width: 0;
+    white-space: normal;
+  }
+  .engagement-options {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .engagement-options > .panel {
+    padding: 22px;
+  }
+  .engagement-options .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

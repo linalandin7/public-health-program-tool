@@ -5,13 +5,11 @@ import {
   ArrowLeft,
   Plus,
   Check,
-  ChevronRight,
   BookOpen,
   FlaskConical,
-  LayoutDashboard,
+  Home as HomeIcon,
   Download,
   Sparkles,
-  Users,
   Target,
   Layers,
   Leaf,
@@ -46,18 +44,9 @@ import { downloadPlan } from "@/lib/plan-download";
 import { PlanReview } from "@/app/components/PlanReview";
 import { ProgramConnections } from "@/app/components/ProgramConnections";
 import { markDependentStagesForReview } from "@/lib/program-connections";
+import { HomeLanding } from "@/app/components/HomeLanding";
+import { TestItLanding } from "@/app/components/TestItLanding";
 import { TheoryPractice } from "@/app/components/TheoryPractice";
-const icons = [
-  Target,
-  Compass,
-  BookOpen,
-  Layers,
-  Users,
-  Leaf,
-  Layers,
-  CheckCircle2,
-  Target,
-];
 const evidenceOptions = [
   "Requires further investigation",
   "Theory-informed proposal",
@@ -67,8 +56,8 @@ export default function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<string | null>(null);
-  const [view, setView] = useState<"programs" | "guide" | "practice">(
-    "programs",
+  const [view, setView] = useState<"home" | "programs" | "test" | "practice">(
+    "home",
   );
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
@@ -212,9 +201,19 @@ export default function Home() {
     setTimeout(() => focusRef.current?.focus(), 0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  function navigate(next: "home" | "programs" | "test" | "practice") {
+    setActive(null);
+    setView(next);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setTimeout(
+      () => document.querySelector<HTMLElement>("main h1")?.focus(),
+      0,
+    );
+  }
   function create() {
     if (!name.trim()) return;
     const x = newProject(name);
+    setView("programs");
     setProjects((a) => [x, ...a]);
     setActive(x.id);
     setCreating(false);
@@ -269,10 +268,7 @@ export default function Home() {
       <aside className={`sidebar ${p ? "workspace-sidebar" : ""}`}>
         <button
           className="brand"
-          onClick={() => {
-            setActive(null);
-            setView("programs");
-          }}
+          onClick={() => navigate("home")}
           aria-label="Public Health Program Lab home"
         >
           <span className="brand-mark">
@@ -282,37 +278,51 @@ export default function Home() {
             Public Health<span className="brand-sub">Program Lab</span>
           </span>
         </button>
-        <div className="sidebar-label">YOUR WORKSPACE</div>
-        <button
-          className={`nav-item ${!p && view === "programs" ? "selected" : ""}`}
-          onClick={() => {
-            setActive(null);
-            setView("programs");
-          }}
-        >
-          <LayoutDashboard size={18} />
-          My programs<span className="nav-count">{projects.length}</span>
-        </button>
-        <button
-          className={`nav-item ${!p && view === "guide" ? "selected" : ""}`}
-          onClick={() => {
-            setActive(null);
-            setView("guide");
-          }}
-        >
-          <BookOpen size={18} />
-          Planning guide
-        </button>
-        <button
-          className={`nav-item ${!p && view === "practice" ? "selected" : ""}`}
-          onClick={() => {
-            setActive(null);
-            setView("practice");
-          }}
-        >
-          <Compass size={18} />
-          Practice A Case
-        </button>
+        <div className="sidebar-label">EXPLORE THE TOOL</div>
+        <nav className="primary-navigation" aria-label="Primary navigation">
+          <button
+            type="button"
+            className={`nav-item ${!p && view === "home" ? "selected" : ""}`}
+            aria-current={!p && view === "home" ? "page" : undefined}
+            onClick={() => navigate("home")}
+          >
+            <HomeIcon size={18} />
+            Home
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${p || view === "programs" ? "selected" : ""}`}
+            aria-current={p || view === "programs" ? "page" : undefined}
+            onClick={() => navigate("programs")}
+          >
+            <BookOpen size={18} />
+            Planning Guide
+            <span
+              className="nav-count"
+              aria-label={`${projects.length} saved programs`}
+            >
+              {projects.length}
+            </span>
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${!p && view === "test" ? "selected" : ""}`}
+            aria-current={!p && view === "test" ? "page" : undefined}
+            onClick={() => navigate("test")}
+          >
+            <Target size={18} />
+            Test It
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${!p && view === "practice" ? "selected" : ""}`}
+            aria-current={!p && view === "practice" ? "page" : undefined}
+            onClick={() => navigate("practice")}
+          >
+            <Compass size={18} />
+            Try a Preset Scenario
+          </button>
+        </nav>
         {p ? (
           <>
             <div className="sidebar-label planning-label">PROGRAM PLANNING</div>
@@ -384,7 +394,14 @@ export default function Home() {
         )}
         {!p ? (
           <div className="dashboard">
-            {view === "practice" ? (
+            {view === "home" ? (
+              <HomeLanding
+                onPlanning={() => navigate("programs")}
+                onTest={() => navigate("test")}
+              />
+            ) : view === "test" ? (
+              <TestItLanding onPractice={() => navigate("practice")} />
+            ) : view === "practice" ? (
               <TheoryPractice
                 canCreateProgram={!blocked}
                 onStartProgram={(project) => {
@@ -396,18 +413,15 @@ export default function Home() {
                   );
                 }}
               />
-            ) : view === "programs" ? (
+            ) : (
               <>
                 <div className="page-heading">
                   <div>
                     <div className="eyebrow">IDEAS INTO IMPACT</div>
-                    <h1>
-                      Your next step toward
-                      <br className="desktop-break" /> a healthier community.
-                    </h1>
+                    <h1 tabIndex={-1}>Planning Guide</h1>
                     <p>
-                      From public health problems to evidence-informed
-                      interventions.
+                      Develop your program through nine stages. Create a new
+                      program or continue your saved work below.
                     </p>
                   </div>
                   <button
@@ -419,50 +433,6 @@ export default function Home() {
                     Create New Program
                   </button>
                 </div>
-                <section className="welcome-card">
-                  <div className="welcome-copy">
-                    <span className="pill light">
-                      <Compass size={14} />
-                      YOUR PROGRAM STARTS HERE
-                    </span>
-                    <h2>
-                      A clear path from
-                      <br />
-                      problem to program.
-                    </h2>
-                    <p>
-                      Explore the evidence. Connect the theory.
-                      <br />
-                      Design a program with purpose.
-                    </p>
-                    <button
-                      className="text-button"
-                      onClick={() => setView("guide")}
-                    >
-                      Explore the planning process <ArrowRight size={17} />
-                    </button>
-                  </div>
-                  <div className="path-art" aria-hidden="true">
-                    <div className="art-grid" />
-                    <div className="orbit orbit-one" />
-                    <div className="orbit orbit-two" />
-                    <span className="art-node node-1">
-                      <Target size={26} />
-                    </span>
-                    <span className="art-node node-2">
-                      <BookOpen size={26} />
-                    </span>
-                    <span className="art-node node-3">
-                      <Users size={26} />
-                    </span>
-                    <span className="art-node node-4">
-                      <Leaf size={28} />
-                    </span>
-                    <span className="art-caption">
-                      SMALL STEPS. LASTING IMPACT.
-                    </span>
-                  </div>
-                </section>
                 <div className="stats">
                   <div>
                     <span className="stat-icon blue">
@@ -602,62 +572,11 @@ export default function Home() {
                     Explore example <ArrowRight size={16} />
                   </button>
                 </section>
-                <section className="practice-entry">
-                  <div>
-                    <span className="eyebrow">LEARN BY DOING</span>
-                    <h2>Build A Program From A Fictional Case</h2>
-                    <p>
-                      Work through a commuter-student physical activity case,
-                      from community needs to intervention design and
-                      evaluation.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn primary"
-                    onClick={() => setView("practice")}
-                  >
-                    Try The Scenario
-                  </button>
-                </section>
-                <ProcessOverview onSelect={() => setView("guide")} />
                 <footer className="page-footer">
                   <FlaskConical size={16} />
                   Built for curious minds. Designed for healthier communities.
                   <span>Educational prototype · v0.1</span>
                 </footer>
-              </>
-            ) : (
-              <>
-                <div className="eyebrow">THE PLANNING GUIDE</div>
-                <h1>Nine stages. One connected plan.</h1>
-                <p className="lead">
-                  Planning is iterative. Revisit earlier decisions as evidence
-                  and community perspectives develop.
-                </p>
-                <ProcessOverview onSelect={() => {}} />
-                <div className="guide-grid">
-                  {stages.map((s, i) => {
-                    const Icon = icons[i];
-                    return (
-                      <article className="panel" key={s.title}>
-                        <Icon className="guide-icon" size={22} />
-                        <span className="eyebrow">STAGE {i + 1}</span>
-                        <h3>{s.title}</h3>
-                        <p>{s.purpose}</p>
-                        <p className="muted">{s.prompt}</p>
-                      </article>
-                    );
-                  })}
-                </div>
-                <button
-                  className="btn primary"
-                  onClick={() => setCreating(true)}
-                  disabled={blocked}
-                >
-                  <Plus size={17} />
-                  Create New Program
-                </button>
               </>
             )}
           </div>
@@ -1436,39 +1355,5 @@ function EditableTable({
         Add {label}
       </button>
     </div>
-  );
-}
-function ProcessOverview({ onSelect }: { onSelect: () => void }) {
-  return (
-    <section className="process-section">
-      <div className="section-heading">
-        <h2>The planning process</h2>
-        <button className="text-button" onClick={onSelect}>
-          View guide <ArrowRight size={15} />
-        </button>
-      </div>
-      <p className="muted">
-        A guided journey. Room to revisit, reflect, and refine at every step.
-      </p>
-      <div className="process-track">
-        {[
-          { n: "01–02", title: "Understand", icon: Compass },
-          { n: "03–05", title: "Connect", icon: BookOpen },
-          { n: "06–07", title: "Design", icon: Layers },
-          { n: "08–09", title: "Plan & evaluate", icon: Target },
-        ].map((x, i) => (
-          <div key={x.title}>
-            <span className={`process-icon process-${i}`}>
-              <x.icon size={21} />
-            </span>
-            <div>
-              <span className="eyebrow">STAGES {x.n}</span>
-              <strong>{x.title}</strong>
-            </div>
-            {i < 3 && <ChevronRight size={16} className="process-arrow" />}
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }
