@@ -10,10 +10,12 @@ export function PlanReview({
   project,
   onGo,
   onDownload,
+  canDownload,
 }: {
   project: Project;
   onGo: (stage: number) => void;
   onDownload: () => void;
+  canDownload: boolean;
 }) {
   const readiness = reportReadiness(project);
   const pending = readiness.filter((s) => !s.reviewed || s.gaps.length);
@@ -119,9 +121,17 @@ export function PlanReview({
           review.
         </p>
       )}
-      <button className="btn primary" type="button" onClick={onDownload}>
-        Download The Full Program Plan
-      </button>
+      {canDownload && (
+        <button className="btn primary" type="button" onClick={onDownload}>
+          Download The Full Program Plan
+        </button>
+      )}
+      {!canDownload && (
+        <p>
+          Complete and review stages 1–9 to access save, download, and restore
+          options.
+        </p>
+      )}
       <p>
         The readable file includes this summary, the logic model, delivery and
         evaluation tables, sources, and all nine sections. Open it in a browser
