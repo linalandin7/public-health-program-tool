@@ -38,8 +38,12 @@ export function PlanningOverview({ onPlanning }: { onPlanning: () => void }) {
       <div className="guide-grid">
         {stages.map((stage, i) => {
           const Icon = icons[i];
+          const group = i < 2 ? 0 : i < 5 ? 1 : i < 7 ? 2 : 3;
           return (
-            <article className="panel" key={stage.title}>
+            <article
+              className={`panel planning-stage planning-stage-${group}`}
+              key={stage.title}
+            >
               <Icon className="guide-icon" size={22} />
               <span className="eyebrow">STAGE {i + 1}</span>
               <h3>{stage.title}</h3>
