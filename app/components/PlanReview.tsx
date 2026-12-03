@@ -1,5 +1,6 @@
 "use client";
 import type { Project } from "@/lib/model";
+import { getProgramPlan, type ProgramPlan } from "@/lib/program-context";
 import {
   logicColumns,
   programSummary,
@@ -8,16 +9,38 @@ import {
 } from "@/lib/program-report";
 export function PlanReview({
   project,
+  programs,
   onGo,
   onDownload,
   canDownload,
 }: {
   project: Project;
+  programs: readonly Project[];
   onGo: (stage: number) => void;
   onDownload: () => void;
   canDownload: boolean;
 }) {
-  const readiness = reportReadiness(project);
+  let plan: ProgramPlan;
+  try {
+    plan = getProgramPlan(programs, project.id);
+  } catch (error) {
+    return (
+      <p className="storage-alert" role="alert">
+        {error instanceof Error
+          ? error.message
+          : "This program could not be reviewed. Your saved work has not changed."}
+      </p>
+    );
+  }
+  const readiness = reportReadiness(project).map((item) => ({
+    ...item,
+    gaps: [
+      ...item.gaps,
+      ...plan.gaps
+        .filter((gap) => gap.stage === item.stage && gap.kind === "unspecified")
+        .map((gap) => `Clarify ${gap.label}: currently unspecified.`),
+    ],
+  }));
   const pending = readiness.filter((s) => !s.reviewed || s.gaps.length);
   const sources = project.stages[2].rows.filter((r) =>
     r["Article or report title"]?.trim(),
@@ -91,6 +114,11 @@ export function PlanReview({
         <p>No source titles recorded.</p>
       )}
       <h2>Before You Share</h2>
+      <p>
+        Missing or unspecified entries below may limit a future program case.
+        This review uses the selected program’s existing responses and does not
+        fill gaps, predict outcomes, or change your plan.
+      </p>
       {pending.length ? (
         <ul className="report-readiness">
           {pending.map((item) => (

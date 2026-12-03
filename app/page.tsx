@@ -668,6 +668,7 @@ export default function Home() {
               )}
               <PlanReview
                 project={p}
+                programs={projects}
                 onGo={go}
                 onDownload={() => download(p)}
                 canDownload={programComplete}
