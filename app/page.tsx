@@ -439,7 +439,7 @@ export default function Home() {
                   <section className="programs-section">
                     <div className="section-heading">
                       <h2>
-                        Continue on This Device{" "}
+                        My programs{" "}
                         <span className="count-badge">{projects.length}</span>
                       </h2>
                       <span className="muted">Saved in this browser</span>
