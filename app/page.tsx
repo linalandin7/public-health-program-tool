@@ -442,20 +442,19 @@ export default function Home() {
                         My programs{" "}
                         <span className="count-badge">{projects.length}</span>
                       </h2>
-                      <span className="muted">Saved in this browser</span>
                     </div>
                     <div className="program-grid">
                       {projects.map((x) => {
-                        const n = x.stages.filter((s) => s.reviewed).length;
+                        const n = x.stages.slice(0, 5).filter((s) => s.reviewed).length;
                         return (
                           <article className="program-card" key={x.id}>
                             <div className="card-top">
                               <span
-                                className={`pill ${n === 9 ? "green-pill" : "blue-pill"}`}
+                                className={`pill ${n === 5 ? "green-pill" : "blue-pill"}`}
                               >
                                 {x.example
                                   ? "Fictional example"
-                                  : n === 9
+                                  : n === 5
                                     ? "Complete"
                                     : "In progress"}
                               </span>
@@ -481,10 +480,10 @@ export default function Home() {
                               </p>
                             </button>
                             <div className="progress-label">
-                              <span>{n} of 9 stages complete</span>
-                              <strong>{Math.round((n / 9) * 100)}%</strong>
+                              <span>{n} out of 5 steps complete</span>
+                              <strong>{Math.round((n / 5) * 100)}%</strong>
                             </div>
-                            <progress value={n} max={9} />
+                            <progress value={n} max={5} />
                             <div className="card-bottom">
                               <span>
                                 Updated{" "}
