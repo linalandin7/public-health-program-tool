@@ -249,6 +249,11 @@ export default function Home() {
     );
   }
   const count = p?.stages.filter((s) => s.reviewed).length || 0;
+  const programComplete =
+    !!p &&
+    p.stages.every(
+      (stage, i) => stage.reviewed && missing(stage, i).length === 0,
+    );
   const totalComplete = projects.filter((x) =>
     x.stages.every((s) => s.reviewed),
   ).length;
@@ -361,47 +366,10 @@ export default function Home() {
         </div>
       </aside>
       <main className="main">
-        <header className="topbar">
-          <div className="breadcrumb">
-            Workspace
-            <ChevronRight size={14} />
-            <strong>
-              {p
-                ? p.name
-                : view === "guide"
-                  ? "Planning guide"
-                  : view === "practice"
-                    ? "Case practice"
-                    : "My programs"}
-            </strong>
-          </div>
-          <div className="mode-pill">
-            <span />
-            Demonstration mode
-          </div>
-        </header>
         {storageError && (
           <div className="storage-alert" role="alert">
             {storageError}
           </div>
-        )}
-        {view !== "practice" && (
-          <BackupAndRestore
-            programs={projects}
-            activeProgram={p}
-            status={
-              blocked
-                ? "Saving Paused — Existing Browser Data Preserved"
-                : saveStatus
-            }
-            blocked={blocked}
-            onRestore={(restored) => {
-              restorePrograms(localStorage, STORAGE_KEY, restored);
-              setProjects(restored);
-              setBlocked(false);
-              setStorageError("");
-            }}
-          />
         )}
         {notice && (
           <div className="toast" role="status">
@@ -721,28 +689,35 @@ export default function Home() {
                     {saveStatus}
                   </span>
                 </div>
-                <div className="export-actions">
-                  <button className="btn secondary" onClick={() => download(p)}>
-                    <Download size={16} />
-                    Download Plan
-                  </button>
-                  <button
-                    className="icon-button"
-                    aria-label="Copy plan as Markdown"
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(exportMarkdown(p));
-                        setNotice("Plan copied as Markdown.");
-                      } catch {
-                        setNotice(
-                          "Copy unavailable. Use Download Plan to keep a readable copy of your work.",
-                        );
-                      }
-                    }}
-                  >
-                    <Copy size={18} />
-                  </button>
-                </div>
+                {programComplete && (
+                  <div className="export-actions">
+                    <button
+                      className="btn secondary"
+                      onClick={() => download(p)}
+                    >
+                      <Download size={16} />
+                      Download Plan
+                    </button>
+                    <button
+                      className="icon-button"
+                      aria-label="Copy plan as Markdown"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(
+                            exportMarkdown(p),
+                          );
+                          setNotice("Plan copied as Markdown.");
+                        } catch {
+                          setNotice(
+                            "Copy unavailable. Use Download Plan to keep a readable copy of your work.",
+                          );
+                        }
+                      }}
+                    >
+                      <Copy size={18} />
+                    </button>
+                  </div>
+                )}
               </div>
               {p.example && (
                 <div className="example-notice">
@@ -754,10 +729,29 @@ export default function Home() {
                   </span>
                 </div>
               )}
+              {programComplete && (
+                <BackupAndRestore
+                  programs={projects}
+                  activeProgram={p}
+                  status={
+                    blocked
+                      ? "Saving Paused — Existing Browser Data Preserved"
+                      : saveStatus
+                  }
+                  blocked={blocked}
+                  onRestore={(restored) => {
+                    restorePrograms(localStorage, STORAGE_KEY, restored);
+                    setProjects(restored);
+                    setBlocked(false);
+                    setStorageError("");
+                  }}
+                />
+              )}
               <PlanReview
                 project={p}
                 onGo={go}
                 onDownload={() => download(p)}
+                canDownload={programComplete}
               />
               <ProgramConnections project={p} onGo={go} />
               <div className="workspace-grid">

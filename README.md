@@ -175,3 +175,7 @@ Review Your Final Plan displays saved program entries as an at-a-glance summary,
 New PubMed searches default to a rolling five-calendar-year publication-date range, with visible exact dates and an All Dates option for foundational work or sparse results. Topic, population and systematic-review options remain editable; search terms go to PubMed only when the user opens the link. Date-range syntax and indexing/peer-review limitations were checked against official NLM guidance.
 
 Each recorded source has an expandable appraisal covering study design, population/setting fit, limitations, applicability, journal-policy/article-type peer-review checks, retraction/correction notices and verification notes. Entries remain manual and are preserved in exports/backups. The app does not automatically establish peer review, publication status, evidence quality or intervention effectiveness. Source-review gaps appear in the program connection checks.
+
+## Uix design home page changes
+
+Removed the top Workspace/My programs/Demonstration mode header. Save/download/restore controls no longer appear on the dashboard or guide; they appear within an individual program only after all nine stages have required entries and are marked complete. Header export controls and the final-review download use the same rule. Background browser autosaving continues while working on drafts.
