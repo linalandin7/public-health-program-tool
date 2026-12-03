@@ -43,6 +43,11 @@ import { restorePrograms, writePrograms } from "@/lib/program-backup";
 import { downloadPlan } from "@/lib/plan-download";
 import { PlanReview } from "@/app/components/PlanReview";
 import { ProgramConnections } from "@/app/components/ProgramConnections";
+import {
+  synthesizeStage,
+  syncStageSyntheses,
+  hasStageAnswers,
+} from "@/lib/stage-synthesis";
 import { markDependentStagesForReview } from "@/lib/program-connections";
 import { HomeLanding } from "@/app/components/HomeLanding";
 import { TestItLanding } from "@/app/components/TestItLanding";
@@ -65,9 +70,9 @@ export default function Home() {
   const [storageError, setStorageError] = useState("");
   const [blocked, setBlocked] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const [suggestion, setSuggestion] = useState<ReturnType<typeof draft> | null>(
-    null,
-  );
+  const [suggestion, setSuggestion] = useState<
+    (ReturnType<typeof draft> & { fromAnswers?: boolean }) | null
+  >(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [saveStatus, setSaveStatus] = useState("Opening saved work…");
   const [assistantTab, setAssistantTab] = useState<"draft" | "connections">(
@@ -175,7 +180,10 @@ export default function Home() {
       prev.map((x) =>
         x.id === active
           ? {
-              ...markDependentStagesForReview(x, fn(structuredClone(x))),
+              ...markDependentStagesForReview(
+                x,
+                syncStageSyntheses(x, fn(structuredClone(x))),
+              ),
               updated: new Date().toISOString(),
             }
           : x,
@@ -798,21 +806,7 @@ export default function Home() {
                         </div>
                       ))}
                   </div>
-                  {index === 2 && (
-                    <EvidenceFinder
-                      key={p.id}
-                      project={p}
-                      onChange={(fields) =>
-                        update((x) => {
-                          x.stages[2].fields = {
-                            ...x.stages[2].fields,
-                            ...fields,
-                          };
-                          return x;
-                        })
-                      }
-                    />
-                  )}
+                  {index === 2 && <EvidenceFinder />}
                   {cfg.columns && (
                     <EditableTable
                       columns={cfg.columns}
@@ -848,15 +842,37 @@ export default function Home() {
                       onChange={(e) =>
                         update((x) => {
                           x.stages[index].output = e.target.value;
+                          x.stages[index].outputMode = "manual";
                           x.stages[index].reviewed = false;
                           return x;
                         })
                       }
-                      placeholder="Write your synthesis here, or review a demonstration draft from the learning assistant."
+                      placeholder="Your answers will be woven into an editable synthesis as you complete this stage. You can also write your own."
                     />
                     <p className="field-help">
-                      Review the content, verify evidence, and revise it in your
-                      own words before marking this stage complete.
+                      {section.outputMode === "automatic"
+                        ? "This synthesis updates from your planning answers until you edit it. Editing keeps your version."
+                        : "Your saved or edited synthesis is protected. Review an updated version below when your planning answers change."}
+                    </p>
+                    <button
+                      type="button"
+                      className="btn secondary"
+                      disabled={!hasStageAnswers(section)}
+                      onClick={() =>
+                        setSuggestion({
+                          text: synthesizeStage(p, index),
+                          fromAnswers: true,
+                        })
+                      }
+                    >
+                      {section.output
+                        ? "Review Updated Synthesis"
+                        : "Build Synthesis From My Answers"}
+                    </button>
+                    <p className="field-help">
+                      Review the content and supporting evidence before marking
+                      this stage complete. Syntheses use coded templates, not
+                      live AI.
                     </p>
                   </div>
                   {!!errors.length && (
@@ -1148,9 +1164,15 @@ export default function Home() {
             </button>
             <span className="pill blue-pill">
               <Sparkles size={14} />
-              Demonstration suggestion
+              {suggestion.fromAnswers
+                ? "Synthesis From Your Answers"
+                : "Demonstration suggestion"}
             </span>
-            <h2 id="draft-title">Review before adding.</h2>
+            <h2 id="draft-title">
+              {suggestion.fromAnswers
+                ? "Review Your Updated Synthesis"
+                : "Review before adding."}
+            </h2>
             <p>
               This deterministic draft uses your entries and planning prompts.
               It does not supply verified evidence.
@@ -1211,6 +1233,11 @@ export default function Home() {
                 onClick={() => {
                   update((x) => {
                     x.stages[index].output = suggestion.text;
+                    x.stages[index].outputMode =
+                      suggestion.fromAnswers &&
+                      suggestion.text === synthesizeStage(x, index)
+                        ? "automatic"
+                        : "manual";
                     if (suggestion.fields)
                       x.stages[index].fields = {
                         ...x.stages[index].fields,
@@ -1227,7 +1254,9 @@ export default function Home() {
                 }}
               >
                 <Check size={16} />
-                Add reviewed draft
+                {suggestion.fromAnswers
+                  ? "Use This Synthesis"
+                  : "Add reviewed draft"}
               </button>
             </div>
           </section>

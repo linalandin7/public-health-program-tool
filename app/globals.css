@@ -3248,3 +3248,41 @@ a {
 .planning-stage .guide-icon {
   color: var(--stage-accent);
 }
+
+.evidence-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.evidence-resource-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #b7c9de;
+  border-radius: 9px;
+}
+.evidence-resource-grid h3 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+.evidence-resource-grid p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0;
+}
+.evidence-resource-grid .btn {
+  margin-top: auto;
+  min-height: 44px;
+}
+.output-section > .btn {
+  margin: 10px 0;
+}
+@media (max-width: 720px) {
+  .evidence-resource-grid {
+    grid-template-columns: 1fr;
+  }
+}

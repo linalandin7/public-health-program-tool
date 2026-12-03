@@ -71,3 +71,11 @@ The returned object is a detached, JSON-compatible snapshot. Editing it cannot e
 ## Validation
 
 Eight additional tests cover complete legacy plans, all nine sections and extra fields, same-name isolation across save/edit/reopen, detached copies and current-vs-saved freshness, rejected ambiguous/missing/malformed records, row-level gaps, empty new plans, read-only failure behavior, and restored-copy identity. The existing test suite remains in place. Browser checks additionally exercise existing and new programs through the unchanged UI before preview deployment.
+
+## Review revision: stage syntheses
+
+A stage may now have optional `outputMode: "automatic" | "manual"` metadata. This is backward compatible within the existing saved-program format and requires no migration. Missing metadata on a nonempty output protects legacy writing as manual. `sections` preserves this metadata along with the output; named context still reads original fields/rows as its source.
+
+`syncStageSyntheses(before, after)` refreshes automatic outputs when planning answers change. It ignores search preferences and navigation, skips stages with no own answers, and protects manual outputs. Editing an output sets manual mode. The explicit refresh dialog lets users inspect/edit a proposed replacement before applying it. Templates incorporate all current-stage fields/table values and relevant population, activity, or theory context; they do not validate evidence or predict effects.
+
+The evidence search builder is no longer rendered. Four resource links replace it, and legacy search preferences remain inert saved metadata. No PubMed article filters were added after the user replaced that request with direct resource buttons.

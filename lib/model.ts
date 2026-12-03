@@ -4,6 +4,7 @@ export type Stage = {
   fields: Record<string, string>;
   rows: Row[];
   output: string;
+  outputMode?: "automatic" | "manual";
   reviewed: boolean;
 };
 export type Project = {
@@ -345,6 +346,9 @@ export function parseProjects(raw: string): Project[] {
           (s: Stage) =>
             s &&
             typeof s.output === "string" &&
+            (s.outputMode === undefined ||
+              s.outputMode === "automatic" ||
+              s.outputMode === "manual") &&
             typeof s.reviewed === "boolean" &&
             s.fields &&
             typeof s.fields === "object" &&
