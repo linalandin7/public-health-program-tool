@@ -279,10 +279,15 @@ export default function Home() {
           aria-label="The PIE Playbook home"
         >
           <span className="brand-mark">
-            <FlaskConical size={25} />
+            <svg width="27" height="27" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 16 7 25 Q16 30 25 25 L28 16" fill="#e7b56c" />
+              <ellipse cx="16" cy="15" rx="13" ry="7" fill="#f6d799" />
+              <path d="m8 11 14 9 M14 9l12 8 M6 16l12 6 M24 11l-14 9 M18 9 6 17 M26 16l-12 6" />
+              <ellipse cx="16" cy="15" rx="13" ry="7" />
+              <path d="M11 5V3 M16 5V2 M21 5V3" />
+            </svg>
           </span>
           <span>
-            <span className="brand-sub">Planning, Implementation, and Evaluation</span>
             <span className="brand-title">The PIE Playbook</span>
           </span>
         </button>
@@ -303,7 +308,7 @@ export default function Home() {
             aria-current={p || view === "programs" ? "page" : undefined}
             onClick={() => navigate("programs")}
           >
-            <BookOpen size={18} />
+            <Compass size={18} />
             Plan a Program
             <span
               className="nav-count"
@@ -318,7 +323,7 @@ export default function Home() {
             aria-current={!p && view === "implementation" ? "page" : undefined}
             onClick={() => navigate("implementation")}
           >
-            <Target size={18} />
+            <BookOpen size={18} />
             Implement a Program
           </button>
           <button

@@ -3302,15 +3302,13 @@ a {
 }
 
 /* PIE Playbook branding; retain the established palette and workspace. */
-.brand { align-items: flex-start; gap: 9px; margin-bottom: 32px; }
+.brand { align-items: center; gap: 9px; margin-bottom: 32px; }
 .brand > span:last-child { min-width: 0; }
 .brand-mark { flex-shrink: 0; }
-.brand .brand-sub { display: block; margin: 0 0 9px; font-size: 0.875rem; line-height: 1.5; color: #526a80; font-weight: 500; letter-spacing: 0; }
 .brand-title { display: block; font-size: 1.25rem; line-height: 1.3; color: #234f7d; }
 .phase-landing { padding: 28px; }
 .phase-landing p { font-size: 1rem; line-height: 1.75; margin: 14px 0 22px; }
 @media (max-width: 720px) {
   .brand { margin-bottom: 0; }
-  .brand .brand-sub { font-size: 0.875rem; max-width: 240px; margin-bottom: 5px; }
   .brand-title { font-size: 1.2rem; }
 }
