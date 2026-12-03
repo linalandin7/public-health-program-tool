@@ -46,6 +46,7 @@ import {
   hasStageAnswers,
 } from "@/lib/stage-synthesis";
 import { markDependentStagesForReview } from "@/lib/program-connections";
+import { PhaseStepDefinitions } from "@/app/components/PhaseStepDefinitions";
 import { HomeLanding } from "@/app/components/HomeLanding";
 import { TestItLanding } from "@/app/components/TestItLanding";
 import { TheoryPractice } from "@/app/components/TheoryPractice";
@@ -405,6 +406,7 @@ export default function Home() {
                     </button>
                   </div>
                 </div>
+                <PhaseStepDefinitions phase={view === "implementation" ? "implement" : "evaluate"} />
               </>
             ) : view === "test" ? (
               <TestItLanding onPractice={() => navigate("practice")} />
@@ -436,6 +438,7 @@ export default function Home() {
                     </button>
                   </div>
                 </div>
+                <PhaseStepDefinitions phase="plan" />
                 {projects.length > 0 && (
                   <section className="programs-section">
                     <div className="section-heading">
