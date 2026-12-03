@@ -55,7 +55,7 @@ Search preferences are saved as additional string fields in the evidence stage. 
 5. Use the learning copilot to draft a suggestion, inspect and edit it in the review dialog, then choose **Add reviewed draft**. Logic model drafting proposes all eight fields; an empty stakeholder map gets editable stakeholder suggestions. These actions replace only the indicated section content after review.
 6. Complete the required entries and section output, then mark the stage complete. Editing a completed stage reopens it as a draft. **Continue as draft** permits incomplete work without claiming completion.
 7. Use **Check connections** to flag missing links and activity wording differences. Revisit later sections after changing earlier decisions.
-8. Export or copy the full plan as Markdown. In the copy, retain evidence limitations, assumptions, and demonstration labels.
+8. Use **Download Plan** for a readable HTML file you can open or print, or copy the full plan as Markdown. Use **Back Up This Program** or **Back Up All Programs** to keep editable restore files. In every copy, retain evidence limitations, assumptions, and demonstration labels.
 
 ## What works
 
@@ -66,7 +66,9 @@ Search preferences are saved as additional string fields in the evidence stage. 
 - Editable visual logic model with inputs, activities, outputs, three outcome horizons, assumptions, and external factors.
 - Deterministic demonstration drafting, reflection prompts, and basic cross-stage checks.
 - Complete fictional physical-inactivity example using Social Cognitive Theory. Its source entry is a fictional teaching note, explicitly not a published study or evidence of effectiveness.
-- Automatic browser saving, storage failure messages, and structured Markdown download/copy.
+- Automatic browser saving, clear save status, readable HTML plan downloads, Markdown copy, downloadable JSON backups, and previewed restore as new program copies.
+- Up to five recent recovery copies, when browser space permits; full-device-save failures are reported.
+- Optional email draft links with explicit instructions to manually attach downloaded files. No automatic emails or attachment delivery service.
 - Responsive desktop and mobile layouts; keyboard focus handling for dialogs.
 
 ## AI and evidence boundaries
@@ -83,7 +85,7 @@ No citations, community statistics, effectiveness claims, or precise budget esti
 
 Programs are stored as a versioned array under `phpl.projects.v1` in localStorage for the current origin/browser profile. Each project contains identity, name, update time, example flag, current stage, and nine stage records. Each stage contains field values, table rows, editable output, and a review state. No information is sent to an AI service or saved to a cloud database.
 
-Storage is browser-specific, limited, and not a backup. Clearing browser data, using another browser profile or URL/port, or private browsing can make saved work unavailable. The app catches failed saves and preserves unreadable data rather than silently replacing it. Export before resetting saved data. Markdown is readable elsewhere, but import/restore is deferred. Changing an earlier stage does not automatically invalidate later completion states; the student must revisit affected sections.
+Storage is browser-specific and limited. Clearing browser data, using another browser profile or URL/port, or private browsing can make saved work unavailable. The app catches failed saves and preserves unreadable data rather than silently replacing it. Download a backup for portability. JSON restore validates the file and previews its programs before adding them with new identities; existing programs are not overwritten. HTML and Markdown plans are readable copies, not restore files. Recovery copies remain in the same browser and are not a substitute for downloaded backups. Another tab changing the same workspace pauses autosave until the user preserves or restores their work. Changing an earlier stage does not automatically invalidate later completion states; the student must revisit affected sections.
 
 ## Architecture
 
@@ -100,14 +102,14 @@ National Cancer Institute, [Theory at a Glance: A Guide for Health Promotion Pra
 ## Validation completed
 
 - Production build and TypeScript compilation passed.
-- Eight automated domain tests passed.
+- 32 automated tests passed, including backup round trips, invalid files, copies instead of replacement, recovery history, storage quota failures, and escaped readable downloads.
 - Browser checks passed for project creation, required-field validation, contextual draft review/insertion, completion and progress, persistence after reload, fictional example navigation, logic model display, mobile layout at 390px, Markdown download, and editing/accepting generated stakeholder-table rows.
 - Full screen-reader testing, student usability sessions, and instructor review remain to be done.
 
 ## Next three improvements
 
 1. Run a small student usability pilot and faculty review: assess workflow comprehension, theory mapping, logic model alignment, and recognition of fictional/unsupported material.
-2. Add JSON backup/import with schema migration and stronger dependencies between stages, so changing an upstream decision flags specific downstream sections for review.
+2. Add stronger dependencies between stages, so changing an upstream decision flags specific downstream sections for review.
 3. Add optional server-side live AI with strict evidence provenance, structured response validation, no invented citations, and evaluations for educational quality. Keep deterministic fallback available.
 
 Automatic literature retrieval, cloud accounts/storage, collaboration, and payments remain outside Version 1.
@@ -141,3 +143,9 @@ Sign in at https://vercel.com/drop. Unzip the provided website ZIP and drop its 
 https://public-health-program-lab.vercel.app/
 
 Published successfully through Vercel Drop under Lina’s Team after the user completed identity verification. The public dashboard was opened and verified in the browser. The deployment contains the compiled static app; local project records are not shared. Future source changes require a fresh static build and upload.
+
+## Deployment 1: downloads and recovery
+
+No account, password, hosted account database, or automatic email service is used. **Open Save Options** provides a readable plan download for the active program, single-program and whole-workspace restore backups, backup upload with a review step, recent recovery copies, and an optional email draft. The email draft has no recipient by default and does not claim that a file is attached; the user attaches the download and sends it in their own email app. Backup files can contain all program entries and should be shared intentionally.
+
+The first deployment is for user review. Do not begin the scenario-learning deployment until the user approves this deployment. Later planned stages are one theory-practice scenario based on the supplied reference, stronger program connections, improved final deliverables, and better evidence support. Account-based saving was explicitly deferred in favor of downloads.

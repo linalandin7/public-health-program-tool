@@ -1,5 +1,107 @@
 @import "tailwindcss";
 
+.backup-panel {
+  margin: 22px 32px;
+  padding: 22px;
+  border: 1px solid #9eb6d3;
+  border-radius: 12px;
+  background: #fff;
+  color: #253e58;
+  font-size: 1rem;
+}
+.backup-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.backup-heading h2 {
+  font-size: 1.3rem;
+  margin: 0 0 5px;
+}
+.backup-heading p {
+  color: #245c47;
+  font-size: 0.9375rem;
+  margin: 0;
+}
+.backup-panel p {
+  line-height: 1.65;
+}
+#backup-controls > p:first-child {
+  margin-top: 20px;
+}
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.backup-panel .btn {
+  font-size: 0.9375rem;
+  min-height: 44px;
+}
+.backup-email,
+.backup-recovery {
+  border-top: 1px solid #ccd6e1;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.backup-panel h3 {
+  font-size: 1.1rem;
+}
+.backup-recovery ul,
+.backup-review ul {
+  padding-left: 22px;
+}
+.backup-recovery li {
+  margin: 14px 0;
+}
+.backup-recovery li > span {
+  display: block;
+  margin-bottom: 8px;
+}
+.backup-review ul {
+  max-height: 240px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.backup-review {
+  background: #edf4fe;
+  border: 1px solid #a7bedb;
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 20px;
+}
+.backup-link {
+  text-decoration: underline;
+  color: #245487;
+  padding: 10px 0;
+}
+.backup-error {
+  border: 1px solid #c99183;
+  background: #fff2ed;
+  padding: 14px;
+  border-radius: 6px;
+  color: #793729;
+}
+.backup-success {
+  border: 1px solid #9cbda9;
+  background: #eff9f2;
+  padding: 14px;
+  border-radius: 6px;
+  color: #245c3e;
+}
+@media (max-width: 720px) {
+  .backup-panel {
+    margin: 16px 15px;
+    padding: 18px 14px;
+  }
+  .backup-actions .btn {
+    width: 100%;
+  }
+}
+
 /* Guided links to PubMed; no searches are made until the user opens a link. */
 .evidence-finder {
   background: #f1f6fd;
