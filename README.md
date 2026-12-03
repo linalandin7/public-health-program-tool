@@ -102,7 +102,7 @@ National Cancer Institute, [Theory at a Glance: A Guide for Health Promotion Pra
 ## Validation completed
 
 - Production build and TypeScript compilation passed.
-- 32 automated tests passed, including backup round trips, invalid files, copies instead of replacement, recovery history, storage quota failures, and escaped readable downloads.
+- 37 automated tests passed, including backup round trips, invalid files, copies instead of replacement, recovery history, storage quota failures, and escaped readable downloads.
 - Browser checks passed for project creation, required-field validation, contextual draft review/insertion, completion and progress, persistence after reload, fictional example navigation, logic model display, mobile layout at 390px, Markdown download, and editing/accepting generated stakeholder-table rows.
 - Full screen-reader testing, student usability sessions, and instructor review remain to be done.
 
@@ -148,4 +148,14 @@ Published successfully through Vercel Drop under Lina’s Team after the user co
 
 No account, password, hosted account database, or automatic email service is used. **Open Save Options** provides a readable plan download for the active program, single-program and whole-workspace restore backups, backup upload with a review step, recent recovery copies, and an optional email draft. The email draft has no recipient by default and does not claim that a file is attached; the user attaches the download and sends it in their own email app. Backup files can contain all program entries and should be shared intentionally.
 
-The first deployment is for user review. Do not begin the scenario-learning deployment until the user approves this deployment. Later planned stages are one theory-practice scenario based on the supplied reference, stronger program connections, improved final deliverables, and better evidence support. Account-based saving was explicitly deferred in favor of downloads.
+Deployment 1 was reviewed and approved by the user before Deployment 2 began. Later planned stages are one theory-practice scenario based on the supplied reference, stronger program connections, improved final deliverables, and better evidence support. Account-based saving was explicitly deferred in favor of downloads.
+
+## Deployment 2: Theory In Practice
+
+**Practice Theory** is a separate learning area, also linked from **Try The Scenario** on the dashboard. One fictional campus flu-clinic scenario covers the six Health Belief Model constructs from the project owner's supplied theoretical review: perceived susceptibility, perceived severity, perceived benefits, perceived barriers, cues to action, and self-efficacy. Definitions and feedback use edited teaching language. The private reference document is not included in the repository.
+
+Each of six student perspectives asks learners to identify the most relevant construct and choose a response. Reviewing choices reveals construct distinctions, activity fit, and tradeoffs. Learners can revise choices and add their reasoning. A final change-of-circumstances decision emphasizes matching activities to actual barriers and checking feasibility. Completion reflects reviewed rounds and feedback, not a clinical assessment, graded examination, or certification of mastery. No live AI is used.
+
+Practice progress saves separately from programs under `phpl.theory-practice.hbm.v1`. Learners can revisit rounds, add reflections, and start a new empty program with HBM selected. This deployment adds no download or restore controls to the practice area. Fictional case details are not copied into that program. Unsupported practice saves are preserved; an explicit reset first preserves the previous saved copy. Browser storage still has the limitations described above.
+
+Deployment 2 is a separate preview based on Deployment 1. Do not start Deployment 3 (stronger program connections) until the user reviews and explicitly approves Deployment 2.
