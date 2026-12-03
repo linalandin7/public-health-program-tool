@@ -108,5 +108,5 @@ test("search preferences save and reopen without altering citations or reviewed 
   assert.deepEqual(readEvidenceSearch(reopened), search);
   assert.deepEqual(reopened.stages[2].rows, project.stages[2].rows);
   assert.equal(reopened.stages[2].reviewed, true);
-  assert.ok(exportMarkdown(reopened).includes("Evidence search topic"));
+  assert.ok(!exportMarkdown(reopened).includes("Evidence search topic"));
 });

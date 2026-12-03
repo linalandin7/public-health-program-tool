@@ -42,6 +42,7 @@ import { EvidenceFinder } from "@/app/components/EvidenceFinder";
 import { BackupAndRestore } from "@/app/components/BackupAndRestore";
 import { restorePrograms, writePrograms } from "@/lib/program-backup";
 import { downloadPlan } from "@/lib/plan-download";
+import { PlanReview } from "@/app/components/PlanReview";
 import { ProgramConnections } from "@/app/components/ProgramConnections";
 import { markDependentStagesForReview } from "@/lib/program-connections";
 import { TheoryPractice } from "@/app/components/TheoryPractice";
@@ -752,6 +753,11 @@ export default function Home() {
                   </span>
                 </div>
               )}
+              <PlanReview
+                project={p}
+                onGo={go}
+                onDownload={() => download(p)}
+              />
               <ProgramConnections project={p} onGo={go} />
               <div className="workspace-grid">
                 <section className="stage-panel panel">

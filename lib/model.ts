@@ -304,6 +304,7 @@ export function exportMarkdown(p: Project) {
         (s, i) =>
           `## ${i + 1}. ${stages[i].title}\n\nReview status: ${s.reviewed ? (p.example ? "Fictional sample section complete" : "Student marked complete") : "Draft"}\n\n` +
           Object.entries(s.fields)
+            .filter(([key]) => !key.startsWith("Evidence search "))
             .map(([k, v]) => `### ${k}\n${v || "Not entered"}\n`)
             .join("\n") +
           (s.rows.length
