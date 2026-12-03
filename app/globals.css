@@ -3222,3 +3222,29 @@ a {
     justify-content: center;
   }
 }
+
+/* Match description cards to the existing four process-icon colors. */
+.planning-stage-0 {
+  --stage-background: #eaf1fa;
+  --stage-accent: #6589af;
+}
+.planning-stage-1 {
+  --stage-background: #f7f0e9;
+  --stage-accent: #b1886b;
+}
+.planning-stage-2 {
+  --stage-background: #eef3ec;
+  --stage-accent: #7c9871;
+}
+.planning-stage-3 {
+  --stage-background: #f1eef7;
+  --stage-accent: #8b81a7;
+}
+.guide-grid .planning-stage {
+  background: var(--stage-background);
+  border-color: var(--stage-accent);
+  border-top-width: 4px;
+}
+.planning-stage .guide-icon {
+  color: var(--stage-accent);
+}
