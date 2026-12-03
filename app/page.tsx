@@ -42,6 +42,8 @@ import { EvidenceFinder } from "@/app/components/EvidenceFinder";
 import { BackupAndRestore } from "@/app/components/BackupAndRestore";
 import { restorePrograms, writePrograms } from "@/lib/program-backup";
 import { downloadPlan } from "@/lib/plan-download";
+import { TheoryPractice } from "@/app/components/TheoryPractice";
+import { startProgramFromPractice } from "@/lib/theory-practice";
 const icons = [
   Target,
   Compass,
@@ -62,7 +64,9 @@ export default function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<string | null>(null);
-  const [view, setView] = useState<"programs" | "guide">("programs");
+  const [view, setView] = useState<"programs" | "guide" | "practice">(
+    "programs",
+  );
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
   const [notice, setNotice] = useState("");
@@ -288,6 +292,16 @@ export default function Home() {
           <BookOpen size={18} />
           Planning guide
         </button>
+        <button
+          className={`nav-item ${!p && view === "practice" ? "selected" : ""}`}
+          onClick={() => {
+            setActive(null);
+            setView("practice");
+          }}
+        >
+          <Compass size={18} />
+          Practice Theory
+        </button>
         {p ? (
           <>
             <div className="sidebar-label planning-label">PROGRAM PLANNING</div>
@@ -346,7 +360,13 @@ export default function Home() {
             Workspace
             <ChevronRight size={14} />
             <strong>
-              {p ? p.name : view === "guide" ? "Planning guide" : "My programs"}
+              {p
+                ? p.name
+                : view === "guide"
+                  ? "Planning guide"
+                  : view === "practice"
+                    ? "Theory practice"
+                    : "My programs"}
             </strong>
           </div>
           <div className="mode-pill">
@@ -359,22 +379,24 @@ export default function Home() {
             {storageError}
           </div>
         )}
-        <BackupAndRestore
-          programs={projects}
-          activeProgram={p}
-          status={
-            blocked
-              ? "Saving Paused — Existing Browser Data Preserved"
-              : saveStatus
-          }
-          blocked={blocked}
-          onRestore={(restored) => {
-            restorePrograms(localStorage, STORAGE_KEY, restored);
-            setProjects(restored);
-            setBlocked(false);
-            setStorageError("");
-          }}
-        />
+        {view !== "practice" && (
+          <BackupAndRestore
+            programs={projects}
+            activeProgram={p}
+            status={
+              blocked
+                ? "Saving Paused — Existing Browser Data Preserved"
+                : saveStatus
+            }
+            blocked={blocked}
+            onRestore={(restored) => {
+              restorePrograms(localStorage, STORAGE_KEY, restored);
+              setProjects(restored);
+              setBlocked(false);
+              setStorageError("");
+            }}
+          />
+        )}
         {notice && (
           <div className="toast" role="status">
             {notice}
@@ -388,7 +410,20 @@ export default function Home() {
         )}
         {!p ? (
           <div className="dashboard">
-            {view === "programs" ? (
+            {view === "practice" ? (
+              <TheoryPractice
+                canCreateProgram={!blocked}
+                onStartProgram={() => {
+                  const project = startProgramFromPractice();
+                  setProjects((current) => [project, ...current]);
+                  setActive(project.id);
+                  setView("programs");
+                  setNotice(
+                    "Created a new program with Health Belief Model selected. Review whether it fits your community and problem.",
+                  );
+                }}
+              />
+            ) : view === "programs" ? (
               <>
                 <div className="page-heading">
                   <div>
@@ -592,6 +627,23 @@ export default function Home() {
                     disabled={blocked}
                   >
                     Explore example <ArrowRight size={16} />
+                  </button>
+                </section>
+                <section className="practice-entry">
+                  <div>
+                    <span className="eyebrow">LEARN BY DOING</span>
+                    <h2>Practice Theory In Action</h2>
+                    <p>
+                      Listen to fictional students, choose a response, and
+                      explore all six Health Belief Model constructs.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn primary"
+                    onClick={() => setView("practice")}
+                  >
+                    Try The Scenario
                   </button>
                 </section>
                 <ProcessOverview onSelect={() => setView("guide")} />
