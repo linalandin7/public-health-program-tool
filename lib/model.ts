@@ -192,11 +192,17 @@ export const theories = [
       "Explains reciprocal relationships between people, their behavior, and their environment.",
     constructs: [
       "Self-efficacy",
-      "Behavioral capability",
-      "Observational learning",
+      "Collective efficacy",
+      "Knowledge",
       "Outcome expectations",
-      "Reinforcement",
-      "Reciprocal determinism",
+      "Value expectations",
+      "Observational learning",
+      "Normative beliefs",
+      "Social support",
+      "Opportunities and barriers",
+      "Behavioral skills",
+      "Intentions",
+      "Reinforcement and punishment",
     ],
     application:
       "Physical activity, nutrition, and skills-based health promotion.",
@@ -229,7 +235,7 @@ export const theories = [
     summary:
       "Connects attitudes, social expectations, and perceived control with intentions and behavior.",
     constructs: [
-      "Attitudes",
+      "Attitudes towards the behavior",
       "Subjective norms",
       "Perceived behavioral control",
       "Behavioral intention",

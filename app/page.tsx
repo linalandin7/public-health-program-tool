@@ -43,7 +43,6 @@ import { BackupAndRestore } from "@/app/components/BackupAndRestore";
 import { restorePrograms, writePrograms } from "@/lib/program-backup";
 import { downloadPlan } from "@/lib/plan-download";
 import { TheoryPractice } from "@/app/components/TheoryPractice";
-import { startProgramFromPractice } from "@/lib/theory-practice";
 const icons = [
   Target,
   Compass,
@@ -300,7 +299,7 @@ export default function Home() {
           }}
         >
           <Compass size={18} />
-          Practice Theory
+          Practice A Case
         </button>
         {p ? (
           <>
@@ -365,7 +364,7 @@ export default function Home() {
                 : view === "guide"
                   ? "Planning guide"
                   : view === "practice"
-                    ? "Theory practice"
+                    ? "Case practice"
                     : "My programs"}
             </strong>
           </div>
@@ -413,13 +412,12 @@ export default function Home() {
             {view === "practice" ? (
               <TheoryPractice
                 canCreateProgram={!blocked}
-                onStartProgram={() => {
-                  const project = startProgramFromPractice();
+                onStartProgram={(project) => {
                   setProjects((current) => [project, ...current]);
                   setActive(project.id);
                   setView("programs");
                   setNotice(
-                    "Created a new program with Health Belief Model selected. Review whether it fits your community and problem.",
+                    "Created a new fictional case plan from your decisions. Review its assumptions and unresolved issues in the program builder.",
                   );
                 }}
               />
@@ -632,10 +630,11 @@ export default function Home() {
                 <section className="practice-entry">
                   <div>
                     <span className="eyebrow">LEARN BY DOING</span>
-                    <h2>Practice Theory In Action</h2>
+                    <h2>Build A Program From A Fictional Case</h2>
                     <p>
-                      Listen to fictional students, choose a response, and
-                      explore all six Health Belief Model constructs.
+                      Work through a commuter-student physical activity case,
+                      from community needs to intervention design and
+                      evaluation.
                     </p>
                   </div>
                   <button
