@@ -38,6 +38,7 @@ import {
 import { exampleProject } from "@/lib/example";
 import { getPreset } from "@/lib/presets";
 import { PresetField } from "@/app/components/PresetField";
+import { EvidenceFinder } from "@/app/components/EvidenceFinder";
 const icons = [
   Target,
   Compass,
@@ -799,6 +800,21 @@ export default function Home() {
                         </div>
                       ))}
                   </div>
+                  {index === 2 && (
+                    <EvidenceFinder
+                      key={p.id}
+                      project={p}
+                      onChange={(fields) =>
+                        update((x) => {
+                          x.stages[2].fields = {
+                            ...x.stages[2].fields,
+                            ...fields,
+                          };
+                          return x;
+                        })
+                      }
+                    />
+                  )}
                   {cfg.columns && (
                     <EditableTable
                       columns={cfg.columns}

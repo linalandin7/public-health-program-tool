@@ -1,5 +1,130 @@
 @import "tailwindcss";
 
+/* Guided links to PubMed; no searches are made until the user opens a link. */
+.evidence-finder {
+  background: #f1f6fd;
+  border: 1px solid #a9bfdc;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 0 0 28px;
+  min-width: 0;
+}
+.evidence-finder h2 {
+  font-size: 1.5rem;
+  color: #183f6e;
+}
+.evidence-finder > p,
+.evidence-next p {
+  font-size: 1rem;
+  color: #3d5269;
+}
+.evidence-finder label {
+  font-size: 0.9375rem;
+  color: #243f5b;
+  margin-top: 16px;
+}
+.evidence-finder input,
+.evidence-finder textarea,
+.evidence-finder select {
+  font-size: 1rem;
+  min-height: 44px;
+  border-color: #8ba4c1;
+}
+.evidence-finder input::placeholder,
+.evidence-finder textarea::placeholder {
+  color: #607187;
+}
+.evidence-search-tools button {
+  color: #245487;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  font-size: 0.875rem;
+  text-align: left;
+  padding: 6px 0;
+}
+.evidence-finder .evidence-help {
+  font-size: 0.875rem;
+  color: #4d6074;
+  line-height: 1.65;
+  margin: 4px 0 14px;
+}
+.evidence-finder .evidence-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.evidence-checkbox input {
+  width: 20px;
+  height: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+  accent-color: #245487;
+}
+.evidence-search-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.evidence-search-grid > div {
+  min-width: 0;
+}
+.evidence-query {
+  background: white;
+  border: 1px solid #c2d1e2;
+  border-radius: 8px;
+  padding: 14px;
+  margin: 20px 0 12px;
+  font-size: 0.9375rem;
+  color: #253e58;
+}
+.evidence-query p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.evidence-search-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.evidence-search-actions .btn {
+  font-size: 1rem;
+  min-height: 48px;
+}
+.evidence-search-actions > a:not(.btn) {
+  font-size: 0.875rem;
+  color: #245487;
+  text-decoration: underline;
+  padding: 10px 0;
+}
+.evidence-next {
+  border-top: 1px solid #bbcce0;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.evidence-next h3 {
+  font-size: 1.0625rem;
+  color: #253e58;
+}
+.evidence-next p:last-child {
+  font-size: 0.875rem;
+  margin-bottom: 0;
+}
+@media (max-width: 720px) {
+  .evidence-finder {
+    padding: 18px 14px;
+  }
+  .evidence-search-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .evidence-search-actions .btn {
+    width: 100%;
+  }
+}
+
 :root {
   --ink: #24384c;
   --muted: #71808d;
