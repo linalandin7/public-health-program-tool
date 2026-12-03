@@ -49,7 +49,8 @@ import { markDependentStagesForReview } from "@/lib/program-connections";
 import { PhaseStepDefinitions } from "@/app/components/PhaseStepDefinitions";
 import { HomeLanding } from "@/app/components/HomeLanding";
 import { TestItLanding } from "@/app/components/TestItLanding";
-import { TheoryPractice } from "@/app/components/TheoryPractice";
+import { PieCaseGame } from "@/app/components/PieCaseGame";
+import type { CaseId } from "@/lib/pie-cases";
 type View = "home" | "programs" | "implementation" | "evaluation" | "test" | "practice";
 const evidenceOptions = [
   "Requires further investigation",
@@ -61,6 +62,7 @@ export default function Home() {
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [view, setView] = useState<View>("home");
+  const [practiceCase, setPracticeCase] = useState<CaseId>("campus-connections");
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
   const [notice, setNotice] = useState("");
@@ -409,9 +411,12 @@ export default function Home() {
                 <PhaseStepDefinitions phase={view === "implementation" ? "implement" : "evaluate"} />
               </>
             ) : view === "test" ? (
-              <TestItLanding onPractice={() => navigate("practice")} />
+              <TestItLanding onPractice={(id) => { setPracticeCase(id); navigate("practice"); }} />
             ) : view === "practice" ? (
-              <TheoryPractice
+              <PieCaseGame
+                key={practiceCase}
+                caseId={practiceCase}
+                onBack={() => navigate("test")}
                 canCreateProgram={!blocked}
                 onStartProgram={(project) => {
                   setProjects((current) => [project, ...current]);

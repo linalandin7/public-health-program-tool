@@ -1,46 +1,23 @@
 "use client";
-import { Compass, Target, ArrowRight } from "lucide-react";
-export function TestItLanding({ onPractice }: { onPractice: () => void }) {
+import { BookOpen, Compass, Sun } from 'lucide-react';
+import { pieCases, type CaseId } from '@/lib/pie-cases';
+const icons = [Compass, BookOpen, Sun];
+export function TestItLanding({ onPractice }: { onPractice: (id: CaseId) => void }) {
   return (
     <>
-      <div className="page-heading">
-        <div>
-          <span className="eyebrow">LEARN BY DOING</span>
-          <h1 tabIndex={-1}>PIE Lab</h1>
-          <p>
-            Explore hypothetical situations and practice the decisions involved
-            in health promotion program planning.
-          </p>
-        </div>
-      </div>
-      <section className="engagement-options" aria-label="PIE Lab options">
-        <article className="panel">
-          <Target size={26} aria-hidden="true" />
-          <h2>Test My Program</h2>
-          <span className="pill blue-pill">Coming Soon</span>
-          <p>
-            A future way to explore how your own program could respond to
-            hypothetical real-world situations.
-          </p>
-          <button type="button" className="btn secondary" disabled>
-            Test My Program — Coming Soon
-          </button>
-        </article>
-        <article className="panel">
-          <Compass size={26} aria-hidden="true" />
-          <h2>Practice a Case</h2>
-          <p>
-            Work through a commuter-student physical activity case, from
-            community needs to intervention design and evaluation.
-          </p>
-          <button type="button" className="btn primary" onClick={onPractice}>
-            Practice a Case <ArrowRight size={17} />
-          </button>
-          <p className="field-help">
-            Practice a Case is part of PIE Lab.
-          </p>
-        </article>
+      <div className="page-heading"><div><h1 tabIndex={-1}>PIE Lab</h1><p>Test your knowledge with these hypothetical situations, see how you score.</p></div></div>
+      <section className="lab-case-grid" aria-label="Choose a practice case">
+        {pieCases.map((scenario, i) => {
+          const Icon = icons[i];
+          return <article className={`lab-case-card lab-case-card-${i}`} key={scenario.id}>
+            <div className="lab-card-top"><Icon size={25} aria-hidden="true" /><span>7 steps · Up to 14 points</span></div>
+            <h2>{scenario.title}</h2><p className="lab-location">{scenario.location}</p>
+            <h3>{scenario.topic}</h3><p>{scenario.population}</p><p>{scenario.mission}</p>
+            <button type="button" className="btn primary" onClick={() => onPractice(scenario.id)}>Open Case</button>
+          </article>;
+        })}
       </section>
+      <p className="lab-fictional">Each case is fictional and has prewritten choices and feedback. No AI or live outcome prediction is involved. Progress is kept separately for each case on this device.</p>
     </>
   );
 }
