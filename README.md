@@ -165,3 +165,7 @@ This revision is a separate preview. Await explicit user review and approval bef
 ## Deployment 3: Connected Program Planning
 
 Your Program Connections displays population → determinants → theory → activities → outcomes → evaluation with links to the relevant stages. Actionable checks identify missing links, delivery responsibilities, incomplete measurement plans and activity wording differences without claiming semantic or evidence verification. Editing a planning decision marks affected dependent stages for review and preserves all contents; navigation and evidence-search preferences do not invalidate completion.
+
+## Deployment 4: Review And Share A Complete Plan
+
+Review Your Final Plan displays saved program entries as an at-a-glance summary, a six-part logic model, recorded sources, and stage-specific unfinished-work links. The existing readable download now includes these sections plus delivery/evaluation tables, source limitations, full nine-stage details and print styles for saving to PDF in a browser. No missing findings or targets are invented; evidence-search settings remain saved but are omitted from reports. Backups retain the full editable data.
