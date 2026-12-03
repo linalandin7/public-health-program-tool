@@ -10,9 +10,9 @@ export function TestItLanding({ onPractice }: { onPractice: (id: CaseId) => void
         {pieCases.map((scenario, i) => {
           const Icon = icons[i];
           return <article className={`lab-case-card lab-case-card-${i}`} key={scenario.id}>
-            <div className="lab-card-top"><Icon size={25} aria-hidden="true" /><span>7 steps · Up to 14 points</span></div>
-            <h2>{scenario.title}</h2><p className="lab-location">{scenario.location}</p>
-            <h3>{scenario.topic}</h3><p>{scenario.population}</p><p>{scenario.mission}</p>
+            <div className="lab-card-top"><Icon size={25} aria-hidden="true" /><span>Case {i + 1}</span></div>
+            <h2>{scenario.title}</h2><p className="lab-location">{scenario.organization} · {scenario.city}</p>
+            <h3>{scenario.topic}</h3>
             <button type="button" className="btn primary" onClick={() => onPractice(scenario.id)}>Open Case</button>
           </article>;
         })}

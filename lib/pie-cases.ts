@@ -7,7 +7,7 @@ export type CaseId = 'campus-connections' | 'mountain-table' | 'heat-ready';
 export type GameChoice = { id: string; label: string; points: number; feedback: string };
 export type GameStep = { context: string; question: string; choices: GameChoice[] };
 export type PieCase = {
-  id: CaseId; title: string; location: string; population: string; topic: string;
+  id: CaseId; title: string; organization: string; city: string; location: string; population: string; topic: string;
   mission: string; conditions: string[]; assets: string[]; constraints: string;
   voice: string; evidence: string[]; challenge: string; takeaway: string; steps: GameStep[];
 };
@@ -15,6 +15,7 @@ const choice = (id: string, label: string, points: number, feedback: string): Ga
 export const pieCases: PieCase[] = [
   {
     id: 'campus-connections', title: 'Campus Connections',
+    organization: 'Elmbridge College', city: 'Portland',
     location: 'Fictional Elmbridge College · Portland metro area, Oregon',
     population: 'Commuter students ages 18–35, including students with jobs, caring responsibilities, and disabilities',
     topic: 'Accessible physical activity',
@@ -66,6 +67,7 @@ export const pieCases: PieCase[] = [
   },
   {
     id: 'mountain-table', title: 'Mountain Table',
+    organization: 'Laurel Ridge Senior Center', city: 'Hazard',
     location: 'Fictional Laurel County service area · rural eastern Kentucky',
     population: 'Adults ages 65 and older living in scattered rural communities, including people living alone and without reliable transport',
     topic: 'Reliable access to nutritious food',
@@ -117,6 +119,7 @@ export const pieCases: PieCase[] = [
   },
   {
     id: 'heat-ready', title: 'Heat Ready',
+    organization: 'Valley Harvest Cooperative', city: 'El Centro',
     location: 'Fictional agricultural cooperative · Imperial Valley, California',
     population: 'Seasonal outdoor agricultural workers, including Spanish-speaking workers and workers who travel between job sites',
     topic: 'Reducing barriers to heat-safety practices',
