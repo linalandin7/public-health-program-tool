@@ -25,19 +25,7 @@ export function HomeLanding({
       </div>
       <section className="welcome-card pie-welcome">
         <div className="welcome-copy">
-          <span className="pill light">
-            <Compass size={14} />
-            YOUR PROGRAM STARTS HERE
-          </span>
           <h2>Promoting health one program at a time</h2>
-          <p>
-            Explore the evidence. Connect the theory.
-            <br />
-            Design a program with purpose.
-          </p>
-          <button className="text-button" onClick={onPlanning}>
-            Explore the planning process <ArrowRight size={17} />
-          </button>
         </div>
         <div className="path-art pie-path" role="img" aria-label="Plan, Implement, and Evaluate form a connected cycle">
           <div className="art-grid" aria-hidden="true" />
