@@ -11,8 +11,6 @@ import {
   Download,
   Sparkles,
   Target,
-  Layers,
-  Leaf,
   Trash2,
   X,
   CheckCircle2,
@@ -33,7 +31,6 @@ import {
   draft,
   consistency,
 } from "@/lib/model";
-import { exampleProject } from "@/lib/example";
 import { getPreset } from "@/lib/presets";
 import { PresetField } from "@/app/components/PresetField";
 import { EvidenceAppraisal } from "@/app/components/EvidenceAppraisal";
@@ -226,12 +223,6 @@ export default function Home() {
     setCreating(false);
     setName("");
   }
-  function openExample() {
-    const x = exampleProject();
-    setProjects((a) => [x, ...a]);
-    setActive(x.id);
-    setView("programs");
-  }
   function download(project: Project) {
     downloadPlan(project);
     setNotice(
@@ -260,9 +251,6 @@ export default function Home() {
     p.stages.every(
       (stage, i) => stage.reviewed && missing(stage, i).length === 0,
     );
-  const totalComplete = projects.filter((x) =>
-    x.stages.every((s) => s.reviewed),
-  ).length;
   if (!ready)
     return (
       <div className="loading">
@@ -433,168 +421,91 @@ export default function Home() {
               />
             ) : (
               <>
-                <div className="page-heading">
+                <div className="page-heading plan-program-heading">
                   <div>
-                    <div className="eyebrow">IDEAS INTO IMPACT</div>
                     <h1 tabIndex={-1}>Plan a Program</h1>
-                    <p>
-                      Develop your program through nine stages. Create a new
-                      program or continue your saved work below.
-                    </p>
-                  </div>
-                  <button
-                    className="btn primary"
-                    onClick={() => setCreating(true)}
-                    disabled={blocked}
-                  >
-                    <Plus size={18} />
-                    Create New Program
-                  </button>
-                </div>
-                <div className="stats">
-                  <div>
-                    <span className="stat-icon blue">
-                      <Layers size={20} />
-                    </span>
-                    <span>
-                      <strong>{projects.length}</strong>
-                      <small>Programs in your lab</small>
-                    </span>
-                  </div>
-                  <div>
-                    <span className="stat-icon green">
-                      <CheckCircle2 size={20} />
-                    </span>
-                    <span>
-                      <strong>{totalComplete}</strong>
-                      <small>Completed plans</small>
-                    </span>
-                  </div>
-                  <div>
-                    <span className="stat-icon clay">
-                      <Compass size={20} />
-                    </span>
-                    <span>
-                      <strong>9</strong>
-                      <small>Steps from idea to impact</small>
-                    </span>
-                  </div>
-                </div>
-                <section className="programs-section">
-                  <div className="section-heading">
-                    <h2>
-                      My programs{" "}
-                      <span className="count-badge">{projects.length}</span>
-                    </h2>
-                    <span className="muted">Saved on this device</span>
-                  </div>
-                  <div className="program-grid">
-                    {projects.map((x) => {
-                      const n = x.stages.filter((s) => s.reviewed).length;
-                      return (
-                        <article className="program-card" key={x.id}>
-                          <div className="card-top">
-                            <span
-                              className={`pill ${n === 9 ? "green-pill" : "blue-pill"}`}
-                            >
-                              {x.example
-                                ? "Fictional example"
-                                : n === 9
-                                  ? "Complete"
-                                  : "In progress"}
-                            </span>
-                            <button
-                              className="icon-button"
-                              aria-label={`Delete ${x.name}`}
-                              onClick={() => setDeleteId(x.id)}
-                            >
-                              <Trash2 size={16} />
-                            </button>
-                          </div>
-                          <button
-                            className="program-open"
-                            onClick={() => setActive(x.id)}
-                          >
-                            <h3>{x.name}</h3>
-                            <p>
-                              {x.stages[0].fields["Public health issue"] ||
-                                "A new public health program"}
-                              {x.stages[0].fields["Target population"]
-                                ? ` · ${x.stages[0].fields["Target population"]}`
-                                : ""}
-                            </p>
-                          </button>
-                          <div className="progress-label">
-                            <span>{n} of 9 stages complete</span>
-                            <strong>{Math.round((n / 9) * 100)}%</strong>
-                          </div>
-                          <progress value={n} max={9} />
-                          <div className="card-bottom">
-                            <span>
-                              Updated{" "}
-                              {new Date(x.updated).toLocaleDateString(
-                                undefined,
-                                { month: "short", day: "numeric" },
-                              )}
-                            </span>
-                            <button
-                              className="text-button"
-                              onClick={() => setActive(x.id)}
-                            >
-                              Open program <ArrowRight size={15} />
-                            </button>
-                          </div>
-                        </article>
-                      );
-                    })}
+                    <p>Build your health promotion program, one step at a time.</p>
                     <button
-                      className="new-card"
+                      className="btn primary create-program-button"
                       onClick={() => setCreating(true)}
                       disabled={blocked}
                     >
-                      <span>
-                        <Plus size={23} />
-                      </span>
-                      <strong>Start with a question.</strong>
-                      <p>
-                        Create a program and turn your
-                        <br />
-                        public health idea into a plan.
-                      </p>
-                      <span className="new-link">
-                        Create new program <ArrowRight size={15} />
-                      </span>
+                      <Plus size={18} aria-hidden="true" />
+                      Create a Program
                     </button>
                   </div>
-                </section>
-                <section className="example-banner">
-                  <div className="example-icon">
-                    <Leaf size={31} />
-                  </div>
-                  <div>
-                    <span className="eyebrow">LEARN BY EXAMPLE</span>
-                    <h3>Meet Campus in Motion</h3>
-                    <p>
-                      Explore a complete physical activity program for
-                      university students.
-                      <br />
-                      Fictional community, illustrative assumptions, all nine
-                      stages.
-                    </p>
-                  </div>
-                  <button
-                    className="btn secondary"
-                    onClick={openExample}
-                    disabled={blocked}
-                  >
-                    Explore example <ArrowRight size={16} />
-                  </button>
-                </section>
-                <footer className="page-footer">
-                  <FlaskConical size={16} />
-                  Built for curious minds. Designed for healthier communities.
-                  <span>Educational prototype · v0.1</span>
-                </footer>
+                </div>
+                {projects.length > 0 && (
+                  <section className="programs-section">
+                    <div className="section-heading">
+                      <h2>
+                        Continue on This Device{" "}
+                        <span className="count-badge">{projects.length}</span>
+                      </h2>
+                      <span className="muted">Saved in this browser</span>
+                    </div>
+                    <div className="program-grid">
+                      {projects.map((x) => {
+                        const n = x.stages.filter((s) => s.reviewed).length;
+                        return (
+                          <article className="program-card" key={x.id}>
+                            <div className="card-top">
+                              <span
+                                className={`pill ${n === 9 ? "green-pill" : "blue-pill"}`}
+                              >
+                                {x.example
+                                  ? "Fictional example"
+                                  : n === 9
+                                    ? "Complete"
+                                    : "In progress"}
+                              </span>
+                              <button
+                                className="icon-button"
+                                aria-label={`Delete ${x.name}`}
+                                onClick={() => setDeleteId(x.id)}
+                              >
+                                <Trash2 size={16} />
+                              </button>
+                            </div>
+                            <button
+                              className="program-open"
+                              onClick={() => setActive(x.id)}
+                            >
+                              <h3>{x.name}</h3>
+                              <p>
+                                {x.stages[0].fields["Public health issue"] ||
+                                  "A new public health program"}
+                                {x.stages[0].fields["Target population"]
+                                  ? ` · ${x.stages[0].fields["Target population"]}`
+                                  : ""}
+                              </p>
+                            </button>
+                            <div className="progress-label">
+                              <span>{n} of 9 stages complete</span>
+                              <strong>{Math.round((n / 9) * 100)}%</strong>
+                            </div>
+                            <progress value={n} max={9} />
+                            <div className="card-bottom">
+                              <span>
+                                Updated{" "}
+                                {new Date(x.updated).toLocaleDateString(
+                                  undefined,
+                                  { month: "short", day: "numeric" },
+                                )}
+                              </span>
+                              <button
+                                className="text-button"
+                                onClick={() => setActive(x.id)}
+                              >
+                                Open program <ArrowRight size={15} />
+                              </button>
+                            </div>
+                          </article>
+                        );
+                      })}
+                    </div>
+                  </section>
+                )}
               </>
             )}
           </div>

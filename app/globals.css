@@ -3361,3 +3361,8 @@ a {
   .pie-title-accent { margin-bottom: 16px; }
   .pie-cycle { max-width: 340px; }
 }
+
+/* A focused entry point; saved programs appear only when present. */
+.plan-program-heading { align-items: flex-start; margin-bottom: 42px; }
+.plan-program-heading p { font-size: 1rem; line-height: 1.7; }
+.plan-program-heading .create-program-button { margin-top: 24px; min-height: 48px; font-size: 1rem; padding: 12px 20px; }
