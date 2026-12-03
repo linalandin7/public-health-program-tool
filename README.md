@@ -160,7 +160,7 @@ The evidence packet separates a real 2024 PLOS ONE systematic review (doi:10.137
 
 Case progress uses `phpl.planning-case.commuter-movement.v1`, separately from program plans and the previous construct exercise's storage. Earlier saves are not migrated or overwritten. Unsupported saved cases are preserved and autosaving is disabled for that session; explicit reset first keeps a previous copy. Browser-storage limitations still apply. No new download, login, email service, or AI integration is introduced.
 
-This revision is a separate preview. Await explicit user review and approval before adding two further populations or beginning Deployment 3 (stronger program connections).
+This revision is a separate preview. Two further populations remain deferred until the user reviews this first case. The user subsequently authorized Deployments 3–5 without intermediate approval, with a separate named preview for each.
 
 ## Deployment 3: Connected Program Planning
 
@@ -169,3 +169,9 @@ Your Program Connections displays population → determinants → theory → act
 ## Deployment 4: Review And Share A Complete Plan
 
 Review Your Final Plan displays saved program entries as an at-a-glance summary, a six-part logic model, recorded sources, and stage-specific unfinished-work links. The existing readable download now includes these sections plus delivery/evaluation tables, source limitations, full nine-stage details and print styles for saving to PDF in a browser. No missing findings or targets are invented; evidence-search settings remain saved but are omitted from reports. Backups retain the full editable data.
+
+## Deployment 5: Stronger Evidence Review
+
+New PubMed searches default to a rolling five-calendar-year publication-date range, with visible exact dates and an All Dates option for foundational work or sparse results. Topic, population and systematic-review options remain editable; search terms go to PubMed only when the user opens the link. Date-range syntax and indexing/peer-review limitations were checked against official NLM guidance.
+
+Each recorded source has an expandable appraisal covering study design, population/setting fit, limitations, applicability, journal-policy/article-type peer-review checks, retraction/correction notices and verification notes. Entries remain manual and are preserved in exports/backups. The app does not automatically establish peer review, publication status, evidence quality or intervention effectiveness. Source-review gaps appear in the program connection checks.

@@ -3093,3 +3093,60 @@ a {
     padding: 16px;
   }
 }
+
+.evidence-appraisal {
+  margin: 28px 0;
+  padding: 22px;
+  background: #f2f6fc;
+  border: 1px solid #afc3db;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+.evidence-appraisal h2 {
+  font-size: 1.4rem;
+}
+.evidence-appraisal details {
+  margin: 16px 0;
+  padding: 18px;
+  background: white;
+  border: 1px solid #b1c5dc;
+  border-radius: 8px;
+}
+.evidence-appraisal summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: #245487;
+  overflow-wrap: anywhere;
+}
+.evidence-appraisal label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 1rem;
+}
+.evidence-appraisal select,
+.evidence-appraisal textarea {
+  font-size: 1rem;
+}
+.evidence-appraisal details > p {
+  margin-top: 16px;
+}
+.appraisal-prompts {
+  padding: 16px;
+  background: #fff6e8;
+  border: 1px solid #d4bc96;
+  border-radius: 6px;
+  margin: 20px 0;
+}
+.appraisal-prompts h3 {
+  font-size: 1.05rem;
+}
+.appraisal-prompts ul {
+  padding-left: 22px;
+  line-height: 1.8;
+}
+@media (max-width: 720px) {
+  .evidence-appraisal,
+  .evidence-appraisal details {
+    padding: 16px;
+  }
+}

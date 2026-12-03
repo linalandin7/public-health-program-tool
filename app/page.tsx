@@ -38,6 +38,7 @@ import {
 import { exampleProject } from "@/lib/example";
 import { getPreset } from "@/lib/presets";
 import { PresetField } from "@/app/components/PresetField";
+import { EvidenceAppraisal } from "@/app/components/EvidenceAppraisal";
 import { EvidenceFinder } from "@/app/components/EvidenceFinder";
 import { BackupAndRestore } from "@/app/components/BackupAndRestore";
 import { restorePrograms, writePrograms } from "@/lib/program-backup";
@@ -915,6 +916,9 @@ export default function Home() {
                               : "indicator"
                       }
                     />
+                  )}
+                  {index === 2 && (
+                    <EvidenceAppraisal sources={section.rows} onChange={rows} />
                   )}
                   <div className="output-section">
                     <div className="section-heading">

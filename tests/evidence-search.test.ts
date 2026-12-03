@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  evidenceDateRange,
   evidenceSearchFields,
   programSearchTerms,
   pubmedQuery,
@@ -11,6 +12,7 @@ import {
 import { exportMarkdown, newProject, parseProjects } from "../lib/model";
 
 const broad: EvidenceSearch = {
+  dateRange: "all",
   topic: "physical activity OR exercise",
   population: "college students",
   includePopulation: false,
@@ -109,4 +111,20 @@ test("search preferences save and reopen without altering citations or reviewed 
   assert.deepEqual(reopened.stages[2].rows, project.stages[2].rows);
   assert.equal(reopened.stages[2].reviewed, true);
   assert.ok(!exportMarkdown(reopened).includes("Evidence search topic"));
+});
+
+test("new searches default to a rolling five-year date range and can broaden without changing terms", () => {
+  const search = readEvidenceSearch(newProject("New"));
+  search.topic = "exercise";
+  const now = new Date("2026-12-03T12:00:00Z");
+  assert.equal(search.dateRange, "recent");
+  assert.equal(
+    pubmedQuery(search, now),
+    "(exercise) AND (2021/12/03:2026/12/03[dp])",
+  );
+  assert.equal(pubmedQuery({ ...search, dateRange: "all" }, now), "(exercise)");
+  assert.deepEqual(evidenceDateRange(new Date("2024-02-29T12:00:00Z")), {
+    from: "2019/02/28",
+    through: "2024/02/29",
+  });
 });

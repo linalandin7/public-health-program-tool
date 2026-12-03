@@ -1,6 +1,7 @@
 import type { Project } from "./model";
 
 export type EvidenceSearch = {
+  dateRange: "recent" | "all";
   topic: string;
   population: string;
   includePopulation: boolean;
@@ -65,6 +66,8 @@ export function readEvidenceSearch(project: Project): EvidenceSearch {
   const fields = project.stages[2].fields;
   const defaults = programSearchTerms(project);
   return {
+    dateRange:
+      fields["Evidence search date range"] === "All Dates" ? "all" : "recent",
     topic: fields["Evidence search topic"] ?? defaults.topic,
     population: fields["Evidence search population"] ?? defaults.population,
     keywords: fields["Evidence search keywords"] ?? "",
@@ -80,6 +83,8 @@ export function evidenceSearchFields(
   search: EvidenceSearch,
 ): Record<string, string> {
   return {
+    "Evidence search date range":
+      search.dateRange === "all" ? "All Dates" : "Last Five Years",
     "Evidence search topic": search.topic,
     "Evidence search population": search.population,
     "Evidence search keywords": search.keywords,
@@ -93,17 +98,34 @@ export function evidenceSearchFields(
   };
 }
 
-export function pubmedQuery(search: EvidenceSearch): string {
+export function evidenceDateRange(now = new Date()): {
+  from: string;
+  through: string;
+} {
+  const year = now.getUTCFullYear() - 5,
+    month = now.getUTCMonth();
+  const lastDay = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const from = new Date(
+    Date.UTC(year, month, Math.min(now.getUTCDate(), lastDay)),
+  );
+  const format = (date: Date) =>
+    date.toISOString().slice(0, 10).replaceAll("-", "/");
+  return { from: format(from), through: format(now) };
+}
+export function pubmedQuery(search: EvidenceSearch, now = new Date()): string {
   // A topic is required: don't send an empty or filter-only search.
   if (!search.topic.trim()) return "";
   const parts = [search.topic.trim()];
   if (search.includePopulation && search.population.trim())
     parts.push(search.population.trim());
   if (search.keywords.trim()) parts.push(search.keywords.trim());
-  const query = parts.map((part) => `(${part})`).join(" AND ");
-  return search.articleType === "systematic"
-    ? `${query} AND systematic[sb]`
-    : query;
+  let query = parts.map((part) => `(${part})`).join(" AND ");
+  if (search.articleType === "systematic") query += " AND systematic[sb]";
+  if (search.dateRange !== "all") {
+    const range = evidenceDateRange(now);
+    query += ` AND (${range.from}:${range.through}[dp])`;
+  }
+  return query;
 }
 
 export function pubmedUrl(search: EvidenceSearch): string | null {

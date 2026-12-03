@@ -1,3 +1,4 @@
+import { evidenceAppraisalGaps } from "./evidence-appraisal";
 import type { Project } from "./model";
 
 export type PlanCheck = {
@@ -92,6 +93,13 @@ export function reviewPlanConnections(p: Project): PlanCheck[] {
       5,
       "Connect Activities To Sources",
       "Identify which source findings support which activities, where the fit is uncertain, and any adaptations being proposed.",
+    );
+  if (p.stages[2].rows.some((row) => evidenceAppraisalGaps(row).length))
+    add(
+      "source-review",
+      2,
+      "Review Source Quality And Fit",
+      "Some sources still have appraisal prompts. Check their design, population fit, limitations, peer-review status, and publication notices before relying on them.",
     );
   const normalize = (s: string) =>
     s.toLocaleLowerCase().replace(/\s+/g, " ").trim();
