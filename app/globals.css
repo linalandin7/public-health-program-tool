@@ -3377,8 +3377,8 @@ a {
 .phase-definitions { --step-color: #245b91; --step-tint: #f0f5fc; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0 0 40px; }
 .phase-definitions-implement { --step-color: #ad4c16; --step-tint: #fff5ed; }
 .phase-definitions-evaluate { --step-color: #7645a3; --step-tint: #f7f1fc; grid-template-columns: 1fr; }
-.phase-definition-card { background: var(--step-tint); border: 1px solid #d9e2ea; border-top: 3px solid var(--step-color); border-radius: 10px; padding: 25px 26px 28px; }
-.phase-definition-number { display: inline-block; color: var(--step-color); font-size: 0.875rem; font-weight: 700; margin-bottom: 13px; }
+.phase-definition-card { background: #fff; border: 1px solid #d9e2ea; border-top: 3px solid var(--step-color); border-radius: 10px; padding: 25px 26px 28px; }
+.phase-definition-number { display: inline-block; color: #52697d; font-size: 0.875rem; font-weight: 700; margin-bottom: 13px; }
 .phase-definition-card h2 { font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.02em; margin: 0 0 12px; color: #243c55; }
 .phase-definition-card p { max-width: 76ch; font-size: 1rem; line-height: 1.8; color: #435b70; margin: 0; }
 @media (max-width: 900px) {
