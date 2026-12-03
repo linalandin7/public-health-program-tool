@@ -4,9 +4,7 @@ import {
   BookOpen,
   Compass,
   FlaskConical,
-  Leaf,
-  Target,
-  Users,
+  CheckCircle2,
 } from "lucide-react";
 import { PlanningOverview } from "./PlanningOverview";
 export function HomeLanding({
@@ -20,28 +18,18 @@ export function HomeLanding({
     <>
       <div className="page-heading">
         <div>
-          <div className="eyebrow">IDEAS INTO IMPACT</div>
-          <h1 tabIndex={-1}>
-            Your next step toward
-            <br className="desktop-break" /> a healthier community.
-          </h1>
-          <p>
-            An interactive health promotion tool to support program development,
-            implementation, and evaluation.
-          </p>
+          <div className="eyebrow home-label">Home</div>
+          <h1 tabIndex={-1}>Plan. Implement. Evaluate.</h1>
+          <p>Health promotion made as simple as pie</p>
         </div>
       </div>
-      <section className="welcome-card">
+      <section className="welcome-card pie-welcome">
         <div className="welcome-copy">
           <span className="pill light">
             <Compass size={14} />
             YOUR PROGRAM STARTS HERE
           </span>
-          <h2>
-            A clear path from
-            <br />
-            problem to program.
-          </h2>
+          <h2>Promoting health one program at a time</h2>
           <p>
             Explore the evidence. Connect the theory.
             <br />
@@ -51,29 +39,27 @@ export function HomeLanding({
             Explore the planning process <ArrowRight size={17} />
           </button>
         </div>
-        <div className="path-art" aria-hidden="true">
-          <div className="art-grid" />
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <span className="art-node node-1">
-            <Target size={26} />
-          </span>
-          <span className="art-node node-2">
-            <BookOpen size={26} />
-          </span>
-          <span className="art-node node-3">
-            <Users size={26} />
-          </span>
-          <span className="art-node node-4">
-            <Leaf size={28} />
-          </span>
-          <span className="art-caption">SMALL STEPS. LASTING IMPACT.</span>
+        <div className="path-art pie-path" role="img" aria-label="Plan, Implement, and Evaluate form a connected cycle">
+          <div className="art-grid" aria-hidden="true" />
+          <div className="pie-orbit" aria-hidden="true" />
+          <div className="pie-step pie-plan">
+            <span className="pie-step-icon"><Compass size={28} aria-hidden="true" /></span>
+            <span>Plan</span>
+          </div>
+          <div className="pie-step pie-implement">
+            <span className="pie-step-icon"><BookOpen size={28} aria-hidden="true" /></span>
+            <span>Implement</span>
+          </div>
+          <div className="pie-step pie-evaluate">
+            <span className="pie-step-icon"><CheckCircle2 size={28} aria-hidden="true" /></span>
+            <span>Evaluate</span>
+          </div>
         </div>
       </section>
 
       <section className="engagement-options" aria-label="Ways to use the tool">
         <article className="panel">
-          <BookOpen size={26} aria-hidden="true" />
+          <Compass size={26} aria-hidden="true" />
           <h2>Plan a Program</h2>
           <p>
             Walk through nine stages of health promotion program planning to

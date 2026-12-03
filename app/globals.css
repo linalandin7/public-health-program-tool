@@ -3312,3 +3312,26 @@ a {
   .brand { margin-bottom: 0; }
   .brand-title { font-size: 1.2rem; }
 }
+
+/* A shared color and icon language for the PIE cycle and sidebar. */
+.pie-plan-color, .pie-plan { color: #245b91; }
+.pie-implement-color, .pie-implement { color: #ad4c16; }
+.pie-evaluate-color, .pie-evaluate { color: #7645a3; }
+.home-label { text-transform: none; font-size: 0.9375rem; color: #396c57; }
+.pie-welcome .welcome-copy { flex: 1 1 50%; min-width: 0; }
+.pie-welcome .welcome-copy h2 { max-width: 390px; }
+.pie-path { flex: 1 1 45%; min-width: 310px; min-height: 300px; }
+.pie-orbit { position: absolute; width: 68%; height: 160px; left: 14%; top: 56px; border: 2px dashed #9fb8c8; border-radius: 50%; transform: rotate(-12deg); }
+.pie-step { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 650; }
+.pie-step-icon { display: grid; place-items: center; width: 62px; height: 62px; border: 1px solid currentColor; border-radius: 14px; box-shadow: 0 7px 15px #3359760b; }
+.pie-plan { left: 7%; top: 58px; }
+.pie-plan .pie-step-icon { background: #e5effa; }
+.pie-implement { right: 8%; top: 35px; }
+.pie-implement .pie-step-icon { background: #fff0e4; }
+.pie-evaluate { left: 39%; top: 178px; }
+.pie-evaluate .pie-step-icon { background: #f1e8fa; }
+@media (max-width: 1000px) {
+  .pie-welcome { flex-direction: column; }
+  .pie-welcome .welcome-copy { width: 100%; }
+  .pie-path { position: relative; inset: auto; width: 100%; min-width: 0; min-height: 290px; opacity: 1; max-width: 450px; align-self: center; flex: none; }
+}

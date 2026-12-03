@@ -308,7 +308,7 @@ export default function Home() {
             aria-current={p || view === "programs" ? "page" : undefined}
             onClick={() => navigate("programs")}
           >
-            <Compass size={18} />
+            <Compass className="pie-plan-color" size={18} />
             Plan a Program
             <span
               className="nav-count"
@@ -323,7 +323,7 @@ export default function Home() {
             aria-current={!p && view === "implementation" ? "page" : undefined}
             onClick={() => navigate("implementation")}
           >
-            <BookOpen size={18} />
+            <BookOpen className="pie-implement-color" size={18} />
             Implement a Program
           </button>
           <button
@@ -332,7 +332,7 @@ export default function Home() {
             aria-current={!p && view === "evaluation" ? "page" : undefined}
             onClick={() => navigate("evaluation")}
           >
-            <CheckCircle2 size={18} />
+            <CheckCircle2 className="pie-evaluate-color" size={18} />
             Evaluate a Program
           </button>
           <button
