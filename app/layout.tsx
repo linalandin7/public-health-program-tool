@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Public Health Program Lab",
+  title: "The PIE Playbook",
   description:
-    "From public health problems to evidence-informed interventions.",
+    "An interactive health promotion playbook for planning, implementation, and evaluation.",
 };
 export default function RootLayout({
   children,

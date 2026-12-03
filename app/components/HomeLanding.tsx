@@ -74,26 +74,26 @@ export function HomeLanding({
       <section className="engagement-options" aria-label="Ways to use the tool">
         <article className="panel">
           <BookOpen size={26} aria-hidden="true" />
-          <h2>Planning Guide</h2>
+          <h2>Plan a Program</h2>
           <p>
             Walk through nine stages of health promotion program planning to
             develop a comprehensive program. Create a program, return to your
             saved work, and refine your plan as it develops.
           </p>
           <button type="button" className="btn primary" onClick={onPlanning}>
-            Open Planning Guide <ArrowRight size={17} />
+            Open Plan a Program <ArrowRight size={17} />
           </button>
         </article>
         <article className="panel">
           <Compass size={26} aria-hidden="true" />
-          <h2>Test It</h2>
+          <h2>PIE Lab</h2>
           <p>
             Explore how program planning decisions could play out in
             hypothetical real-world situations and practice health promotion
             decision-making.
           </p>
           <button type="button" className="btn secondary" onClick={onTest}>
-            Open Test It <ArrowRight size={17} />
+            Open PIE Lab <ArrowRight size={17} />
           </button>
         </article>
       </section>

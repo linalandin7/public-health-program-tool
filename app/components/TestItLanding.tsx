@@ -6,14 +6,14 @@ export function TestItLanding({ onPractice }: { onPractice: () => void }) {
       <div className="page-heading">
         <div>
           <span className="eyebrow">LEARN BY DOING</span>
-          <h1 tabIndex={-1}>Test It</h1>
+          <h1 tabIndex={-1}>PIE Lab</h1>
           <p>
             Explore hypothetical situations and practice the decisions involved
             in health promotion program planning.
           </p>
         </div>
       </div>
-      <section className="engagement-options" aria-label="Test It options">
+      <section className="engagement-options" aria-label="PIE Lab options">
         <article className="panel">
           <Target size={26} aria-hidden="true" />
           <h2>Test My Program</h2>
@@ -37,8 +37,7 @@ export function TestItLanding({ onPractice }: { onPractice: () => void }) {
             Practice a Case <ArrowRight size={17} />
           </button>
           <p className="field-help">
-            You can also open this case from Try a Preset Scenario in the main
-            navigation.
+            Practice a Case is part of PIE Lab.
           </p>
         </article>
       </section>

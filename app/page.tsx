@@ -52,6 +52,7 @@ import { markDependentStagesForReview } from "@/lib/program-connections";
 import { HomeLanding } from "@/app/components/HomeLanding";
 import { TestItLanding } from "@/app/components/TestItLanding";
 import { TheoryPractice } from "@/app/components/TheoryPractice";
+type View = "home" | "programs" | "implementation" | "evaluation" | "test" | "practice";
 const evidenceOptions = [
   "Requires further investigation",
   "Theory-informed proposal",
@@ -61,9 +62,7 @@ export default function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<string | null>(null);
-  const [view, setView] = useState<"home" | "programs" | "test" | "practice">(
-    "home",
-  );
+  const [view, setView] = useState<View>("home");
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState("");
   const [notice, setNotice] = useState("");
@@ -209,7 +208,7 @@ export default function Home() {
     setTimeout(() => focusRef.current?.focus(), 0);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-  function navigate(next: "home" | "programs" | "test" | "practice") {
+  function navigate(next: View) {
     setActive(null);
     setView(next);
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -268,7 +267,7 @@ export default function Home() {
     return (
       <div className="loading">
         <FlaskConical size={36} />
-        <p>Opening your program lab…</p>
+        <p>Opening The PIE Playbook…</p>
       </div>
     );
   return (
@@ -277,13 +276,14 @@ export default function Home() {
         <button
           className="brand"
           onClick={() => navigate("home")}
-          aria-label="Public Health Program Lab home"
+          aria-label="The PIE Playbook home"
         >
           <span className="brand-mark">
             <FlaskConical size={25} />
           </span>
           <span>
-            Public Health<span className="brand-sub">Program Lab</span>
+            <span className="brand-sub">Planning, Implementation, and Evaluation</span>
+            <span className="brand-title">The PIE Playbook</span>
           </span>
         </button>
         <div className="sidebar-label">EXPLORE THE TOOL</div>
@@ -304,7 +304,7 @@ export default function Home() {
             onClick={() => navigate("programs")}
           >
             <BookOpen size={18} />
-            Planning Guide
+            Plan a Program
             <span
               className="nav-count"
               aria-label={`${projects.length} saved programs`}
@@ -314,21 +314,30 @@ export default function Home() {
           </button>
           <button
             type="button"
-            className={`nav-item ${!p && view === "test" ? "selected" : ""}`}
-            aria-current={!p && view === "test" ? "page" : undefined}
-            onClick={() => navigate("test")}
+            className={`nav-item ${!p && view === "implementation" ? "selected" : ""}`}
+            aria-current={!p && view === "implementation" ? "page" : undefined}
+            onClick={() => navigate("implementation")}
           >
             <Target size={18} />
-            Test It
+            Implement a Program
           </button>
           <button
             type="button"
-            className={`nav-item ${!p && view === "practice" ? "selected" : ""}`}
-            aria-current={!p && view === "practice" ? "page" : undefined}
-            onClick={() => navigate("practice")}
+            className={`nav-item ${!p && view === "evaluation" ? "selected" : ""}`}
+            aria-current={!p && view === "evaluation" ? "page" : undefined}
+            onClick={() => navigate("evaluation")}
           >
-            <Compass size={18} />
-            Try a Preset Scenario
+            <CheckCircle2 size={18} />
+            Evaluate a Program
+          </button>
+          <button
+            type="button"
+            className={`nav-item ${!p && (view === "test" || view === "practice") ? "selected" : ""}`}
+            aria-current={!p && (view === "test" || view === "practice") ? "page" : undefined}
+            onClick={() => navigate("test")}
+          >
+            <FlaskConical size={18} />
+            PIE Lab
           </button>
         </nav>
         {p ? (
@@ -359,29 +368,7 @@ export default function Home() {
               <progress value={count} max={9} />
             </div>
           </>
-        ) : (
-          <div className="sidebar-note">
-            <span className="eyebrow">BUILT FOR LEARNING</span>
-            <h3>
-              Big ideas.
-              <br />
-              Meaningful change.
-            </h3>
-            <p>
-              A thoughtful plan is the first step toward a healthier community.
-            </p>
-            <div className="plant-art" aria-hidden="true">
-              <Leaf size={72} strokeWidth={1} />
-              <span />
-            </div>
-          </div>
-        )}
-        <div className="sidebar-footer">
-          <span className="avatar">S</span>
-          <div>
-            Student workspace<small>Local prototype · No account needed</small>
-          </div>
-        </div>
+        ) : null}
       </aside>
       <main className="main">
         {storageError && (
@@ -407,6 +394,25 @@ export default function Home() {
                 onPlanning={() => navigate("programs")}
                 onTest={() => navigate("test")}
               />
+            ) : view === "implementation" || view === "evaluation" ? (
+              <>
+                <div className="page-heading">
+                  <div>
+                    <span className="eyebrow">PLANNING, IMPLEMENTATION, AND EVALUATION</span>
+                    <h1 tabIndex={-1}>{view === "implementation" ? "Implement a Program" : "Evaluate a Program"}</h1>
+                    <p>{view === "implementation"
+                      ? "Turn your plan into action. Use your program’s delivery plan to organize activities, responsibilities, resources, and timelines."
+                      : "Understand your program’s progress. Use your evaluation plan and review stage to connect measures to the outcomes you want to achieve."}</p>
+                  </div>
+                </div>
+                <section className="panel phase-landing">
+                  <h2>Continue With Your Program</h2>
+                  <p>{view === "implementation"
+                    ? "Open a saved program and select Stage 8: Implementation Planning. Your existing nine-stage plan stays together in one place."
+                    : "Open a saved program and select Stage 9: Evaluation Planning. You can also review your complete plan there."}</p>
+                  <button type="button" className="btn primary" onClick={() => navigate("programs")}>Open My Programs</button>
+                </section>
+              </>
             ) : view === "test" ? (
               <TestItLanding onPractice={() => navigate("practice")} />
             ) : view === "practice" ? (
@@ -426,7 +432,7 @@ export default function Home() {
                 <div className="page-heading">
                   <div>
                     <div className="eyebrow">IDEAS INTO IMPACT</div>
-                    <h1 tabIndex={-1}>Planning Guide</h1>
+                    <h1 tabIndex={-1}>Plan a Program</h1>
                     <p>
                       Develop your program through nine stages. Create a new
                       program or continue your saved work below.
