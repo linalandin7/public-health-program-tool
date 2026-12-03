@@ -397,7 +397,6 @@ export default function Home() {
             {view === "home" ? (
               <HomeLanding
                 onPlanning={() => navigate("programs")}
-                onTest={() => navigate("test")}
               />
             ) : view === "implementation" || view === "evaluation" ? (
               <>

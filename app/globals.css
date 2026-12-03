@@ -3318,20 +3318,46 @@ a {
 .pie-implement-color, .pie-implement { color: #ad4c16; }
 .pie-evaluate-color, .pie-evaluate { color: #7645a3; }
 .home-label { text-transform: none; font-size: 0.9375rem; color: #396c57; }
-.pie-welcome .welcome-copy { flex: 1 1 50%; min-width: 0; }
-.pie-welcome .welcome-copy h2 { max-width: 390px; }
-.pie-path { flex: 1 1 45%; min-width: 310px; min-height: 300px; }
-.pie-orbit { position: absolute; width: 68%; height: 160px; left: 14%; top: 56px; border: 2px dashed #9fb8c8; border-radius: 50%; transform: rotate(-12deg); }
-.pie-step { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 0.9375rem; font-weight: 650; }
-.pie-step-icon { display: grid; place-items: center; width: 62px; height: 62px; border: 1px solid currentColor; border-radius: 14px; box-shadow: 0 7px 15px #3359760b; }
-.pie-plan { left: 7%; top: 58px; }
-.pie-plan .pie-step-icon { background: #e5effa; }
-.pie-implement { right: 8%; top: 35px; }
-.pie-implement .pie-step-icon { background: #fff0e4; }
-.pie-evaluate { left: 39%; top: 178px; }
-.pie-evaluate .pie-step-icon { background: #f1e8fa; }
-@media (max-width: 1000px) {
-  .pie-welcome { flex-direction: column; }
-  .pie-welcome .welcome-copy { width: 100%; }
-  .pie-path { position: relative; inset: auto; width: 100%; min-width: 0; min-height: 290px; opacity: 1; max-width: 450px; align-self: center; flex: none; }
+/* Compact title and a centered, directional PIE cycle. */
+.pie-welcome {
+  display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
+  gap: 16px; min-height: 320px; padding: 26px 32px;
+  background: radial-gradient(ellipse at 75% 45%, #fff 0, #f3f8fc 35%, #e8f1f8 100%);
+  border: 1px solid #ccddea; border-radius: 18px;
+}
+.pie-welcome .welcome-copy { min-width: 0; width: auto; padding: 12px 0 12px 10px; background: none; }
+.pie-title-accent { display: flex; width: 76px; gap: 5px; margin-bottom: 22px; }
+.pie-title-accent i { height: 4px; flex: 1; border-radius: 3px; background: #245b91; }
+.pie-title-accent i:nth-child(2) { background: #ad4c16; }
+.pie-title-accent i:nth-child(3) { background: #7645a3; }
+.pie-welcome .welcome-copy h2 { max-width: none; margin: 0; font-size: clamp(1.9rem, 2.6vw, 2.8rem); line-height: 1.16; font-weight: 600; letter-spacing: -0.04em; color: #243c55; }
+.pie-welcome h2 em { font-style: normal; font-weight: 400; color: #456781; }
+.pie-cycle { display: block; width: 100%; max-width: 370px; height: auto; justify-self: center; overflow: visible; }
+.pie-cycle-arrows { color: #7894ab; }
+.pie-cycle-node rect { stroke: currentColor; stroke-opacity: 0.22; stroke-width: 1.5; filter: drop-shadow(0 6px 9px #284c6809); }
+.pie-cycle-node text { fill: currentColor; text-anchor: middle; font-family: inherit; font-size: 18px; font-weight: 650; letter-spacing: -0.2px; }
+.pie-process-heading { margin: 28px 0 18px; gap: 18px; flex-wrap: wrap; }
+.pie-process-heading h3 { margin: 0; font-size: 1.2rem; }
+.pie-process-heading .text-button { font-size: 0.9375rem; min-height: 44px; }
+.pie-process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.pie-phase-card { --phase: #245b91; --phase-tint: #e5effa; border: 1px solid #d5e1eb; border-top: 4px solid var(--phase); border-radius: 12px; background: #fff; overflow: hidden; }
+.pie-phase-implement { --phase: #ad4c16; --phase-tint: #fff0e4; }
+.pie-phase-evaluate { --phase: #7645a3; --phase-tint: #f1e8fa; }
+.pie-phase-heading { display: flex; align-items: center; gap: 12px; padding: 22px 18px; color: var(--phase); background: var(--phase-tint); }
+.pie-phase-icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; background: #ffffffb3; }
+.pie-phase-heading h4 { font-size: 1.3rem; margin: 0 0 3px; line-height: 1.3; }
+.pie-phase-range { font-size: 0.875rem; }
+.pie-phase-card ol { list-style: none; padding: 6px 18px 14px; margin: 0; }
+.pie-phase-card li { display: flex; gap: 11px; align-items: baseline; padding: 16px 0; font-size: 1rem; line-height: 1.55; color: #304a61; }
+.pie-phase-card li + li { border-top: 1px solid #e5ebf0; }
+.pie-step-number { color: var(--phase); font-size: 0.875rem; font-weight: 700; flex: 0 0 20px; }
+@media (max-width: 1100px) {
+  .pie-process-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 800px) {
+  .pie-welcome { grid-template-columns: 1fr; padding: 26px 22px 12px; gap: 10px; }
+  .pie-welcome .welcome-copy { padding: 0; }
+  .pie-welcome .welcome-copy h2 { font-size: clamp(1.9rem, 6vw, 2.4rem); }
+  .pie-title-accent { margin-bottom: 16px; }
+  .pie-cycle { max-width: 340px; }
 }
