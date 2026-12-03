@@ -2,6 +2,7 @@
 
 import type { Project } from "@/lib/model";
 import {
+  evidenceDateRange,
   evidenceSearchFields,
   programSearchTerms,
   pubmedQuery,
@@ -18,6 +19,7 @@ export function EvidenceFinder({
   onChange: (fields: Record<string, string>) => void;
 }) {
   const search = readEvidenceSearch(project);
+  const dates = evidenceDateRange();
   const query = pubmedQuery(search);
   const url = pubmedUrl(search);
   const change = (patch: Partial<EvidenceSearch>) =>
@@ -80,6 +82,24 @@ export function EvidenceFinder({
           </p>
         </>
       )}
+      <label htmlFor="evidence-dates">Publication Dates</label>
+      <select
+        id="evidence-dates"
+        value={search.dateRange}
+        onChange={(event) =>
+          change({ dateRange: event.target.value === "all" ? "all" : "recent" })
+        }
+      >
+        <option value="recent">Last Five Years (Default)</option>
+        <option value="all">All Dates</option>
+      </select>
+      <p className="evidence-help">
+        {search.dateRange === "recent"
+          ? `Publication-date range: ${dates.from} through ${dates.through}.`
+          : "All publication dates are included."}{" "}
+        Broaden to All Dates when you need foundational work or find too few
+        results. Recency does not establish quality.
+      </p>
       <div className="evidence-search-grid">
         <div>
           <label htmlFor="evidence-keywords">
@@ -141,6 +161,18 @@ export function EvidenceFinder({
           PubMed Search Help (New Tab)
         </a>
       </div>
+      <p className="evidence-help">
+        PubMed indexing and the date filter do not confirm an article’s
+        peer-review status. Check the article type and the journal’s policy, and
+        record that check below.{" "}
+        <a
+          href="https://support.nlm.nih.gov/knowledgebase/article/KA-04151/en-us"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          NLM Guidance (New Tab)
+        </a>
+      </p>
       <div className="evidence-next">
         <h3>Bring A Useful Article Back To Your Plan</h3>
         <p>

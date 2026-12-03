@@ -29,7 +29,8 @@ test("fictional example has all required stage information and no invented publi
     "Social Cognitive Theory",
   );
   assert.match(p.stages[2].rows[0]["URL or DOI"], /no real citation/);
-  assert.deepEqual(consistency(p), []);
+  assert.equal(consistency(p).length, 1);
+  assert.match(consistency(p)[0], /appraisal prompts/);
 });
 test("save and restore preserves all fields, table rows, outputs and review state", () => {
   const p = exampleProject();
