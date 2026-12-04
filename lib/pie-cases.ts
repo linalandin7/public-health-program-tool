@@ -7,7 +7,7 @@ export type CaseId = 'campus-connections' | 'mountain-table' | 'heat-ready';
 export type GameChoice = { id: string; label: string; points: number; feedback: string };
 export type GameStep = { context: string; question: string; choices: GameChoice[] };
 export type PieCase = {
-  id: CaseId; title: string; organization: string; city: string; location: string; population: string; topic: string;
+  id: CaseId; title: string; organization: string; city: string; cardPopulation: string; location: string; population: string; topic: string;
   mission: string; conditions: string[]; assets: string[]; constraints: string;
   voice: string; evidence: string[]; challenge: string; takeaway: string; steps: GameStep[];
 };
@@ -15,10 +15,10 @@ const choice = (id: string, label: string, points: number, feedback: string): Ga
 export const pieCases: PieCase[] = [
   {
     id: 'campus-connections', title: 'Campus Connections',
-    organization: 'Elmbridge College', city: 'Portland',
-    location: 'Fictional Elmbridge College · Portland metro area, Oregon',
-    population: 'Commuter students ages 18–35, including students with jobs, caring responsibilities, and disabilities',
-    topic: 'Accessible physical activity',
+    organization: 'Alvin College', city: 'Portland', cardPopulation: 'College students',
+    location: 'Alvin College · Portland, Oregon, US',
+    population: 'College students at Alvin College in Portland, including commuters ages 18–35 with jobs, caring responsibilities, and disabilities',
+    topic: 'Physical activity',
     mission: 'Design an eight-week movement pilot that fits into trips students already make to campus.',
     conditions: ['Evening sessions conflict with work and bus schedules.', 'Fees, equipment costs, uneven routes, and smartphone requirements can exclude students.', 'Students describe limited confidence and social connection; these are listening notes, not prevalence estimates.'],
     assets: ['A commuter group and disability student advisors willing to co-design.', 'An indoor commons during selected class-change periods.', 'Two peer leaders with two hours a week each; a coordinator with four hours a week.'],
@@ -67,28 +67,28 @@ export const pieCases: PieCase[] = [
   },
   {
     id: 'mountain-table', title: 'Mountain Table',
-    organization: 'Laurel Ridge Senior Center', city: 'Hazard',
-    location: 'Fictional Laurel County service area · rural eastern Kentucky',
-    population: 'Adults ages 65 and older living in scattered rural communities, including people living alone and without reliable transport',
-    topic: 'Reliable access to nutritious food',
+    organization: 'Moon Senior Center', city: 'Amritsar', cardPopulation: 'Seniors',
+    location: 'Moon Senior Center · Amritsar, India',
+    population: 'Seniors served by Moon Senior Center in Amritsar, including older adults living alone or without reliable transport',
+    topic: 'Nutrition',
     mission: 'Design a ten-week food-access pilot with older residents and community partners.',
-    conditions: ['A long trip to a full-service grocery store is difficult for residents without transport.', 'Some residents have limited internet access, fixed incomes, or difficulty carrying groceries.', 'Residents want choice, familiar foods, and privacy rather than being labeled as needy.'],
-    assets: ['A senior center with a kitchen and resident advisory group.', 'A food cooperative interested in a small pilot; commitments still need confirmation.', 'A volunteer driver network with two confirmed delivery days each week.'],
-    constraints: '$4,000 fictional pilot budget; ten weeks; up to 30 households. Delivery capacity, safe food handling, and participant preferences must be confirmed.',
-    voice: '“A healthy recipe is useful only if I can get the ingredients home.” — Mae, fictional older resident',
-    evidence: ['Fictional resident interviews identify travel, carrying groceries, affordability, and dignity as possible access issues; they do not estimate county-wide need.', 'A fictional teaching review compares education-only and access-focused approaches. Its examples suggest checking delivery reach, cost, and food choice; these are exercise assumptions, not published findings.', 'The partner memo confirms two driver days, not unlimited delivery. No clinical nutrition or disease-management advice is supplied.'],
+    conditions: ['Reaching affordable food markets and carrying groceries home can be difficult for seniors without reliable transport.', 'Some residents have limited internet access, fixed incomes, or difficulty carrying groceries.', 'Residents want choice, familiar foods, and privacy rather than being labeled as needy.'],
+    assets: ['Moon Senior Center has a kitchen and a senior advisory group.', 'A food cooperative interested in a small pilot; commitments still need confirmation.', 'A volunteer driver network with two confirmed delivery days each week.'],
+    constraints: '₹40,000 fictional pilot budget; ten weeks; up to 30 households. Delivery capacity, safe food handling, and participant preferences must be confirmed.',
+    voice: '“A healthy recipe is useful only if I can get the ingredients home.” — Harjit, fictional senior center participant',
+    evidence: ['Fictional resident interviews identify travel, carrying groceries, affordability, and dignity as possible access issues; they do not estimate need across Amritsar.', 'A fictional teaching review compares education-only and access-focused approaches. Its examples suggest checking delivery reach, cost, and food choice; these are exercise assumptions, not published findings.', 'The partner memo confirms two driver days, not unlimited delivery. No clinical nutrition or disease-management advice is supplied.'],
     challenge: 'A volunteer vehicle becomes unavailable. You have one delivery day instead of two, and the cooperative can reserve only a limited number of boxes each week.',
     takeaway: 'Food access is shaped by transport, affordability, preferences, and dignity. A useful pilot measures reliable access and unmet need rather than equating distributed boxes with better health.',
     steps: [
       { context: 'Residents describe difficulty obtaining and carrying groceries. You have not assessed every older household in the area.', question: 'How should you frame the problem?', choices: [
         choice('education', 'Older residents do not understand healthy eating.', 0, 'This assumes a knowledge deficit while the case describes practical access constraints.'),
-        choice('all', 'Eliminate food insecurity throughout the county in ten weeks.', 1, 'The ambition exceeds this small pilot. A bounded access goal is more useful for planning and evaluation.'),
+        choice('all', 'Eliminate food insecurity throughout Amritsar in ten weeks.', 1, 'The ambition exceeds this small pilot. A bounded access goal is more useful for planning and evaluation.'),
         choice('access', 'Improve reliable, affordable food access for older residents with transport barriers in the pilot area.', 2, 'This specifies a population, setting, and modifiable access problem without overstating the pilot’s reach.'),
       ] },
       { context: 'This case uses a fictional teaching packet, not published research. Separate local accounts, provisional partner capacity, and assumptions to investigate.', question: 'How will you use the packet responsibly?', choices: [
         choice('test', 'Treat access supports as a proposal, verify resident preferences and partner capacity, and seek applicable research before real delivery.', 2, 'You use the exercise to reason without presenting fictional notes as established effectiveness evidence.'),
         choice('proof', 'Claim grocery delivery is proven to improve nutrition for every older resident.', 0, 'The fictional packet cannot support a universal or causal claim about nutrition.'),
-        choice('copy', 'Copy a city-based online ordering program because it looks efficient.', 1, 'It may contain useful ideas, but distance and internet access require a transferability check.'),
+        choice('copy', 'Copy an app-based ordering program without checking whether participants can use it.', 1, 'It may contain useful ideas, but transport, language preferences, and internet access require a local fit check.'),
       ] },
       { context: 'The senior center has a kitchen and resident advisors. A driver network offers two confirmed delivery days, and cooperative support is provisional.', question: 'Which partnership plan makes the best use of these strengths?', choices: [
         choice('unlimited', 'Promise daily home delivery using the volunteer network.', 0, 'Daily delivery is not supported by the stated capacity and may create unreliable expectations.'),
@@ -119,14 +119,14 @@ export const pieCases: PieCase[] = [
   },
   {
     id: 'heat-ready', title: 'Heat Ready',
-    organization: 'Valley Harvest Cooperative', city: 'El Centro',
-    location: 'Fictional agricultural cooperative · Imperial Valley, California',
-    population: 'Seasonal outdoor agricultural workers, including Spanish-speaking workers and workers who travel between job sites',
-    topic: 'Reducing barriers to heat-safety practices',
-    mission: 'Develop a six-week workplace health-promotion pilot shaped by workers’ experience and practical job-site conditions.',
+    organization: 'Moon', city: 'Guatemala City', cardPopulation: 'Farmers',
+    location: 'Moon · Guatemala City, Guatemala',
+    population: 'Sugarcane farmers and seasonal field workers associated with Moon in the Guatemala City area, including people who travel between field sites',
+    topic: 'Worker safety',
+    mission: 'Develop a six-week worker-safety pilot for Moon’s sugarcane farmers, focusing on heat-related conditions and workers’ experience.',
     conditions: ['Workers report that distant shade and water points can be hard to reach.', 'Changing crews and languages complicate communication.', 'Some workers fear losing pay or being judged if they ask for a break; a poster cannot resolve that concern.'],
-    assets: ['Paid worker representatives and bilingual peer educators willing to co-design.', 'A cooperative manager able to discuss site logistics and supervisor participation.', 'Portable shade and refill equipment available for a limited pilot area after confirmation.'],
-    constraints: '$3,000 fictional outreach-and-coordination budget; six weeks; one participating crew. This exercise is not a heat-safety protocol or a substitute for employer protections, applicable requirements, or professional guidance.',
+    assets: ['Paid worker representatives and bilingual peer educators willing to co-design.', 'A Moon program coordinator able to discuss field-site logistics and supervisor participation.', 'Portable shade and refill equipment available for a limited pilot area after confirmation.'],
+    constraints: 'Q20,000 fictional outreach-and-coordination budget; six weeks; one participating crew. This exercise is not a heat-safety protocol or a substitute for employer protections, applicable requirements, or professional guidance.',
     voice: '“I know water matters. I need it close enough to reach, and I need to know I can stop without trouble.” — Luis, fictional worker',
     evidence: ['Fictional worker interviews describe access and supervisor-response concerns; they do not provide representative illness rates.', 'A fictional teaching comparison contrasts education alone with environmental and organizational supports. It is a reasoning prompt, not a published effectiveness claim.', 'The mock site memo lists equipment and staff time to verify. Real-world safety procedures require authoritative occupational-health guidance and employer action.'],
     challenge: 'The crew is reassigned to a more distant field and a peer educator is absent. The original shade location and orientation schedule no longer fit the work site.',
@@ -142,7 +142,7 @@ export const pieCases: PieCase[] = [
         choice('guarantee', 'Claim the packet proves the pilot will prevent all heat illness.', 0, 'A fictional packet cannot establish effectiveness, and no small education pilot guarantees safety.'),
         choice('verify', 'Use the notes to identify questions, consult authoritative occupational guidance, and verify the site supports with workers and management.', 2, 'You separate educational assumptions from the guidance and protections needed for actual workplace safety.'),
       ] },
-      { context: 'Worker representatives, bilingual peer educators, and a cooperative manager are available. Equipment availability needs confirmation.', question: 'How will you organize these assets?', choices: [
+      { context: 'Worker representatives, bilingual peer educators, and a Moon program coordinator are available. Equipment availability needs confirmation.', question: 'How will you organize these assets?', choices: [
         choice('shared', 'Pay worker representatives for co-design time, confirm equipment and manager responsibilities, and involve supervisors.', 2, 'This combines local knowledge, language access, and organizational responsibility instead of shifting all responsibility to peers.'),
         choice('peers', 'Make peer educators personally responsible for preventing every incident.', 0, 'Peers can support communication but cannot replace management responsibility or environmental protections.'),
         choice('manager', 'Ask the manager to plan everything without workers present.', 1, 'Management involvement is necessary, but worker input is needed to understand how the offer works in practice.'),
