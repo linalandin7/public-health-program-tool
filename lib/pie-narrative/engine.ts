@@ -42,6 +42,8 @@ export function scenarioErrors(
   requireContent = false,
 ): string[] {
   const errors: string[] = [];
+  const scenarioInterventions: readonly string[] =
+    scenario.interventionIds ?? interventions;
   const screens = Object.values(scenario.screens);
   if (
     !scenario.id ||
@@ -59,7 +61,7 @@ export function scenarioErrors(
       items.forEach((item) => validateCondition(item, level));
     } else if ("not" in condition) validateCondition(condition.not, level);
     else if ("interventionIs" in condition) {
-      if (!interventions.includes(condition.interventionIs))
+      if (!scenarioInterventions.includes(condition.interventionIs))
         errors.push("Unknown conditional intervention.");
     } else if ("evaluationIs" in condition) {
       if (!evaluationApproaches.includes(condition.evaluationIs))
@@ -134,7 +136,7 @@ export function scenarioErrors(
         const targets =
           "screenId" in destination
             ? [destination.screenId]
-            : interventions.map((id) => destination.byIntervention[id]);
+            : scenarioInterventions.map((id) => destination.byIntervention[id]);
         if (
           targets.some((id) => scenario.screens[id]?.level !== screen.level + 1)
         )
@@ -148,7 +150,7 @@ export function scenarioErrors(
         errors.push("Only the final decision can lead to a defined ending.");
       if (
         response.remembers?.intervention &&
-        !interventions.includes(response.remembers.intervention)
+        !scenarioInterventions.includes(response.remembers.intervention)
       )
         errors.push("Unknown intervention memory.");
       if (

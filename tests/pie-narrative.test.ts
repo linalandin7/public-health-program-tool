@@ -298,7 +298,7 @@ test("Play Again resets all previous decisions and memory; old case data uses di
     "phpl.pie-lab.campus-connections.v1",
   );
 });
-test("Coming Soon cases never launch old games, and production cannot launch placeholders", () => {
+test("authored cases launch their own stories, and unknown cases cannot launch placeholders", () => {
   assert.equal(
     scenarioForLaunch("campus-connections", false)?.revision,
     "story-v1",
@@ -308,7 +308,11 @@ test("Coming Soon cases never launch old games, and production cannot launch pla
     "infrastructure-preview-v1",
   );
   assert.ok(scenarioForLaunch("campus-connections", true));
-  for (const id of ["mountain-table", "heat-ready", "not-a-case"]) {
+  for (const id of ["mountain-table", "heat-ready"]) {
+    assert.equal(scenarioForLaunch(id, false)?.id, id);
+    assert.equal(scenarioForLaunch(id, false)?.revision, "story-v1");
+  }
+  for (const id of ["not-a-case"]) {
     assert.equal(scenarioForLaunch(id, false), null);
     assert.equal(scenarioForLaunch(id, true), null);
   }

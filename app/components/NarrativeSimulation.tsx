@@ -212,7 +212,9 @@ export function SimulationPlayer({
           <h2 ref={heading} tabIndex={-1}>
             Before You Begin
           </h2>
-          <StoryIllustration scene="campus" />
+          <StoryIllustration
+            scene={scenario.introductionIllustration ?? "campus"}
+          />
           {scenario.introduction.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
@@ -243,6 +245,24 @@ export function SimulationPlayer({
               this device.
             </p>
           </div>
+          {scenario.references && (
+            <details className="story-references">
+              <summary>Learning references</summary>
+              <ul>
+                {scenario.references.map((reference) => (
+                  <li key={reference.url}>
+                    <a
+                      href={reference.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {reference.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
           <button
             type="button"
             className="btn primary"

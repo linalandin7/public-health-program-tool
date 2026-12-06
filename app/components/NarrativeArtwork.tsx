@@ -8,9 +8,68 @@ export function CharacterPortrait({
   name: string;
   small?: boolean;
 }) {
-  const id = portrait ?? "generic";
+  const profiles: Record<
+    string,
+    {
+      style: string;
+      skin: string;
+      hair: string;
+      coat: string;
+      hat?: boolean;
+      glasses?: boolean;
+    }
+  > = {
+    asha: {
+      style: "morgan",
+      skin: "#aa7450",
+      hair: "#302a27",
+      coat: "#6d637d",
+    },
+    harjit: {
+      style: "jordan",
+      skin: "#b88260",
+      hair: "#c8c1b6",
+      coat: "#697b74",
+      glasses: true,
+    },
+    simran: {
+      style: "maya",
+      skin: "#c5906e",
+      hair: "#302c2b",
+      coat: "#59807f",
+    },
+    ravi: { style: "alex", skin: "#996340", hair: "#332b28", coat: "#af805b" },
+    elena: {
+      style: "morgan",
+      skin: "#b17c5d",
+      hair: "#302625",
+      coat: "#54756f",
+    },
+    luis: {
+      style: "alex",
+      skin: "#a46d49",
+      hair: "#302a27",
+      coat: "#a38055",
+      hat: true,
+    },
+    camila: {
+      style: "maya",
+      skin: "#d3a381",
+      hair: "#49352b",
+      coat: "#f8f8f4",
+    },
+    mateo: {
+      style: "jordan",
+      skin: "#bf8c69",
+      hair: "#48413c",
+      coat: "#b38458",
+      hat: true,
+    },
+  };
+  const profile = profiles[portrait ?? ""];
+  const id = profile?.style ?? portrait ?? "generic";
   const skin =
-    id === "morgan"
+    (profile?.skin ?? id === "morgan")
       ? "#955f46"
       : id === "jordan"
         ? "#e0ad89"
@@ -20,7 +79,7 @@ export function CharacterPortrait({
             ? "#b77b57"
             : "#c39170";
   const hair =
-    id === "jordan"
+    (profile?.hair ?? id === "jordan")
       ? "#342d2c"
       : id === "alex"
         ? "#44332e"
@@ -42,13 +101,14 @@ export function CharacterPortrait({
       <path
         d="M17 98v-9c0-17 14-26 31-26s31 9 31 26v9"
         fill={
-          id === "morgan"
+          profile?.coat ??
+          (id === "morgan"
             ? "#3e536e"
             : id === "jordan"
               ? "#6e7d66"
               : id === "alex"
                 ? "#536d7c"
-                : "#98735e"
+                : "#98735e")
         }
       />
       <path d="M40 58v15c0 8 16 8 16 0V58" fill={skin} />
@@ -80,6 +140,25 @@ export function CharacterPortrait({
           fill={hair}
         />
       )}
+      {profile?.hat && (
+        <g>
+          <path
+            d="M24 31q1-24 24-24t24 24"
+            fill="#e3d1ab"
+            stroke="#9e865e"
+            strokeWidth="2"
+          />
+          <path
+            d="M14 32q34-9 68 0"
+            stroke="#9e865e"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+      {portrait === "camila" && (
+        <path d="M30 80v18m36-18v18" stroke="#4d7b91" strokeWidth="3" />
+      )}
       <path
         d="M34 42h8m12 0h8"
         stroke="#4b3530"
@@ -95,7 +174,7 @@ export function CharacterPortrait({
         fill="none"
         strokeLinecap="round"
       />
-      {(id === "morgan" || id === "maya") && (
+      {(id === "morgan" || id === "maya" || profile?.glasses) && (
         <g stroke="#374451" strokeWidth="1.6" fill="none">
           <rect x="30" y="39" width="16" height="12" rx="4" />
           <rect x="51" y="39" width="16" height="12" rx="4" />
@@ -198,6 +277,8 @@ function Person({
   );
 }
 export const sceneLabels: Record<string, string> = {
+  "food-table": "A shared table with varied foods and community members",
+  "cane-field": "A sugarcane field with shaded rest space and water supplies",
   campus: "A college campus",
   listening: "Students sharing perspectives around a table",
   design: "A program design board",
@@ -231,7 +312,85 @@ export function StoryIllustration({
       fill="none"
     >
       <ellipse cx="150" cy="128" rx="126" ry="8" fill="#eaf0f4" />
-      {["campus", "sustainability", "ending-promising"].includes(scene) ? (
+      {scene === "food-table" ? (
+        <>
+          <Person x={65} y={72} color="#8b7c94" />
+          <Person x={235} y={72} color="#a78361" />
+          <ellipse
+            cx="150"
+            cy="100"
+            rx="100"
+            ry="24"
+            fill="#eee4d5"
+            stroke="#b39a7f"
+            strokeWidth="2"
+          />
+          <path d="M80 111v25m140-25v25" stroke="#b39a7f" strokeWidth="5" />
+          {[105, 150, 195].map((x) => (
+            <g key={x}>
+              <ellipse
+                cx={x}
+                cy="96"
+                rx="18"
+                ry="10"
+                fill="#fff"
+                stroke="#b8c8bf"
+              />
+              <circle cx={x - 5} cy="94" r="5" fill="#8eaa7d" />
+              <circle cx={x + 5} cy="98" r="4" fill="#d99c67" />
+            </g>
+          ))}
+          <path d="M132 54h36l-4 25h-28z" fill="#c7b28f" />
+          <path
+            d="m139 54-4-17m13 17 5-21m7 21 10-14"
+            stroke="#7c9d76"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+        </>
+      ) : scene === "cane-field" ? (
+        <>
+          <circle cx="246" cy="29" r="16" fill="#ecd2a1" />
+          {[35, 52, 69, 86].map((x) => (
+            <g key={x}>
+              <path d={`M${x} 123V40`} stroke="#789776" strokeWidth="4" />
+              <path
+                d={`m${x} 65-13-17m13 34 15-21m-15 43-13-19`}
+                stroke="#9cb38f"
+                strokeWidth="3"
+              />
+            </g>
+          ))}
+          <path
+            d="M115 65h115l-18-27h-79z"
+            fill="#c8d8cf"
+            stroke="#87a395"
+            strokeWidth="2"
+          />
+          <path d="M126 65v60m93-60v60" stroke="#87a395" strokeWidth="4" />
+          <path
+            d="M136 104h65m-58 0v19m51-19v19"
+            stroke="#ab9274"
+            strokeWidth="5"
+          />
+          <rect
+            x="239"
+            y="83"
+            width="28"
+            height="37"
+            rx="5"
+            fill="#d5e6ee"
+            stroke="#7b9eaf"
+            strokeWidth="2"
+          />
+          <path
+            d="M247 83v-7h12v7m-20 20h-6"
+            stroke="#7b9eaf"
+            strokeWidth="3"
+          />
+          <Person x={170} y={76} color="#b99a73" />
+        </>
+      ) : ["campus", "sustainability", "ending-promising"].includes(scene) ? (
         <>
           <circle cx="250" cy="31" r="14" fill="#f1dec5" />
           <CampusBuilding />

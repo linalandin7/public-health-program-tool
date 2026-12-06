@@ -1,6 +1,8 @@
 import { canPlayScenario } from "./engine";
 import { infrastructurePreview } from "./infrastructure-preview";
 import { campusConnections } from "./scenarios/campus-connections";
+import { mountainTable } from "./scenarios/mountain-table";
+import { heatReady } from "./scenarios/heat-ready";
 import type { Scenario } from "./types";
 
 export const scenarioCards = [
@@ -20,7 +22,7 @@ export const scenarioCards = [
     population: "Seniors",
     setting: "Moon Senior Center · Amritsar, India",
     focus: "Nutrition",
-    comingSoon: true,
+    comingSoon: false,
   },
   {
     id: "heat-ready",
@@ -29,12 +31,14 @@ export const scenarioCards = [
     population: "Sugarcane farmers",
     setting: "Guatemala City, Guatemala",
     focus: "Worker safety",
-    comingSoon: true,
+    comingSoon: false,
   },
 ] as const;
 
 const authoredScenarios: Record<string, Scenario> = {
   [campusConnections.id]: campusConnections,
+  [mountainTable.id]: mountainTable,
+  [heatReady.id]: heatReady,
 };
 export function scenarioForLaunch(
   id: string,

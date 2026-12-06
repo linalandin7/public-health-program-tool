@@ -90,17 +90,6 @@ export function TestItLanding({
             >
               <div className="story-case-meta">
                 <span>{scenario.difficulty}</span>
-                <span
-                  className={`story-availability ${available ? "available" : ""}`}
-                >
-                  {scenario.comingSoon
-                    ? "Coming Soon"
-                    : available
-                      ? preview
-                        ? "Available to Preview"
-                        : "Available to Play"
-                      : "Preparing Scenario"}
-                </span>
               </div>
               <CasePicture id={scenario.id} />
               <h2>{scenario.title}</h2>

@@ -6,7 +6,7 @@ export const interventions = [
   "structured-workshops",
   "digital-education",
 ] as const;
-export type Intervention = (typeof interventions)[number];
+export type Intervention = string;
 export const evaluationApproaches = [
   "process",
   "participant-experiences",
@@ -72,6 +72,9 @@ export type Scenario = {
   decisionCount: number;
   entryScreenId: string;
   introduction: string[];
+  introductionIllustration?: string;
+  interventionIds?: string[];
+  references?: { label: string; url: string }[];
   characters: Record<string, { name: string; role: string; portrait?: string }>;
   screens: Record<string, DecisionScreen>;
   endings: Record<
