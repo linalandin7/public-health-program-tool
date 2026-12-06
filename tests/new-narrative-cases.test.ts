@@ -115,3 +115,33 @@ test("new case saves remain isolated from each other and Campus Connections", ()
   assert.throws(() => parseSimulation(JSON.stringify(mountain), heatReady));
   assert.throws(() => parseSimulation(JSON.stringify(heat), mountainTable));
 });
+
+// Regression: configured skin colors must reach the rendered face, rather than
+// all truthy palette values accidentally taking one conditional branch.
+test("the twelve character portraits render a broad range of distinct face palettes", () => {
+  const ids = [
+    "morgan",
+    "jordan",
+    "alex",
+    "maya",
+    "asha",
+    "harjit",
+    "simran",
+    "ravi",
+    "elena",
+    "luis",
+    "camila",
+    "mateo",
+  ];
+  const faceColors = ids.map((id) => {
+    const markup = renderToStaticMarkup(
+      createElement(CharacterPortrait, { portrait: id, name: id }),
+    );
+    const face = markup.match(
+      /<ellipse[^>]*cx="48"[^>]*fill="(#[a-fA-F0-9]+)"/,
+    );
+    assert.ok(face, `Missing face for ${id}`);
+    return face[1];
+  });
+  assert.equal(new Set(faceColors).size, 12);
+});

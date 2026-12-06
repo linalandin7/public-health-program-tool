@@ -17,31 +17,61 @@ export function CharacterPortrait({
       coat: string;
       hat?: boolean;
       glasses?: boolean;
+      eyes?: "almond";
+      faceWidth?: number;
     }
   > = {
+    morgan: {
+      style: "morgan",
+      skin: "#955f46",
+      hair: "#302a2d",
+      coat: "#3e536e",
+    },
+    jordan: {
+      style: "jordan",
+      skin: "#f4d7c2",
+      hair: "#ad8353",
+      coat: "#6e7d66",
+      faceWidth: 21,
+    },
+    alex: {
+      style: "alex",
+      skin: "#ecc39f",
+      hair: "#302b29",
+      coat: "#536d7c",
+      eyes: "almond",
+      faceWidth: 23,
+    },
+    maya: {
+      style: "maya",
+      skin: "#c8906c",
+      hair: "#292c36",
+      coat: "#98735e",
+      faceWidth: 21,
+    },
     asha: {
       style: "morgan",
-      skin: "#aa7450",
+      skin: "#c18d68",
       hair: "#302a27",
       coat: "#6d637d",
     },
     harjit: {
       style: "jordan",
-      skin: "#b88260",
+      skin: "#e4ba90",
       hair: "#c8c1b6",
       coat: "#697b74",
       glasses: true,
     },
     simran: {
       style: "maya",
-      skin: "#c5906e",
+      skin: "#f0ceac",
       hair: "#302c2b",
       coat: "#59807f",
     },
     ravi: { style: "alex", skin: "#996340", hair: "#332b28", coat: "#af805b" },
     elena: {
       style: "morgan",
-      skin: "#b17c5d",
+      skin: "#d6a181",
       hair: "#302625",
       coat: "#54756f",
     },
@@ -54,13 +84,13 @@ export function CharacterPortrait({
     },
     camila: {
       style: "maya",
-      skin: "#d3a381",
-      hair: "#49352b",
+      skin: "#f2d8c7",
+      hair: "#a17856",
       coat: "#f8f8f4",
     },
     mateo: {
       style: "jordan",
-      skin: "#bf8c69",
+      skin: "#e4bc99",
       hair: "#48413c",
       coat: "#b38458",
       hat: true,
@@ -68,24 +98,8 @@ export function CharacterPortrait({
   };
   const profile = profiles[portrait ?? ""];
   const id = profile?.style ?? portrait ?? "generic";
-  const skin =
-    (profile?.skin ?? id === "morgan")
-      ? "#955f46"
-      : id === "jordan"
-        ? "#e0ad89"
-        : id === "alex"
-          ? "#b98261"
-          : id === "maya"
-            ? "#b77b57"
-            : "#c39170";
-  const hair =
-    (profile?.hair ?? id === "jordan")
-      ? "#342d2c"
-      : id === "alex"
-        ? "#44332e"
-        : id === "morgan"
-          ? "#302a2d"
-          : "#292c36";
+  const skin = profile?.skin ?? "#dfb899";
+  const hair = profile?.hair ?? "#40352e";
   return (
     <svg
       className={`story-portrait ${small ? "story-portrait-small" : ""}`}
@@ -112,7 +126,13 @@ export function CharacterPortrait({
         }
       />
       <path d="M40 58v15c0 8 16 8 16 0V58" fill={skin} />
-      <ellipse cx="48" cy="42" rx="22" ry="26" fill={skin} />
+      <ellipse
+        cx="48"
+        cy="42"
+        rx={profile?.faceWidth ?? 22}
+        ry="26"
+        fill={skin}
+      />
       {id === "morgan" ? (
         <>
           <path
@@ -165,8 +185,18 @@ export function CharacterPortrait({
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <circle cx="39" cy="45" r="1.7" fill="#302d30" />
-      <circle cx="58" cy="45" r="1.7" fill="#302d30" />
+      {profile?.eyes === "almond" ? (
+        <g stroke="#302d30" strokeWidth="1.4" fill="none" strokeLinecap="round">
+          <path d="M35 45q4-4 8 0m11 0q4-4 8 0" />
+          <circle cx="39" cy="44" r="1" fill="#302d30" />
+          <circle cx="58" cy="44" r="1" fill="#302d30" />
+        </g>
+      ) : (
+        <>
+          <circle cx="39" cy="45" r="1.7" fill="#302d30" />
+          <circle cx="58" cy="45" r="1.7" fill="#302d30" />
+        </>
+      )}
       <path
         d="m48 45-2 8h4M41 59q7 5 14 0"
         stroke="#704d42"
