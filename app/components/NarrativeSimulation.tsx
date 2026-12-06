@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Mail, MessageSquare } from "lucide-react";
+import { CharacterPortrait, StoryIllustration } from "./NarrativeArtwork";
 import { scenarioForLaunch } from "@/lib/pie-narrative/catalog";
 import {
   beginSimulation,
@@ -21,17 +23,43 @@ export function CharacterDialogue({
   name,
   role,
   lines,
+  portrait,
+  format = "conversation",
+  subject,
+  timeLabel,
 }: {
   name: string;
   role: string;
   lines: string[];
+  portrait?: string;
+  format?: "conversation" | "email" | "text-message";
+  subject?: string;
+  timeLabel?: string;
 }) {
   return (
-    <figure className="story-dialogue">
+    <figure className={`story-dialogue story-dialogue-${format}`}>
+      {format !== "conversation" && (
+        <div className="story-message-toolbar">
+          {format === "email" ? (
+            <Mail size={16} aria-hidden="true" />
+          ) : (
+            <MessageSquare size={16} aria-hidden="true" />
+          )}
+          <span>{format === "email" ? "Email" : "Text Message"}</span>
+          {timeLabel && <time>{timeLabel}</time>}
+        </div>
+      )}
       <figcaption>
-        <strong>{name}</strong>
-        <span>{role}</span>
+        <CharacterPortrait portrait={portrait} name={name} small />
+        <div>
+          {format === "email" && <span className="story-from-label">From</span>}
+          <strong>{name}</strong>
+          <span>{role}</span>
+        </div>
       </figcaption>
+      {format === "email" && subject && (
+        <h3 className="story-email-subject">{subject}</h3>
+      )}
       <blockquote>
         {lines.map((line, index) => (
           <p key={index}>{line}</p>
@@ -184,9 +212,25 @@ export function SimulationPlayer({
           <h2 ref={heading} tabIndex={-1}>
             Before You Begin
           </h2>
+          <StoryIllustration scene="campus" />
           {scenario.introduction.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
+          <section className="story-cast-section" aria-label="Meet the people">
+            <h3>Meet the People</h3>
+            <div className="story-cast">
+              {Object.entries(scenario.characters).map(([id, character]) => (
+                <article key={id}>
+                  <CharacterPortrait
+                    portrait={character.portrait}
+                    name={character.name}
+                  />
+                  <strong>{character.name}</strong>
+                  <span>{character.role}</span>
+                </article>
+              ))}
+            </div>
+          </section>
           <div className="story-how-to">
             <h3>How to Play</h3>
             <p>
@@ -223,10 +267,18 @@ export function SimulationPlayer({
             />
           </div>
           <article className="story-screen">
-            <p className="story-time">{screen.time}</p>
-            <h2 ref={heading} tabIndex={-1}>
-              {screen.title}
-            </h2>
+            <div className="story-scene-header">
+              <div>
+                <p className="story-time">{screen.time}</p>
+                <h2 ref={heading} tabIndex={-1}>
+                  {screen.title}
+                </h2>
+              </div>
+              <StoryIllustration scene={screen.illustration} />
+            </div>
+            {screen.arrival && (
+              <p className="story-arrival">{screen.arrival}</p>
+            )}
             <div className="story-narrative">
               {screen.narrative.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
@@ -234,6 +286,9 @@ export function SimulationPlayer({
             </div>
             {screen.dialogue.map((dialogue, index) => (
               <CharacterDialogue key={index} {...dialogue} />
+            ))}
+            {screen.continuation.map((paragraph, index) => (
+              <p key={`continuation-${index}`}>{paragraph}</p>
             ))}
             {screen.findings.length > 0 && (
               <section
@@ -246,6 +301,9 @@ export function SimulationPlayer({
                 ))}
               </section>
             )}
+            {screen.afterFindings.map((paragraph, index) => (
+              <p key={`after-findings-${index}`}>{paragraph}</p>
+            ))}
             <fieldset className="story-response-list">
               <legend>{screen.prompt}</legend>
               {screen.responses.map((response) => (
@@ -272,7 +330,6 @@ export function SimulationPlayer({
                         className="story-insight"
                         role="status"
                       >
-                        <span>Educational Insight</span>
                         <p>{screen.selectedInsight}</p>
                       </div>
                     )}
@@ -294,6 +351,10 @@ export function SimulationPlayer({
       )}
       {ending && (
         <article className="story-ending">
+          <StoryIllustration
+            scene={ending.illustration ?? "ending-reflection"}
+            ending
+          />
           <span className="story-ending-label">Your Story</span>
           <h2 ref={heading} tabIndex={-1}>
             {ending.title}

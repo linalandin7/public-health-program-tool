@@ -23,7 +23,13 @@ export type Condition =
   | { any: Condition[] }
   | { not: Condition };
 export type NarrativeText = { text: string; when?: Condition };
-export type Dialogue = { characterId: string; lines: NarrativeText[] };
+export type Dialogue = {
+  characterId: string;
+  lines: NarrativeText[];
+  format?: "conversation" | "email" | "text-message";
+  subject?: string;
+  timeLabel?: string;
+};
 export type Destination =
   | { screenId: string }
   | { endingId: string }
@@ -33,6 +39,7 @@ export type Response = {
   label: string;
   insight: string;
   insightVariants?: NarrativeText[];
+  consequence?: string;
   destination: Destination;
   remembers?: {
     intervention?: Intervention;
@@ -49,6 +56,9 @@ export type DecisionScreen = {
   dialogue: Dialogue[];
   prompt: string;
   responses: Response[];
+  illustration?: string;
+  continuation?: NarrativeText[];
+  afterFindings?: NarrativeText[];
   evaluationFindings?: Record<EvaluationApproach, NarrativeText[]>;
 };
 export type Scenario = {
@@ -62,11 +72,16 @@ export type Scenario = {
   decisionCount: number;
   entryScreenId: string;
   introduction: string[];
-  characters: Record<string, { name: string; role: string }>;
+  characters: Record<string, { name: string; role: string; portrait?: string }>;
   screens: Record<string, DecisionScreen>;
   endings: Record<
     string,
-    { title: string; description: string; takeaway: string }
+    {
+      title: string;
+      description: string;
+      takeaway: string;
+      illustration?: string;
+    }
   >;
 };
 export type SimulationState = {
@@ -82,4 +97,28 @@ export type SimulationState = {
   selectedEvaluationApproach: EvaluationApproach | null;
   finalSustainabilityStrategy: string | null;
   endingId: string | null;
+};
+
+export type AuthoredScreenContent = Pick<
+  DecisionScreen,
+  | "title"
+  | "time"
+  | "narrative"
+  | "dialogue"
+  | "prompt"
+  | "continuation"
+  | "afterFindings"
+  | "evaluationFindings"
+> & {
+  responses: Pick<
+    Response,
+    "id" | "label" | "insight" | "insightVariants" | "consequence"
+  >[];
+};
+export type AuthoredScenarioContent = {
+  sourceSha256: string;
+  responseTextSha256: string;
+  insightTextSha256: string;
+  introduction: string[];
+  screens: Record<string, AuthoredScreenContent>;
 };

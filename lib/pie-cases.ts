@@ -119,13 +119,13 @@ export const pieCases: PieCase[] = [
   },
   {
     id: 'heat-ready', title: 'Heat Ready',
-    organization: 'Moon', city: 'Guatemala City', cardPopulation: 'Farmers',
-    location: 'Moon · Guatemala City, Guatemala',
-    population: 'Sugarcane farmers and seasonal field workers associated with Moon in the Guatemala City area, including people who travel between field sites',
+    organization: 'Sugarcane farmers', city: 'Guatemala City', cardPopulation: 'Sugarcane farmers',
+    location: 'Sugarcane farmers · Guatemala City, Guatemala',
+    population: 'Sugarcane farmers and seasonal field workers in the Guatemala City area, including people who travel between field sites',
     topic: 'Worker safety',
-    mission: 'Develop a six-week worker-safety pilot for Moon’s sugarcane farmers, focusing on heat-related conditions and workers’ experience.',
+    mission: 'Develop a six-week worker-safety pilot for sugarcane farmers, focusing on heat-related conditions and workers’ experience.',
     conditions: ['Workers report that distant shade and water points can be hard to reach.', 'Changing crews and languages complicate communication.', 'Some workers fear losing pay or being judged if they ask for a break; a poster cannot resolve that concern.'],
-    assets: ['Paid worker representatives and bilingual peer educators willing to co-design.', 'A Moon program coordinator able to discuss field-site logistics and supervisor participation.', 'Portable shade and refill equipment available for a limited pilot area after confirmation.'],
+    assets: ['Paid worker representatives and bilingual peer educators willing to co-design.', 'A field program coordinator able to discuss field-site logistics and supervisor participation.', 'Portable shade and refill equipment available for a limited pilot area after confirmation.'],
     constraints: 'Q20,000 fictional outreach-and-coordination budget; six weeks; one participating crew. This exercise is not a heat-safety protocol or a substitute for employer protections, applicable requirements, or professional guidance.',
     voice: '“I know water matters. I need it close enough to reach, and I need to know I can stop without trouble.” — Luis, fictional worker',
     evidence: ['Fictional worker interviews describe access and supervisor-response concerns; they do not provide representative illness rates.', 'A fictional teaching comparison contrasts education alone with environmental and organizational supports. It is a reasoning prompt, not a published effectiveness claim.', 'The mock site memo lists equipment and staff time to verify. Real-world safety procedures require authoritative occupational-health guidance and employer action.'],
@@ -142,7 +142,7 @@ export const pieCases: PieCase[] = [
         choice('guarantee', 'Claim the packet proves the pilot will prevent all heat illness.', 0, 'A fictional packet cannot establish effectiveness, and no small education pilot guarantees safety.'),
         choice('verify', 'Use the notes to identify questions, consult authoritative occupational guidance, and verify the site supports with workers and management.', 2, 'You separate educational assumptions from the guidance and protections needed for actual workplace safety.'),
       ] },
-      { context: 'Worker representatives, bilingual peer educators, and a Moon program coordinator are available. Equipment availability needs confirmation.', question: 'How will you organize these assets?', choices: [
+      { context: 'Worker representatives, bilingual peer educators, and a field program coordinator are available. Equipment availability needs confirmation.', question: 'How will you organize these assets?', choices: [
         choice('shared', 'Pay worker representatives for co-design time, confirm equipment and manager responsibilities, and involve supervisors.', 2, 'This combines local knowledge, language access, and organizational responsibility instead of shifting all responsibility to peers.'),
         choice('peers', 'Make peer educators personally responsible for preventing every incident.', 0, 'Peers can support communication but cannot replace management responsibility or environmental protections.'),
         choice('manager', 'Ask the manager to plan everything without workers present.', 1, 'Management involvement is necessary, but worker input is needed to understand how the offer works in practice.'),

@@ -66,8 +66,8 @@ export function TestItLanding({
         <div>
           <h1 tabIndex={-1}>PIE Lab</h1>
           <p>
-            Explore health promotion through decisions, dialogue, and changing
-            circumstances.
+            Explore health promotion through fictional scenarios, dialogue, and
+            changing circumstances.
           </p>
         </div>
       </div>

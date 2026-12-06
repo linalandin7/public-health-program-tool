@@ -71,23 +71,20 @@ function arrive(id: string): SimulationState {
   throw new Error(`Unreachable ${id}`);
 }
 
-test("authored scaffold has exactly 23 decision screens and remains empty until part two", () => {
+test("authored scenario contains 23 complete screens and 92 responses, with valid content", () => {
   assert.equal(Object.keys(campusConnections.screens).length, 23);
-  assert.deepEqual(scenarioErrors(campusConnections), []);
-  assert.equal(canPlayScenario(campusConnections), false);
-  assert.ok(scenarioErrors(campusConnections, true).length > 0);
-  assert.ok(
-    Object.values(campusConnections.screens).every(
-      (screen) =>
-        screen.narrative.length === 0 &&
-        screen.responses.every(
-          (response) => !response.label && !response.insight,
-        ),
-    ),
+  assert.deepEqual(scenarioErrors(campusConnections, true), []);
+  assert.equal(canPlayScenario(campusConnections), true);
+  assert.equal(
+    Object.values(campusConnections.screens).flatMap(
+      (screen) => screen.responses,
+    ).length,
+    92,
   );
-  assert.equal(campusConnections.introduction.length, 0);
-  assert.equal(campusConnections.status, "awaiting-content");
+  assert.equal(campusConnections.introduction.length, 3);
+  assert.equal(campusConnections.status, "ready");
 });
+
 test("each fixed response matches the user routing table", () => {
   for (const [id, targets] of Object.entries(routeSpec)) {
     const state = arrive(id);
@@ -302,7 +299,14 @@ test("Play Again resets all previous decisions and memory; old case data uses di
   );
 });
 test("Coming Soon cases never launch old games, and production cannot launch placeholders", () => {
-  assert.equal(scenarioForLaunch("campus-connections", false), null);
+  assert.equal(
+    scenarioForLaunch("campus-connections", false)?.revision,
+    "story-v1",
+  );
+  assert.notEqual(
+    scenarioForLaunch("campus-connections", false)?.revision,
+    "infrastructure-preview-v1",
+  );
   assert.ok(scenarioForLaunch("campus-connections", true));
   for (const id of ["mountain-table", "heat-ready", "not-a-case"]) {
     assert.equal(scenarioForLaunch(id, false), null);
@@ -353,4 +357,68 @@ test("selected insights can include intervention-dependent constructs without ex
   const selected = presentScreen(fixture, selectResponse(fixture, state, "D"))!;
   assert.ok(selected.selectedInsight!.includes("Relevant construct fixture."));
   assert.ok(!selected.selectedInsight!.includes("Hidden construct fixture."));
+});
+
+test("four recurring characters retain distinct portraits and every decision and ending has an illustration", () => {
+  assert.equal(
+    new Set(
+      Object.values(campusConnections.characters).map(
+        (character) => character.portrait,
+      ),
+    ).size,
+    4,
+  );
+  assert.ok(
+    Object.values(campusConnections.characters).every(
+      (character) => !!character.portrait,
+    ),
+  );
+  assert.ok(
+    Object.values(campusConnections.screens).every(
+      (screen) => !!screen.illustration,
+    ),
+  );
+  assert.equal(
+    new Set(
+      Object.values(campusConnections.endings).map(
+        (ending) => ending.illustration,
+      ),
+    ).size,
+    3,
+  );
+});
+test("email and text presentation metadata survives conditional presentation and renders with recognizable message styling", () => {
+  const email = renderToStaticMarkup(
+    createElement(CharacterDialogue, {
+      name: "Dr. Morgan",
+      role: "Student Affairs Director",
+      portrait: "morgan",
+      format: "email",
+      subject: "Subject fixture",
+      lines: ["Email body fixture."],
+    }),
+  );
+  assert.ok(
+    email.includes("story-dialogue-email") &&
+      email.includes("From") &&
+      email.includes("Subject fixture"),
+  );
+  assert.ok(email.includes("Portrait of Dr. Morgan"));
+  const message = renderToStaticMarkup(
+    createElement(CharacterDialogue, {
+      name: "Jordan",
+      role: "Student Organization Leader",
+      portrait: "jordan",
+      format: "text-message",
+      lines: ["Text body fixture."],
+    }),
+  );
+  assert.ok(
+    message.includes("story-dialogue-text-message") &&
+      message.includes("Text Message"),
+  );
+  const shown = presentScreen(preview, beginSimulation(preview))!;
+  assert.equal(shown.dialogue[0].format, "email");
+  assert.equal(shown.dialogue[0].subject, "Email subject preview");
+  assert.ok(shown.illustration);
 });

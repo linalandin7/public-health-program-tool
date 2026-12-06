@@ -1,13 +1,18 @@
 import {
   responseIds,
   type DecisionScreen,
+  type AuthoredScreenContent,
   type Destination,
   type EvaluationApproach,
   type Intervention,
   type Scenario,
 } from "../types";
 
-// Routing supplied by the user. Empty narrative fields intentionally await part two.
+import { campusContent } from "./campus-connections-content";
+
+// Authored content and routes remain separate so response order cannot change routing.
+const authoredScreens: Record<string, AuthoredScreenContent> =
+  campusContent.screens;
 const routes: Record<string, string[]> = {
   "1": ["2A", "2B", "2C", "2D"],
   "2A": ["3A", "3A", "3B", "3B"],
@@ -65,11 +70,35 @@ const screens: Record<string, DecisionScreen> = Object.fromEntries(
     {
       id,
       level: parseInt(id, 10),
-      title: "",
-      time: "",
-      narrative: [],
-      dialogue: [],
-      prompt: "",
+      illustration:
+        (
+          {
+            "6A": "peer-team",
+            "6B": "activity-challenge",
+            "6C": "workshop",
+            "6D": "digital",
+          } as Record<string, string>
+        )[id] ??
+        [
+          "",
+          "campus",
+          "listening",
+          "design",
+          "outreach",
+          "evaluation",
+          "peer-team",
+          "resources",
+          "access",
+          "reporting",
+          "sustainability",
+        ][parseInt(id, 10)],
+      title: authoredScreens[id].title,
+      time: authoredScreens[id].time,
+      narrative: authoredScreens[id].narrative,
+      dialogue: authoredScreens[id].dialogue,
+      prompt: authoredScreens[id].prompt,
+      continuation: authoredScreens[id].continuation,
+      afterFindings: authoredScreens[id].afterFindings,
       responses: responseIds.map((responseId, index) => {
         const target = targets[index];
         const destination: Destination =
@@ -80,8 +109,10 @@ const screens: Record<string, DecisionScreen> = Object.fromEntries(
               : { screenId: target };
         return {
           id: responseId,
-          label: "",
-          insight: "",
+          label: authoredScreens[id].responses[index].label,
+          insight: authoredScreens[id].responses[index].insight,
+          insightVariants: authoredScreens[id].responses[index].insightVariants,
+          consequence: authoredScreens[id].responses[index].consequence,
           destination,
           ...(interventionByResponse[id]
             ? { remembers: { intervention: interventionByResponse[id][index] } }
@@ -90,17 +121,19 @@ const screens: Record<string, DecisionScreen> = Object.fromEntries(
             ? { remembers: { evaluationApproach: evaluationByResponse[index] } }
             : {}),
           ...(id.startsWith("10")
-            ? { remembers: { sustainabilityStrategy: `${id}:${responseId}` } }
+            ? {
+                remembers: {
+                  sustainabilityStrategy:
+                    authoredScreens[id].responses[index].label,
+                },
+              }
             : {}),
         };
       }),
       ...(id.startsWith("9")
         ? {
             evaluationFindings: {
-              process: [],
-              "participant-experiences": [],
-              "behavioral-outcome": [],
-              "theory-based": [],
+              ...authoredScreens[id].evaluationFindings!,
             },
           }
         : {}),
@@ -111,7 +144,7 @@ const screens: Record<string, DecisionScreen> = Object.fromEntries(
 export const campusConnections: Scenario = {
   id: "campus-connections",
   revision: "story-v1",
-  status: "awaiting-content",
+  status: "ready",
   title: "Campus Connections",
   population:
     "College students, particularly those with low physical activity levels.",
@@ -119,18 +152,27 @@ export const campusConnections: Scenario = {
   focus: "Physical activity",
   decisionCount: 10,
   entryScreenId: "1",
-  introduction: [],
+  introduction: campusContent.introduction,
   characters: {
-    morgan: { name: "Dr. Morgan", role: "Student Affairs Director" },
-    jordan: { name: "Jordan", role: "Student Organization Leader" },
-    alex: { name: "Alex", role: "Recreation Center Manager" },
-    maya: { name: "Maya", role: "Commuter Student" },
+    morgan: {
+      name: "Dr. Morgan",
+      role: "Student Affairs Director",
+      portrait: "morgan",
+    },
+    jordan: {
+      name: "Jordan",
+      role: "Student Organization Leader",
+      portrait: "jordan",
+    },
+    alex: { name: "Alex", role: "Recreation Center Manager", portrait: "alex" },
+    maya: { name: "Maya", role: "Commuter Student", portrait: "maya" },
   },
   screens,
   // Ending copy is supplied in the infrastructure instructions, not invented.
   endings: {
     "ending-1": {
       title: "A Campus in Motion",
+      illustration: "ending-promising",
       description:
         "Your initiative has established a promising future for physical activity promotion at Alvin College. Campus leadership and community partners are committed to carrying your efforts forward.",
       takeaway:
@@ -138,6 +180,7 @@ export const campusConnections: Scenario = {
     },
     "ending-2": {
       title: "One Step at a Time",
+      illustration: "ending-learning",
       description:
         "Your initiative demonstrated some benefits, but several challenges remain unresolved. Although its future is uncertain, your efforts have generated valuable insights for future campus wellness initiatives.",
       takeaway:
@@ -145,6 +188,7 @@ export const campusConnections: Scenario = {
     },
     "ending-3": {
       title: "A Campus at a Standstill",
+      illustration: "ending-reflection",
       description:
         "Your initiative struggled to secure the resources and support necessary to continue. Although the program has ended, the lessons learned can inform future health promotion efforts.",
       takeaway:

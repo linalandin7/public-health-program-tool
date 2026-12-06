@@ -11,6 +11,8 @@ export function infrastructurePreview(source: Scenario): Scenario {
   ];
   const characterIds = Object.keys(preview.characters);
   for (const screen of Object.values(preview.screens)) {
+    delete screen.continuation;
+    delete screen.afterFindings;
     screen.title = "Decision layout preview";
     screen.time = "Semester timeline";
     screen.narrative = [
@@ -21,12 +23,21 @@ export function infrastructurePreview(source: Scenario): Scenario {
     screen.dialogue = [
       {
         characterId: characterIds[(screen.level - 1) % characterIds.length],
+        format:
+          screen.level % 4 === 1
+            ? "email"
+            : screen.level % 4 === 2
+              ? "text-message"
+              : "conversation",
+        ...(screen.level % 4 === 1 ? { subject: "Email subject preview" } : {}),
         lines: [{ text: "Character dialogue will appear here." }],
       },
     ];
     screen.prompt =
       "Select a response to preview the insight and Continue interaction.";
     screen.responses.forEach((response, index) => {
+      delete response.consequence;
+      delete response.insightVariants;
       response.label = `Response option ${index + 1}`;
       response.insight =
         "The educational insight for your selected response will appear here.";

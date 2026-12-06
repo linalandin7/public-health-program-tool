@@ -97,6 +97,8 @@ export function scenarioErrors(
     )
       errors.push("Each screen requires responses A, B, C, and D.");
     validateBlocks(screen.narrative, screen.level);
+    validateBlocks(screen.continuation ?? [], screen.level);
+    validateBlocks(screen.afterFindings ?? [], screen.level);
     screen.dialogue.forEach((dialogue) => {
       if (!scenario.characters[dialogue.characterId])
         errors.push("Unknown character.");
@@ -290,6 +292,17 @@ export function presentScreen(scenario: Scenario, state: SimulationState) {
   const screen = scenario.screens[state.currentScreenId];
   if (!screen) return null;
   return {
+    illustration: screen.illustration,
+    arrival: (() => {
+      const previous = state.history.at(-1);
+      return previous
+        ? (scenario.screens[previous.screenId]?.responses.find(
+            (response) => response.id === previous.responseId,
+          )?.consequence ?? null)
+        : null;
+    })(),
+    continuation: visibleText(screen.continuation ?? [], state),
+    afterFindings: visibleText(screen.afterFindings ?? [], state),
     title: screen.title,
     time: screen.time,
     prompt: screen.prompt,
@@ -297,6 +310,9 @@ export function presentScreen(scenario: Scenario, state: SimulationState) {
     dialogue: screen.dialogue
       .map((item) => ({
         ...scenario.characters[item.characterId],
+        format: item.format ?? "conversation",
+        subject: item.subject,
+        timeLabel: item.timeLabel,
         lines: visibleText(item.lines, state),
       }))
       .filter((item) => item.lines.length > 0),
