@@ -47,6 +47,20 @@ export type Program = {
   legacy?: Project;
 };
 export const KEY = "pie.programs.v2";
+export const DELETED_KEY = KEY + ":deleted-ids";
+export function deletedProgramIds(store: Store): string[] {
+  const raw = store.getItem(DELETED_KEY);
+  if (!raw) return [];
+  const ids: unknown = JSON.parse(raw);
+  if (
+    !Array.isArray(ids) ||
+    !ids.every((id) => typeof id === "string" && id.trim())
+  )
+    throw Error(
+      "Deleted-program records could not be read safely. Existing data has been preserved.",
+    );
+  return [...new Set(ids)];
+}
 export const steps = [
   { id: 1, phase: "plan", title: "Define the Problem and Population" },
   { id: 2, phase: "plan", title: "Review the Evidence" },
@@ -306,10 +320,11 @@ export function loadPrograms(store: Store): Program[] {
   const current = saved ? parsePrograms(saved) : [];
   const original = store.getItem(STORAGE_KEY);
   const legacy = original ? parseProjects(original) : [];
+  const deleted = new Set(deletedProgramIds(store));
   return [
     ...current,
     ...legacy
-      .filter((p) => !current.some((x) => x.id === p.id))
+      .filter((p) => !deleted.has(p.id) && !current.some((x) => x.id === p.id))
       .map(migrateLegacy),
   ];
 }
@@ -342,6 +357,28 @@ export function savePrograms(store: Store, programs: Program[]): string {
     return "Your program is saved. Recovery copies are unavailable; download a backup.";
   }
   return "";
+}
+/** Remove one shared program from active storage. A marker prevents the preserved
+ * legacy copy from being automatically imported again. Recovery files remain available. */
+export function deleteProgram(store: Store, programs: Program[], id: string) {
+  parsePrograms(JSON.stringify(programs));
+  if (programs.filter((program) => program.id === id).length !== 1)
+    throw Error("The program could not be identified. Nothing was deleted.");
+  const saved = store.getItem(KEY);
+  if (
+    !saved ||
+    JSON.stringify(parsePrograms(saved)) !== JSON.stringify(programs)
+  )
+    throw Error(
+      "Saved work changed or has not finished saving. Reopen the program list before deleting.",
+    );
+  const next = programs.filter((program) => program.id !== id);
+  const deleted = deletedProgramIds(store);
+  // Write the marker first. If removing the primary record fails, the still-present
+  // v2 record remains visible on reload; only automatic legacy re-import is blocked.
+  store.setItem(DELETED_KEY, JSON.stringify([...new Set([...deleted, id])]));
+  const warning = savePrograms(store, next);
+  return { programs: next, warning };
 }
 export function encodePrograms(programs: Program[]) {
   parsePrograms(JSON.stringify(programs));

@@ -46,6 +46,7 @@ import {
   hasStageAnswers,
 } from "@/lib/stage-synthesis";
 import { markDependentStagesForReview } from "@/lib/program-connections";
+import { loadPrograms as loadWorkspacePrograms } from "@/lib/workspace/model";
 import { ProgramWorkspace } from "@/app/components/workspace/ProgramWorkspace";
 import { PhaseStepDefinitions } from "@/app/components/PhaseStepDefinitions";
 import { HomeLanding } from "@/app/components/HomeLanding";
@@ -61,6 +62,10 @@ const evidenceOptions = [
 export default function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [workspaceCount, setWorkspaceCount] = useState<number | null>(null);
+  useEffect(() => {
+    try { setWorkspaceCount(loadWorkspacePrograms(localStorage).length); }
+    catch { /* The workspace presents storage errors without overwriting saved data. */ }
+  }, []);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [view, setView] = useState<View>("home");

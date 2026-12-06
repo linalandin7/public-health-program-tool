@@ -3631,3 +3631,5 @@ a {
 
 
 .pw-archive{display:block!important;margin-top:16px}.pw-section>details .text-button{margin:8px}.pw-root .pw-section>div>span+.text-button{margin-left:16px}
+
+.pw-root .pw-delete{color:#a13232;display:inline-flex;margin-top:12px;margin-left:16px;min-height:44px}.pw-delete-dialog{max-width:500px;width:calc(100% - 32px);padding:28px;border:1px solid #d3dce4;border-radius:14px;color:#24374b;box-shadow:0 20px 70px #14273833;background:#fff}.pw-delete-dialog::backdrop{background:#20344877}.pw-delete-dialog h2{margin:0 0 14px;font-size:1.5rem}.pw-delete-dialog p{line-height:1.6;overflow-wrap:anywhere}.pw-delete-dialog .pw-delete-confirm{background:#a13232;border-color:#a13232;color:#fff}.pw-delete-dialog button:focus-visible{outline:3px solid #2877b5;outline-offset:3px}.pw-delete-dialog .pw-actions{justify-content:flex-end;margin-bottom:0}@media(max-width:500px){.pw-delete-dialog{padding:22px}.pw-delete-dialog .pw-actions{display:flex;flex-direction:column}.pw-delete-dialog .btn{width:100%}}

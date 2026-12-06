@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import { Plus, ArrowLeft } from "lucide-react";
 import {
   KEY,
+  DELETED_KEY,
+  deleteProgram,
   enterPhase,
   steps,
   loadPrograms,
@@ -22,6 +24,7 @@ import {
   reportStyles,
   printReportPdf,
 } from "@/lib/workspace/report-layout";
+import { DeleteProgramDialog } from "./DeleteProgramDialog";
 import { PhaseStepDefinitions } from "../PhaseStepDefinitions";
 import { TextField, ChoiceField } from "./Fields";
 import {
@@ -66,6 +69,8 @@ export function ProgramWorkspace({
   const [blocked, setBlocked] = useState(false);
   const [saved, setSaved] = useState("");
   const [report, setReport] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Program | null>(null);
+  const [deleteError, setDeleteError] = useState("");
   const [pendingPhase, setPendingPhase] = useState<Phase | null>(null);
   const [restoreKey, setRestoreKey] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -96,7 +101,7 @@ export function ProgramWorkspace({
   }, [programs, ready, blocked]);
   useEffect(() => {
     const changed = (e: StorageEvent) => {
-      if (e.key === KEY) {
+      if (e.key === KEY || e.key === DELETED_KEY) {
         setBlocked(true);
         setError(
           "Another tab changed this workspace. Saving is paused. Download this tab’s backup, then reload to open the other tab’s saved version.",
@@ -122,6 +127,7 @@ export function ProgramWorkspace({
     setReport(false);
     setLaunch(false);
     setExisting("");
+    setDeleteTarget(null);
   }, [phase]);
   useEffect(() => {
     if (pendingPhase === phase) {
@@ -202,6 +208,25 @@ export function ProgramWorkspace({
     setPendingPhase(next);
     onPhase(next);
   };
+  const requestDelete = (program: Program) => {
+    setDeleteError("");
+    setDeleteTarget(program);
+  };
+  const confirmDelete = () => {
+    if (!deleteTarget || blocked) return;
+    try {
+      const result = deleteProgram(localStorage, programs, deleteTarget.id);
+      setPrograms(result.programs);
+      if (active === deleteTarget.id) setActive(null);
+      if (existing === deleteTarget.id) setExisting("");
+      setRecoveries([]);
+      setDeleteTarget(null);
+      setWarning(result.warning);
+      setTimeout(() => heading.current?.focus(), 0);
+    } catch (error) {
+      setDeleteError((error as Error).message);
+    }
+  };
   const context = p ? focusStatement(p) : "";
   const links = p ? missingLinks(p) : [];
   if (!ready) return <p role="status">Opening your programs…</p>;
@@ -222,6 +247,14 @@ export function ProgramWorkspace({
         </div>
       )}
       {warning && <p role="status">{warning}</p>}
+      {deleteTarget && (
+        <DeleteProgramDialog
+          name={deleteTarget.name}
+          error={deleteError}
+          onCancel={() => setDeleteTarget(null)}
+          onConfirm={confirmDelete}
+        />
+      )}
       {!p ? (
         <>
           <div className="page-heading plan-program-heading">
@@ -331,6 +364,14 @@ export function ProgramWorkspace({
                     >
                       Restore {item.name}
                     </button>
+                    <button
+                      type="button"
+                      className="text-button pw-delete"
+                      disabled={blocked || saved === "Not saved"}
+                      onClick={() => requestDelete(item)}
+                    >
+                      Delete Program
+                    </button>
                   </div>
                 ))}
             </details>
@@ -394,6 +435,14 @@ export function ProgramWorkspace({
                         }
                       >
                         Archive Program
+                      </button>
+                      <button
+                        type="button"
+                        className="text-button pw-delete"
+                        disabled={blocked || saved === "Not saved"}
+                        onClick={() => requestDelete(p)}
+                      >
+                        Delete Program
                       </button>
                     </article>
                   ))}
