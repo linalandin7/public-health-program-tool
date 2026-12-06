@@ -49,7 +49,7 @@ import { markDependentStagesForReview } from "@/lib/program-connections";
 import { PhaseStepDefinitions } from "@/app/components/PhaseStepDefinitions";
 import { HomeLanding } from "@/app/components/HomeLanding";
 import { TestItLanding } from "@/app/components/TestItLanding";
-import { PieCaseGame } from "@/app/components/PieCaseGame";
+import { NarrativeSimulation } from "@/app/components/NarrativeSimulation";
 import type { CaseId } from "@/lib/pie-cases";
 type View = "home" | "programs" | "implementation" | "evaluation" | "test" | "practice";
 const evidenceOptions = [
@@ -413,19 +413,10 @@ export default function Home() {
             ) : view === "test" ? (
               <TestItLanding onPractice={(id) => { setPracticeCase(id); navigate("practice"); }} />
             ) : view === "practice" ? (
-              <PieCaseGame
+              <NarrativeSimulation
                 key={practiceCase}
-                caseId={practiceCase}
-                onBack={() => navigate("test")}
-                canCreateProgram={!blocked}
-                onStartProgram={(project) => {
-                  setProjects((current) => [project, ...current]);
-                  setActive(project.id);
-                  setView("programs");
-                  setNotice(
-                    "Created a new fictional case plan from your decisions. Review its assumptions and unresolved issues in the program builder.",
-                  );
-                }}
+                scenarioId={practiceCase}
+                onReturn={() => navigate("test")}
               />
             ) : (
               <>

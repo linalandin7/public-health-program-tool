@@ -3472,3 +3472,55 @@ a {
 .lab-card-description { margin: 0 0 12px; }
 .lab-case-card .lab-card-description h3 { font-weight: 700; margin-bottom: 7px; }
 .lab-case-card .lab-card-description p { color: #243c55; }
+
+/* PIE Lab narrative infrastructure: no quiz scores or exposed route IDs. */
+.story-preview-notice { color: #435b70; background: #f0f3f6; border: 1px solid #d2dbe3; border-radius: 8px; padding: 14px 18px; font-size: 0.9375rem; line-height: 1.6; margin: 20px 0; }
+.story-case-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; width: 100%; font-size: 0.875rem; color: #435b70; }
+.story-availability { background: #eef1f4; border: 1px solid #d4dce4; border-radius: 5px; padding: 5px 8px; font-size: 0.875rem; }
+.story-availability.available { background: #edf3fa; color: #245b91; border-color: #c5d6e7; }
+.story-case-grid .btn:disabled { background: #edf0f3; border-color: #d3dce4; color: #52697d; opacity: 1; cursor: not-allowed; }
+.story-case-grid .story-case-setting { font-size: 0.875rem; color: #52697d; margin-top: 12px; }
+.story-shell { max-width: 830px; margin: 0 auto 60px; }
+.story-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 20px 0 28px; }
+.story-header .text-button { min-height: 44px; font-size: 0.9375rem; }
+.story-header > span { color: #52697d; font-size: 0.875rem; }
+.story-shell h1 { font-size: clamp(1.9rem, 4vw, 2.4rem); margin-bottom: 24px; }
+.story-introduction, .story-screen, .story-ending { background: #fff; border: 1px solid #d8e1e9; border-radius: 12px; padding: 34px; margin: 22px 0; }
+.story-shell h2 { font-size: 1.65rem; line-height: 1.35; margin: 0 0 20px; }
+.story-shell h3 { font-size: 1.1rem; line-height: 1.5; margin: 0 0 10px; }
+.story-shell p { font-size: 1.0625rem; line-height: 1.85; margin: 0 0 18px; }
+.story-setting, .story-shell .story-time { color: #52697d; font-size: 0.9375rem; }
+.story-how-to { border-top: 1px solid #e0e7ed; margin: 26px 0; padding-top: 24px; }
+.story-shell .btn { min-height: 46px; font-size: 1rem; }
+.story-progress { margin: 24px 0 18px; }
+.story-progress > span { display: block; font-size: 0.9375rem; color: #52697d; margin-bottom: 10px; }
+.story-progress progress { height: 5px; }
+.story-dialogue { background: #f7f8fa; border-left: 3px solid #a7bbce; padding: 20px 22px; margin: 24px 0; border-radius: 0 8px 8px 0; }
+.story-dialogue figcaption { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 12px; font-size: 1rem; }
+.story-dialogue figcaption span { color: #52697d; font-size: 0.875rem; }
+.story-dialogue blockquote { margin: 0; }
+.story-dialogue blockquote p:last-child { margin-bottom: 0; }
+.story-findings { border-top: 1px solid #dce4eb; padding-top: 22px; margin-top: 24px; }
+.story-response-list { padding: 0; border: 0; min-width: 0; margin: 30px 0 0; }
+.story-response-list legend { font-size: 1.15rem; font-weight: 600; line-height: 1.7; margin-bottom: 18px; padding: 0; }
+.story-response { margin-bottom: 12px; }
+.story-response > button { width: 100%; border: 1px solid #bbcbd9; border-radius: 8px; padding: 18px 20px; font-size: 1rem; line-height: 1.7; text-align: left; background: #fff; color: #243c55; min-height: 54px; }
+.story-response > button:hover { background: #f6f8fb; border-color: #7894ab; }
+.story-response > button.selected { border: 2px solid #245b91; padding: 17px 19px; background: #f4f7fb; }
+.story-response > button:focus-visible { outline: 3px solid #245b91; outline-offset: 3px; }
+.story-insight { background: #f1f2f4; border-radius: 7px; margin: 10px 0 20px; padding: 17px 20px; color: #435568; }
+.story-insight > span { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 7px; }
+.story-shell .story-insight p { font-size: 1rem; line-height: 1.75; margin: 0; }
+.story-actions { display: flex; justify-content: flex-end; margin-top: 24px; }
+.story-ending-label { display: block; font-size: 0.875rem; color: #52697d; margin-bottom: 16px; }
+.story-takeaway { border-top: 1px solid #dce4eb; margin-top: 25px; padding-top: 24px; }
+.story-ending-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.story-ending-actions .text-button { min-height: 44px; font-size: 0.9375rem; }
+.story-unavailable { max-width: 830px; }
+@media (max-width: 720px) {
+  .story-introduction, .story-screen, .story-ending { padding: 22px; }
+  .story-dialogue { padding: 16px; }
+  .story-shell h2 { font-size: 1.4rem; }
+  .story-shell p { font-size: 1rem; }
+  .story-ending-actions { align-items: stretch; flex-direction: column; }
+}
