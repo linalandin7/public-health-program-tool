@@ -46,6 +46,7 @@ import {
   hasStageAnswers,
 } from "@/lib/stage-synthesis";
 import { markDependentStagesForReview } from "@/lib/program-connections";
+import { ProgramWorkspace } from "@/app/components/workspace/ProgramWorkspace";
 import { PhaseStepDefinitions } from "@/app/components/PhaseStepDefinitions";
 import { HomeLanding } from "@/app/components/HomeLanding";
 import { TestItLanding } from "@/app/components/TestItLanding";
@@ -59,6 +60,7 @@ const evidenceOptions = [
 ];
 export default function Home() {
   const [projects, setProjects] = useState<Project[]>([]);
+  const [workspaceCount, setWorkspaceCount] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [view, setView] = useState<View>("home");
@@ -303,9 +305,9 @@ export default function Home() {
             Plan a Program
             <span
               className="nav-count"
-              aria-label={`${projects.length} saved programs`}
+              aria-label={`${workspaceCount ?? projects.length} saved programs`}
             >
-              {projects.length}
+              {workspaceCount ?? projects.length}
             </span>
           </button>
           <button
@@ -389,27 +391,8 @@ export default function Home() {
               <HomeLanding
                 onPlanning={() => navigate("programs")}
               />
-            ) : view === "implementation" || view === "evaluation" ? (
-              <>
-                <div className="page-heading plan-program-heading">
-                  <div>
-                    <h1 tabIndex={-1}>{view === "implementation" ? "Implement a Program" : "Evaluate a Program"}</h1>
-                    <p>{view === "implementation"
-                      ? "Put your health promotion plan into action."
-                      : "Review your program’s delivery and results."}</p>
-                    <button
-                      type="button"
-                      className={`btn primary create-program-button ${view === "implementation" ? "implementation-button" : "evaluation-button"}`}
-                      onClick={() => setCreating(true)}
-                      disabled={blocked}
-                    >
-                      <Plus size={18} aria-hidden="true" />
-                      {view === "implementation" ? "Add a Program" : "Add an Implemented Program"}
-                    </button>
-                  </div>
-                </div>
-                <PhaseStepDefinitions phase={view === "implementation" ? "implement" : "evaluate"} />
-              </>
+            ) : view === "programs" || view === "implementation" || view === "evaluation" ? (
+              <ProgramWorkspace onCount={setWorkspaceCount} phase={view === "programs" ? "plan" : view === "implementation" ? "implement" : "evaluate"} onPhase={phase => navigate(phase === "plan" ? "programs" : phase === "implement" ? "implementation" : "evaluation")} />
             ) : view === "test" ? (
               <TestItLanding onPractice={(id) => { setPracticeCase(id); navigate("practice"); }} />
             ) : view === "practice" ? (

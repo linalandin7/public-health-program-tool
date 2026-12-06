@@ -10,8 +10,8 @@ const phases = [
     "Identify Challenges and Barriers",
   ] },
   { name: "Implement", color: "implement", Icon: BookOpen, start: 5, range: "Steps 5–6", stages: [
-    "Intervention Design P1",
-    "Intervention Design P2",
+    "Intervention Design",
+    "Implementation and Program Management",
   ] },
   { name: "Evaluate", color: "evaluate", Icon: CheckCircle2, start: 7, range: "Step 7", stages: ["Evaluation"] },
 ];

@@ -8,8 +8,8 @@ const phaseSteps = {
     { number: 4, title: "Identify Challenges and Barriers", description: "Explore what could make participation or delivery difficult, including cost, time, accessibility, language, trust, and wider social conditions. Use these findings to shape a feasible and inclusive program." },
   ],
   implement: [
-    { number: 5, title: "Intervention Design P1", description: "Turn your planning findings into a focused intervention. Set objectives, choose strategies informed by evidence and theory, and explain how the proposed activities address the factors shaping the health issue." },
-    { number: 6, title: "Intervention Design P2", description: "Work out how the intervention will be delivered. Define activities, responsibilities, recruitment, resources, and timelines, and consider how delivery can adapt to the population’s needs." },
+    { number: 5, title: "Intervention Design", description: "Turn your planning findings into a focused intervention. Set objectives, choose strategies informed by evidence and theory, and explain how the proposed activities address the factors shaping the health issue." },
+    { number: 6, title: "Implementation and Program Management", description: "Work out how the intervention will be delivered. Define activities, responsibilities, recruitment, resources, and timelines, and consider how delivery can adapt to the population’s needs." },
   ],
   evaluate: [
     { number: 7, title: "Evaluation", description: "Decide how to assess both program delivery and intended outcomes. Choose indicators, data collection methods, and time points, then explain how findings will guide improvements and future decisions." },
