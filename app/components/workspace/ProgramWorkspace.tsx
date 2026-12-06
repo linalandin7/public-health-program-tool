@@ -16,11 +16,12 @@ import {
   type Program,
   type Phase,
 } from "@/lib/workspace/model";
+import { downloadFile } from "@/lib/workspace/reports";
 import {
-  reportHtml,
-  reportMarkdown,
-  downloadFile,
-} from "@/lib/workspace/reports";
+  reportBody,
+  reportStyles,
+  printReportPdf,
+} from "@/lib/workspace/report-layout";
 import { PhaseStepDefinitions } from "../PhaseStepDefinitions";
 import { TextField, ChoiceField } from "./Fields";
 import {
@@ -476,60 +477,23 @@ export function ProgramWorkspace({
                 <button
                   type="button"
                   className="btn primary"
-                  onClick={() =>
-                    downloadFile(
-                      `${phase}-report.html`,
-                      reportHtml(p, phase),
-                      "text/html",
-                    )
-                  }
+                  onClick={() => {
+                    try {
+                      printReportPdf(p, phase);
+                    } catch (error) {
+                      setError((error as Error).message);
+                    }
+                  }}
                 >
-                  Download Report
+                  Download Report (PDF)
                 </button>
-                <button
-                  type="button"
-                  className="btn secondary"
-                  onClick={() =>
-                    downloadFile(
-                      `${phase}-report.md`,
-                      reportMarkdown(p, phase),
-                      "text/markdown",
-                    )
-                  }
-                >
-                  Download Markdown
-                </button>
-                <button
-                  type="button"
-                  className="btn secondary"
-                  onClick={backup}
-                >
-                  Download Restore Backup
-                </button>
-                <a
-                  className="btn secondary"
-                  href={`mailto:?subject=${encodeURIComponent(`PIE Playbook — ${p.name.replace(/[\r\n]+/g, " ").slice(0, 150)}`)}&body=${encodeURIComponent(`My ${reportNames[phase]}: ${p.name}\n\nAttach the downloaded report or restore backup before sending. This draft does not automatically attach files.`)}`}
-                >
-                  Open Email Draft
-                </a>
               </div>
               <p className="muted">
-                Open the report file in your browser to read or print to PDF.
-                Partial work is included; missing information is not invented.
+                In the print window, choose Save as PDF. The report uses your
+                saved entries.
               </p>
-              <pre className="pw-report">{reportMarkdown(p, phase)}</pre>
-              {phase !== "evaluate" && (
-                <button
-                  type="button"
-                  className="btn secondary"
-                  onClick={() =>
-                    transfer(phase === "plan" ? "implement" : "evaluate")
-                  }
-                >
-                  Continue to {phase === "plan" ? "Implement" : "Evaluate"} with
-                  this program
-                </button>
-              )}
+              <style>{reportStyles}</style>
+              <div dangerouslySetInnerHTML={{ __html: reportBody(p, phase) }} />
             </section>
           ) : (
             <>
@@ -633,7 +597,7 @@ export function ProgramWorkspace({
               </section>
             </>
           )}
-          {p.legacy && (
+          {p.legacy && !report && (
             <details className="pw-section">
               <summary>
                 Previous program notes — original nine-step record
@@ -679,86 +643,88 @@ export function ProgramWorkspace({
           )}
         </>
       )}
-      <details className="pw-backups">
-        <summary>Backups and recovery</summary>
-        <div className="pw-actions">
-          <button type="button" className="btn secondary" onClick={backup}>
-            Download Workspace Backup
-          </button>
-          <button
-            type="button"
-            className="btn secondary"
-            onClick={() => file.current?.click()}
-          >
-            Restore Backup as Copies
-          </button>
-          <button
-            type="button"
-            className="btn secondary"
-            onClick={loadRecovery}
-          >
-            Show Recovery Copies
-          </button>
-        </div>
-        <input
-          key={restoreKey}
-          type="file"
-          accept=".json,application/json"
-          hidden
-          ref={file}
-          aria-label="Restore program backup"
-          onChange={async (e) => {
-            const selected = e.target.files?.[0];
-            if (!selected) return;
-            try {
-              if (selected.size > 10 * 1024 * 1024)
-                throw Error("Choose a backup under 10 MB.");
-              const incoming = decodePrograms(await selected.text());
-              if (blocked)
-                throw Error(
-                  "Saving is paused. Download a backup of this workspace, then reload before restoring.",
-                );
-              setPrograms((prev) => restoreCopies(prev, incoming));
-              setWarning(
-                "Backup restored as new program copies. Existing programs were preserved.",
-              );
-            } catch (e) {
-              setError((e as Error).message);
-            } finally {
-              setRestoreKey((k) => k + 1);
-            }
-          }}
-        />
-        {recoveries.map((r, i) => (
-          <button
-            type="button"
-            className="btn secondary"
-            key={i}
-            onClick={() => {
+      {!report && (
+        <details className="pw-backups">
+          <summary>Backups and recovery</summary>
+          <div className="pw-actions">
+            <button type="button" className="btn secondary" onClick={backup}>
+              Download Workspace Backup
+            </button>
+            <button
+              type="button"
+              className="btn secondary"
+              onClick={() => file.current?.click()}
+            >
+              Restore Backup as Copies
+            </button>
+            <button
+              type="button"
+              className="btn secondary"
+              onClick={loadRecovery}
+            >
+              Show Recovery Copies
+            </button>
+          </div>
+          <input
+            key={restoreKey}
+            type="file"
+            accept=".json,application/json"
+            hidden
+            ref={file}
+            aria-label="Restore program backup"
+            onChange={async (e) => {
+              const selected = e.target.files?.[0];
+              if (!selected) return;
               try {
-                const incoming = decodePrograms(
-                  JSON.stringify({
-                    format: "pie-playbook",
-                    version: 2,
-                    programs: JSON.parse(r.data),
-                  }),
-                );
+                if (selected.size > 10 * 1024 * 1024)
+                  throw Error("Choose a backup under 10 MB.");
+                const incoming = decodePrograms(await selected.text());
                 if (blocked)
-                  throw Error("Saving is paused; reload before restoring.");
+                  throw Error(
+                    "Saving is paused. Download a backup of this workspace, then reload before restoring.",
+                  );
                 setPrograms((prev) => restoreCopies(prev, incoming));
+                setWarning(
+                  "Backup restored as new program copies. Existing programs were preserved.",
+                );
               } catch (e) {
                 setError((e as Error).message);
+              } finally {
+                setRestoreKey((k) => k + 1);
               }
             }}
-          >
-            Restore copy from {new Date(r.time).toLocaleString()}
-          </button>
-        ))}
-        <p className="muted">
-          Backups keep an editable copy outside this browser. Restore adds
-          copies and never replaces existing programs.
-        </p>
-      </details>
+          />
+          {recoveries.map((r, i) => (
+            <button
+              type="button"
+              className="btn secondary"
+              key={i}
+              onClick={() => {
+                try {
+                  const incoming = decodePrograms(
+                    JSON.stringify({
+                      format: "pie-playbook",
+                      version: 2,
+                      programs: JSON.parse(r.data),
+                    }),
+                  );
+                  if (blocked)
+                    throw Error("Saving is paused; reload before restoring.");
+                  setPrograms((prev) => restoreCopies(prev, incoming));
+                } catch (e) {
+                  setError((e as Error).message);
+                }
+              }}
+            >
+              Restore copy from {new Date(r.time).toLocaleString()}
+            </button>
+          ))}
+          <p className="muted">
+            Backups keep an editable copy outside this browser. Restore adds
+            copies and never replaces existing programs.
+          </p>
+        </details>
+      )}
     </div>
   );
 }
